@@ -9,7 +9,15 @@ import {
   CrudActionsCell,
 } from '../components/CrudWriteAccess';
 
-const emptyForm = { name: '', phone: '', bank_name: '', bank_account: '' };
+const emptyForm = { name: '', phone: '', bank_name: '', bank_account: '', is_active: true };
+
+const driverPayload = (form) => ({
+  name: form.name.trim(),
+  phone: form.phone.trim() || null,
+  bank_name: form.bank_name?.trim() || null,
+  bank_account: form.bank_account?.trim() || null,
+  is_active: form.is_active !== false,
+});
 
 const Drivers = () => {
   const canWrite = useCrudWrite();
@@ -20,6 +28,7 @@ const Drivers = () => {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [editId, setEditId] = useState(null);
   const [editForm, setEditForm] = useState(emptyForm);
+  const [statusFilter, setStatusFilter] = useState('all');
 
   const fetchDrivers = async () => {
     try {
@@ -45,12 +54,7 @@ const Drivers = () => {
       await apiFetch('/api/drivers', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          name: form.name.trim(),
-          phone: form.phone.trim() || null,
-          bank_name: form.bank_name?.trim() || null,
-          bank_account: form.bank_account?.trim() || null,
-        }),
+        body: JSON.stringify(driverPayload(form)),
       });
       setForm(emptyForm);
       await fetchDrivers();
@@ -69,6 +73,7 @@ const Drivers = () => {
       phone: driver.phone || '',
       bank_name: driver.bank_name || '',
       bank_account: driver.bank_account || '',
+      is_active: driver.is_active !== false,
     });
     setIsModalOpen(true);
   };
@@ -89,12 +94,7 @@ const Drivers = () => {
       await apiFetch(`/api/drivers/${editId}`, {
         method: 'PUT',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          name: editForm.name.trim(),
-          phone: editForm.phone.trim() || null,
-          bank_name: editForm.bank_name?.trim() || null,
-          bank_account: editForm.bank_account?.trim() || null,
-        }),
+        body: JSON.stringify(driverPayload(editForm)),
       });
       closeEdit();
       await fetchDrivers();
@@ -102,6 +102,32 @@ const Drivers = () => {
       setError(err.message);
     } finally {
       setSaving(false);
+    }
+  };
+
+  const handleToggleActive = async (driver) => {
+    if (!canWrite) return;
+    const nextActive = driver.is_active === false;
+    const message = nextActive
+      ? `Aktifkan kembali supir "${driver.name}"? Namanya akan muncul lagi di pilihan transaksi uang jalan.`
+      : `Nonaktifkan supir "${driver.name}"? Supir ini tidak akan muncul di pilihan transaksi uang jalan baru. Riwayat transaksi tetap tersimpan.`;
+    if (!window.confirm(message)) return;
+    setError('');
+    try {
+      await apiFetch(`/api/drivers/${driver.id}`, {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          name: driver.name,
+          phone: driver.phone || null,
+          bank_name: driver.bank_name || null,
+          bank_account: driver.bank_account || null,
+          is_active: nextActive,
+        }),
+      });
+      await fetchDrivers();
+    } catch (err) {
+      setError(err.message);
     }
   };
 
@@ -122,6 +148,9 @@ const Drivers = () => {
         <div>
           <h1>Drivers</h1>
           <p>Manage your drivers and fleet operators</p>
+          <p style={{ fontSize: '0.9rem', color: 'var(--text-secondary)', marginTop: '0.35rem' }}>
+            Supir nonaktif tidak muncul di pilihan transaksi uang jalan baru. Riwayat transaksi tetap tersimpan.
+          </p>
         </div>
       </div>
 
@@ -177,6 +206,16 @@ const Drivers = () => {
                   onChange={(e) => setForm({ ...form, bank_account: e.target.value })}
                 />
               </div>
+              <div className="form-group">
+                <label className="form-label" style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', cursor: 'pointer' }}>
+                  <input
+                    type="checkbox"
+                    checked={form.is_active !== false}
+                    onChange={(e) => setForm({ ...form, is_active: e.target.checked })}
+                  />
+                  Aktif
+                </label>
+              </div>
               <button type="submit" className="btn btn-primary" style={{ width: '100%' }} disabled={saving}>
                 <Plus size={18} /> {saving ? 'Saving...' : 'Add Driver'}
               </button>
@@ -186,6 +225,23 @@ const Drivers = () => {
         )}
 
         <div style={{ gridColumn: `span ${crudTableGridSpan(canWrite)}` }}>
+          <div style={{ display: 'flex', gap: '0.5rem', marginBottom: '0.75rem', flexWrap: 'wrap' }}>
+            {[
+              { id: 'all', label: `Semua (${drivers.length})` },
+              { id: 'active', label: `Aktif (${drivers.filter((d) => d.is_active !== false).length})` },
+              { id: 'inactive', label: `Nonaktif (${drivers.filter((d) => d.is_active === false).length})` },
+            ].map((tab) => (
+              <button
+                key={tab.id}
+                type="button"
+                className={statusFilter === tab.id ? 'btn btn-primary' : 'btn btn-secondary'}
+                style={{ padding: '0.4rem 0.75rem', fontSize: '0.85rem' }}
+                onClick={() => setStatusFilter(tab.id)}
+              >
+                {tab.label}
+              </button>
+            ))}
+          </div>
           <div className="table-container glass-panel" style={{ padding: 0 }}>
             <table className="glass-table">
               <thead>
@@ -195,18 +251,41 @@ const Drivers = () => {
                   <th>Phone</th>
                   <th>Bank Name</th>
                   <th>Account No</th>
+                  <th>Status</th>
                   <CrudActionsHeader canWrite={canWrite} label="Actions" />
                 </tr>
               </thead>
               <tbody>
-                {drivers.map((d) => (
-                  <tr key={d.id}>
+                {drivers
+                  .filter((d) => {
+                    if (statusFilter === 'active') return d.is_active !== false;
+                    if (statusFilter === 'inactive') return d.is_active === false;
+                    return true;
+                  })
+                  .map((d) => (
+                  <tr key={d.id} style={d.is_active === false ? { opacity: 0.72 } : undefined}>
                     <td>{d.id}</td>
                     <td style={{ fontWeight: 500 }}>{d.name}</td>
                     <td>{d.phone || '-'}</td>
                     <td>{d.bank_name || '-'}</td>
                     <td>{d.bank_account || '-'}</td>
+                    <td>
+                      {d.is_active !== false ? (
+                        <span className="badge badge-green">Aktif</span>
+                      ) : (
+                        <span className="badge badge-red">Nonaktif</span>
+                      )}
+                    </td>
                     <CrudActionsCell canWrite={canWrite}>
+                      <button
+                        type="button"
+                        className="btn btn-secondary"
+                        style={{ padding: '0.4rem 0.6rem', marginRight: '0.35rem' }}
+                        onClick={() => handleToggleActive(d)}
+                        title={d.is_active === false ? 'Aktifkan' : 'Nonaktifkan'}
+                      >
+                        {d.is_active === false ? 'Aktifkan' : 'Nonaktifkan'}
+                      </button>
                       <button
                         type="button"
                         className="btn btn-secondary"
@@ -228,9 +307,13 @@ const Drivers = () => {
                     </CrudActionsCell>
                   </tr>
                 ))}
-                {drivers.length === 0 && (
+                {drivers.filter((d) => {
+                  if (statusFilter === 'active') return d.is_active !== false;
+                  if (statusFilter === 'inactive') return d.is_active === false;
+                  return true;
+                }).length === 0 && (
                   <tr>
-                    <td colSpan={canWrite ? 6 : 5} style={{ textAlign: 'center', opacity: 0.5, padding: '2rem' }}>
+                    <td colSpan={canWrite ? 7 : 6} style={{ textAlign: 'center', opacity: 0.5, padding: '2rem' }}>
                       No drivers found
                     </td>
                   </tr>
@@ -286,6 +369,16 @@ const Drivers = () => {
                     value={editForm.bank_account}
                     onChange={(e) => setEditForm({ ...editForm, bank_account: e.target.value })}
                   />
+                </div>
+                <div className="form-group">
+                  <label className="form-label" style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', cursor: 'pointer' }}>
+                    <input
+                      type="checkbox"
+                      checked={editForm.is_active !== false}
+                      onChange={(e) => setEditForm({ ...editForm, is_active: e.target.checked })}
+                    />
+                    Aktif (muncul di pilihan transaksi uang jalan)
+                  </label>
                 </div>
               </div>
               <div className="modal-footer" style={{ display: 'flex', gap: '0.5rem', justifyContent: 'flex-end' }}>

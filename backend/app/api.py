@@ -1945,6 +1945,7 @@ def create_driver(payload: DriverCreate, db: Session = Depends(get_db)):
         phone=(payload.phone.strip() if payload.phone else None),
         bank_name=(payload.bank_name.strip() if payload.bank_name else None),
         bank_account=(payload.bank_account.strip() if payload.bank_account else None),
+        is_active=payload.is_active,
     )
     db.add(obj)
     try:
@@ -1967,6 +1968,7 @@ def update_driver(
     obj.phone = payload.phone.strip() if payload.phone else None
     obj.bank_name = payload.bank_name.strip() if payload.bank_name else None
     obj.bank_account = payload.bank_account.strip() if payload.bank_account else None
+    obj.is_active = payload.is_active
     try:
         db.commit()
     except Exception as e:
@@ -2139,6 +2141,7 @@ def report_sales(
             "date": s.date.isoformat(),
             "vehicle_plate": vehicle.plate_number if vehicle else "-",
             "driver_name": driver.name if driver else "-",
+            "driver_is_active": bool(driver.is_active) if driver else True,
             "remarks": s.remarks,
             "customers": ", ".join(d["customer_name"] for d in detail_rows),
             "customers_list": [d["customer_name"] for d in detail_rows],
@@ -2238,6 +2241,7 @@ def _serialize_sale(db: Session, obj: Sale) -> SaleOut:
         driver_phone=driver.phone if driver else None,
         driver_bank_name=driver.bank_name if driver else None,
         driver_bank_account=driver.bank_account if driver else None,
+        driver_is_active=bool(driver.is_active) if driver else True,
         delivery_route_id=obj.delivery_route_id,
         route_no=route_no,
         remarks=obj.remarks,
@@ -2429,12 +2433,27 @@ def list_sales(
     return [_serialize_sale(db, s) for s in sales]
 
 
+def _assert_driver_assignable(
+    db: Session, driver_id: int | None, *, keep_driver_id: int | None = None
+) -> None:
+    """Tolak supir nonaktif pada transaksi baru. Supir yang sudah terpasang tetap boleh dipertahankan."""
+    if driver_id is None:
+        return
+    driver = db.get(Driver, driver_id)
+    if not driver:
+        raise HTTPException(status_code=400, detail="Sopir tidak ditemukan")
+    if not driver.is_active and driver_id != keep_driver_id:
+        raise HTTPException(
+            status_code=400,
+            detail="Sopir sudah nonaktif dan tidak bisa dipilih untuk transaksi baru. Riwayat transaksi lama tetap tersimpan.",
+        )
+
+
 @router.post("/sales", response_model=SaleOut, status_code=201)
 def create_sale(payload: SaleCreate, db: Session = Depends(get_db)):
     if payload.vehicle_id is not None and not db.get(Vehicle, payload.vehicle_id):
         raise HTTPException(status_code=400, detail="Kendaraan tidak ditemukan")
-    if payload.driver_id is not None and not db.get(Driver, payload.driver_id):
-        raise HTTPException(status_code=400, detail="Sopir tidak ditemukan")
+    _assert_driver_assignable(db, payload.driver_id)
     
     # Generate sale_no if not provided
     sale_no = payload.sale_no
@@ -2589,8 +2608,7 @@ def update_sale(sale_id: int, payload: SaleCreate, db: Session = Depends(get_db)
     if sale_finance_locked(obj):
         if payload.vehicle_id is not None and not db.get(Vehicle, payload.vehicle_id):
             raise HTTPException(status_code=400, detail="Kendaraan tidak ditemukan")
-        if payload.driver_id is not None and not db.get(Driver, payload.driver_id):
-            raise HTTPException(status_code=400, detail="Sopir tidak ditemukan")
+        _assert_driver_assignable(db, payload.driver_id, keep_driver_id=obj.driver_id)
         obj.vehicle_id = payload.vehicle_id
         obj.driver_id = payload.driver_id
         try:
@@ -2630,8 +2648,7 @@ def update_sale(sale_id: int, payload: SaleCreate, db: Session = Depends(get_db)
         obj.remarks = payload.remarks
         obj.vehicle_id = payload.vehicle_id
         if payload.driver_id is not None:
-            if not db.get(Driver, payload.driver_id):
-                raise HTTPException(status_code=400, detail="Sopir tidak ditemukan")
+            _assert_driver_assignable(db, payload.driver_id, keep_driver_id=obj.driver_id)
             obj.driver_id = payload.driver_id
         else:
             obj.driver_id = None
@@ -2653,8 +2670,7 @@ def update_sale(sale_id: int, payload: SaleCreate, db: Session = Depends(get_db)
 
     if payload.vehicle_id is not None and not db.get(Vehicle, payload.vehicle_id):
         raise HTTPException(status_code=400, detail="Kendaraan tidak ditemukan")
-    if payload.driver_id is not None and not db.get(Driver, payload.driver_id):
-        raise HTTPException(status_code=400, detail="Sopir tidak ditemukan")
+    _assert_driver_assignable(db, payload.driver_id, keep_driver_id=obj.driver_id)
 
     obj.date = payload.date
     obj.vehicle_id = payload.vehicle_id

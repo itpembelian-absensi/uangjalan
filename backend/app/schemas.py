@@ -262,6 +262,7 @@ class DriverCreate(BaseModel):
     phone: str | None = None
     bank_name: str | None = None
     bank_account: str | None = None
+    is_active: bool = True
 
 
 class DriverOut(BaseModel):
@@ -270,6 +271,7 @@ class DriverOut(BaseModel):
     phone: str | None
     bank_name: str | None = None
     bank_account: str | None = None
+    is_active: bool = True
     created_at: datetime
 
     class Config:
@@ -527,6 +529,7 @@ class SaleOut(BaseModel):
     driver_phone: str | None = None
     driver_bank_name: str | None = None
     driver_bank_account: str | None = None
+    driver_is_active: bool = True
     delivery_route_id: int | None = None
     route_no: str | None = None
     remarks: str | None = None

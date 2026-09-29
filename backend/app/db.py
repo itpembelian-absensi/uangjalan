@@ -789,7 +789,8 @@ def _ensure_schema_locked() -> None:
                 """
                 ALTER TABLE drivers
                 ADD COLUMN IF NOT EXISTS bank_name TEXT,
-                ADD COLUMN IF NOT EXISTS bank_account TEXT
+                ADD COLUMN IF NOT EXISTS bank_account TEXT,
+                ADD COLUMN IF NOT EXISTS is_active BOOLEAN NOT NULL DEFAULT TRUE
                 """
             )
         )

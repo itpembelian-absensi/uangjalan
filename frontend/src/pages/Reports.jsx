@@ -274,7 +274,7 @@ const Reports = () => {
           formatDate(s.date),
           s.sale_no,
           s.vehicle_plate,
-          s.driver_name,
+          s.driver_name ? (s.driver_is_active === false ? `${s.driver_name} (Nonaktif)` : s.driver_name) : '',
           s.customers,
           s.vehicle_type,
           formatIDR(s.uang_jalan),
@@ -371,7 +371,7 @@ const Reports = () => {
         formatDate(s.date),
         s.sale_no,
         s.vehicle_plate,
-        s.driver_name,
+        s.driver_name ? (s.driver_is_active === false ? `${s.driver_name} (Nonaktif)` : s.driver_name) : '',
         s.customers,
         s.vehicle_type,
         s.uang_jalan,
@@ -424,7 +424,7 @@ const Reports = () => {
         <td style="text-align:center">${formatDate(s.date)}</td>
         <td>${s.sale_no}</td>
         <td style="text-align:center">${s.vehicle_plate}</td>
-        <td>${s.driver_name}</td>
+        <td>${s.driver_is_active === false ? `${s.driver_name} (Nonaktif)` : s.driver_name}</td>
         <td class="customer">${s.customers}</td>
         <td style="text-align:center">${s.vehicle_type}</td>
         <td class="num">${formatIDR(s.uang_jalan)}</td>
@@ -606,7 +606,8 @@ const Reports = () => {
                   {drivers.map((d) => {
                     const bankInfo = [d.bank_name, d.bank_account].filter(Boolean).join(' ');
                     const label = bankInfo ? `${d.name} (Rek: ${bankInfo})` : d.name;
-                    return <option key={d.id} value={d.id}>{label}</option>;
+                    const status = d.is_active === false ? ' — Nonaktif' : '';
+                    return <option key={d.id} value={d.id}>{label}{status}</option>;
                   })}
                 </select>
               </div>
@@ -805,7 +806,12 @@ const Reports = () => {
                   <td style={{ whiteSpace: 'nowrap' }}>{formatDate(s.date)}</td>
                   <td style={{ fontFamily: 'monospace', fontSize: '0.8rem' }}>{s.sale_no}</td>
                   <td>{s.vehicle_plate}</td>
-                  <td>{s.driver_name}</td>
+                  <td>
+                    {s.driver_name}
+                    {s.driver_is_active === false && (
+                      <span className="badge badge-red" style={{ marginLeft: '0.4rem', fontSize: '0.7rem' }}>Nonaktif</span>
+                    )}
+                  </td>
                   <td>{s.customers}</td>
                   <td>{s.vehicle_type}</td>
                   <td style={{ textAlign: 'right' }}>{formatIDR(s.uang_jalan)}</td>

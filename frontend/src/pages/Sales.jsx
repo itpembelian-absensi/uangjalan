@@ -225,6 +225,7 @@ const Sales = () => {
   const [sortDir, setSortDir] = useState('desc');
   const [error, setError] = useState(null);
   const [isModalOpen, setIsModalOpen] = useState(false);
+  const [keptDriverId, setKeptDriverId] = useState('');
 
   useEffect(() => {
     const handlePopState = () => {
@@ -232,6 +233,7 @@ const Sales = () => {
         setIsModalOpen(false);
         setLinkedRouteId(null);
         setLinkedRouteNo('');
+        setKeptDriverId('');
       }
     };
     window.addEventListener('popstate', handlePopState);
@@ -337,6 +339,13 @@ const Sales = () => {
     () => [...drivers].sort((a, b) => (a.name || '').localeCompare(b.name || '', 'id')),
     [drivers]
   );
+  const formDriverOptions = useMemo(() => {
+    const selectedId = String(form.driver_id || '');
+    const keptId = String(keptDriverId || '');
+    return sortedDrivers.filter(
+      (d) => d.is_active !== false || String(d.id) === selectedId || String(d.id) === keptId
+    );
+  }, [sortedDrivers, form.driver_id, keptDriverId]);
   const sortedVehicles = useMemo(
     () =>
       [...vehicles].sort((a, b) =>
@@ -391,6 +400,7 @@ const Sales = () => {
       setIsModalOpen(false);
       setLinkedRouteId(null);
       setLinkedRouteNo('');
+      setKeptDriverId('');
     }
   };
 
@@ -455,6 +465,9 @@ const Sales = () => {
     setCurrentId(sale.id);
     setLinkedRouteId(sale.delivery_route_id || null);
     setLinkedRouteNo(sale.route_no || '');
+    setKeptDriverId(
+      sale.driver_is_active === false && sale.driver_id ? String(sale.driver_id) : ''
+    );
     setForm({
       sale_no: sale.sale_no,
       date: sale.date,
@@ -700,7 +713,9 @@ const Sales = () => {
           <select className="form-input" value={filterDriver} onChange={(e) => setFilterDriver(e.target.value)}>
             <option value="">Semua sopir</option>
             {sortedDrivers.map((d) => (
-              <option key={d.id} value={d.id}>{d.name}</option>
+              <option key={d.id} value={d.id}>
+                {d.name}{d.is_active === false ? ' (Nonaktif)' : ''}
+              </option>
             ))}
           </select>
         </div>
@@ -871,7 +886,12 @@ const Sales = () => {
                       <td data-label="Kendaraan">{s.vehicle_plate || (s.delivery_route_id ? '— belum dipilih' : '—')}</td>
                       <td data-label="Sopir">
                         <div style={{ display: 'flex', flexDirection: 'column' }}>
-                          <span style={{ fontWeight: 500 }}>{s.driver_name || (s.delivery_route_id ? '—' : '—')}</span>
+                          <span style={{ fontWeight: 500 }}>
+                            {s.driver_name || '—'}
+                            {s.driver_name && s.driver_is_active === false && (
+                              <span className="badge badge-red" style={{ marginLeft: '0.4rem', fontSize: '0.7rem' }}>Nonaktif</span>
+                            )}
+                          </span>
                           {s.driver_phone && <span style={{ fontSize: '0.8rem', color: 'var(--text-secondary)' }}>{s.driver_phone}</span>}
                           {(s.driver_bank_name || s.driver_bank_account) && (
                             <span style={{ fontSize: '0.8rem', color: 'var(--text-secondary)' }}>
@@ -1210,8 +1230,9 @@ const Sales = () => {
                       onChange={(e) => setForm({ ...form, driver_id: e.target.value })}
                     >
                       <option value="">{fromRoute ? '-- Pilih sopir (gudang) --' : '-- Pilih Sopir --'}</option>
-                      {drivers.map((d) => {
+                      {formDriverOptions.map((d) => {
                         const parts = [d.name];
+                        if (d.is_active === false) parts.push('(Nonaktif)');
                         if (d.phone) parts.push(d.phone);
                         if (d.bank_name || d.bank_account) {
                           const bankInfo = [d.bank_name, d.bank_account].filter(Boolean).join(' ');
