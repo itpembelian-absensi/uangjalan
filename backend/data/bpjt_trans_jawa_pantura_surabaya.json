@@ -1,0 +1,7970 @@
+{
+  "source_title": "Tarif Tol Trans Jawa - Palimanan sampai Surabaya (gerbang per gerbang)",
+  "source_url": "https://bpjt.pu.go.id/tarif_dan_golongan/tarif-tol-transjawa/",
+  "pdf_url": "https://bpjt.pu.go.id/wp-content/uploads/Tarif-Tol-TransJawa.pdf",
+  "network": "Trans Jawa",
+  "note": "Ruas penuh plus matriks gerbang. Batang–Semarang: Kepmen PU 18/KPTS/M/2026. Solo–Ngawi: penyesuaian 5 Jan 2026. Semarang–Solo: Kepmen PUPR 1541/KPTS/M/2023. Palikanci–Pemalang–Kertosono: matriks gerbang tertutup. Mojokerto–Warugunung memakai tarif ruas penuh 2026.",
+  "sections": [
+    {
+      "sort_order": 300,
+      "name": "Palimanan-Kanci (Palikanci)",
+      "origin_name": "Palimanan",
+      "destination_name": "Kanci",
+      "length_km": 26.3,
+      "rates": {
+        "I": 13500,
+        "II": 19500,
+        "III": 19500,
+        "IV": 32000,
+        "V": 32000
+      }
+    },
+    {
+      "sort_order": 301,
+      "name": "Kanci-Pejagan",
+      "origin_name": "Kanci",
+      "destination_name": "Pejagan",
+      "length_km": 35.0,
+      "rates": {
+        "I": 31500,
+        "II": 47500,
+        "III": 47500,
+        "IV": 63500,
+        "V": 63500
+      }
+    },
+    {
+      "sort_order": 302,
+      "name": "Pejagan-Pemalang",
+      "origin_name": "Pejagan",
+      "destination_name": "Pemalang",
+      "length_km": 57.5,
+      "rates": {
+        "I": 66000,
+        "II": 99000,
+        "III": 99000,
+        "IV": 132000,
+        "V": 132000
+      }
+    },
+    {
+      "sort_order": 303,
+      "name": "Pemalang-Batang",
+      "origin_name": "Pemalang/Sewaka",
+      "destination_name": "Pasekaran",
+      "length_km": 39.2,
+      "rates": {
+        "I": 53000,
+        "II": 79500,
+        "III": 79500,
+        "IV": 106000,
+        "V": 106000
+      }
+    },
+    {
+      "sort_order": 304,
+      "name": "Batang-Semarang",
+      "origin_name": "Batang/Pasekaran",
+      "destination_name": "Kalikangkung (Semarang)",
+      "length_km": 75.0,
+      "rates": {
+        "I": 144500,
+        "II": 216500,
+        "III": 216500,
+        "IV": 289000,
+        "V": 289000
+      }
+    },
+    {
+      "sort_order": 305,
+      "name": "Semarang Seksi ABC",
+      "origin_name": "Kalikangkung (Semarang)",
+      "destination_name": "Muktiharjo (Semarang)",
+      "length_km": 24.75,
+      "rates": {
+        "I": 6000,
+        "II": 9000,
+        "III": 9000,
+        "IV": 12000,
+        "V": 12000
+      }
+    },
+    {
+      "sort_order": 306,
+      "name": "Semarang-Solo",
+      "origin_name": "Banyumanik (Semarang)",
+      "destination_name": "Colomadu",
+      "length_km": 72.64,
+      "rates": {
+        "I": 92000,
+        "II": 138500,
+        "III": 138500,
+        "IV": 184500,
+        "V": 184500
+      }
+    },
+    {
+      "sort_order": 307,
+      "name": "Solo-Ngawi",
+      "origin_name": "Kartasura",
+      "destination_name": "Klitik",
+      "length_km": 90.12,
+      "rates": {
+        "I": 163500,
+        "II": 245500,
+        "III": 245500,
+        "IV": 327000,
+        "V": 327000
+      }
+    },
+    {
+      "sort_order": 308,
+      "name": "Ngawi-Kertosono",
+      "origin_name": "Ngawi",
+      "destination_name": "Kertosono",
+      "length_km": 87.02,
+      "rates": {
+        "I": 102000,
+        "II": 153000,
+        "III": 153000,
+        "IV": 204000,
+        "V": 204000
+      }
+    },
+    {
+      "sort_order": 309,
+      "name": "Kertosono-Mojokerto",
+      "origin_name": "Bandar",
+      "destination_name": "Mojokerto",
+      "length_km": 40.5,
+      "rates": {
+        "I": 55000,
+        "II": 82500,
+        "III": 82500,
+        "IV": 110000,
+        "V": 110000
+      }
+    },
+    {
+      "sort_order": 310,
+      "name": "Mojokerto-Surabaya",
+      "origin_name": "Mojokerto",
+      "destination_name": "Warugunung",
+      "length_km": 36.27,
+      "rates": {
+        "I": 43500,
+        "II": 65250,
+        "III": 65250,
+        "IV": 87000,
+        "V": 87000
+      }
+    },
+    {
+      "sort_order": 320,
+      "name": "Palimanan-Kanci (Palikanci) · Ciperna → Kanci",
+      "origin_name": "Ciperna",
+      "destination_name": "Kanci",
+      "length_km": 26.3,
+      "rates": {
+        "I": 6500,
+        "II": 9500,
+        "III": 9500,
+        "IV": 15500,
+        "V": 15500
+      }
+    },
+    {
+      "sort_order": 321,
+      "name": "Palimanan-Kanci (Palikanci) · Ciperna → Palimanan",
+      "origin_name": "Ciperna",
+      "destination_name": "Palimanan",
+      "length_km": 26.3,
+      "rates": {
+        "I": 7000,
+        "II": 10000,
+        "III": 10000,
+        "IV": 16000,
+        "V": 16000
+      }
+    },
+    {
+      "sort_order": 322,
+      "name": "Palimanan-Kanci (Palikanci) · Ciperna → Plumbon",
+      "origin_name": "Ciperna",
+      "destination_name": "Plumbon",
+      "length_km": 26.3,
+      "rates": {
+        "I": 4000,
+        "II": 5500,
+        "III": 5500,
+        "IV": 9500,
+        "V": 9500
+      }
+    },
+    {
+      "sort_order": 323,
+      "name": "Palimanan-Kanci (Palikanci) · Kanci → Ciperna",
+      "origin_name": "Kanci",
+      "destination_name": "Ciperna",
+      "length_km": 26.3,
+      "rates": {
+        "I": 6500,
+        "II": 9500,
+        "III": 9500,
+        "IV": 15500,
+        "V": 15500
+      }
+    },
+    {
+      "sort_order": 324,
+      "name": "Palimanan-Kanci (Palikanci) · Kanci → Palimanan",
+      "origin_name": "Kanci",
+      "destination_name": "Palimanan",
+      "length_km": 26.3,
+      "rates": {
+        "I": 13500,
+        "II": 19500,
+        "III": 19500,
+        "IV": 32000,
+        "V": 32000
+      }
+    },
+    {
+      "sort_order": 325,
+      "name": "Palimanan-Kanci (Palikanci) · Kanci → Plumbon",
+      "origin_name": "Kanci",
+      "destination_name": "Plumbon",
+      "length_km": 26.3,
+      "rates": {
+        "I": 10500,
+        "II": 15000,
+        "III": 15000,
+        "IV": 25000,
+        "V": 25000
+      }
+    },
+    {
+      "sort_order": 326,
+      "name": "Palimanan-Kanci (Palikanci) · Palimanan → Ciperna",
+      "origin_name": "Palimanan",
+      "destination_name": "Ciperna",
+      "length_km": 26.3,
+      "rates": {
+        "I": 7000,
+        "II": 10000,
+        "III": 10000,
+        "IV": 16000,
+        "V": 16000
+      }
+    },
+    {
+      "sort_order": 327,
+      "name": "Palimanan-Kanci (Palikanci) · Palimanan → Kanci",
+      "origin_name": "Palimanan",
+      "destination_name": "Kanci",
+      "length_km": 26.3,
+      "rates": {
+        "I": 13500,
+        "II": 19500,
+        "III": 19500,
+        "IV": 32000,
+        "V": 32000
+      }
+    },
+    {
+      "sort_order": 328,
+      "name": "Palimanan-Kanci (Palikanci) · Palimanan → Plumbon",
+      "origin_name": "Palimanan",
+      "destination_name": "Plumbon",
+      "length_km": 26.3,
+      "rates": {
+        "I": 3000,
+        "II": 4000,
+        "III": 4000,
+        "IV": 7000,
+        "V": 7000
+      }
+    },
+    {
+      "sort_order": 329,
+      "name": "Palimanan-Kanci (Palikanci) · Plumbon → Ciperna",
+      "origin_name": "Plumbon",
+      "destination_name": "Ciperna",
+      "length_km": 26.3,
+      "rates": {
+        "I": 4000,
+        "II": 5500,
+        "III": 5500,
+        "IV": 9500,
+        "V": 9500
+      }
+    },
+    {
+      "sort_order": 330,
+      "name": "Palimanan-Kanci (Palikanci) · Plumbon → Kanci",
+      "origin_name": "Plumbon",
+      "destination_name": "Kanci",
+      "length_km": 26.3,
+      "rates": {
+        "I": 10500,
+        "II": 15000,
+        "III": 15000,
+        "IV": 25000,
+        "V": 25000
+      }
+    },
+    {
+      "sort_order": 331,
+      "name": "Palimanan-Kanci (Palikanci) · Plumbon → Palimanan",
+      "origin_name": "Plumbon",
+      "destination_name": "Palimanan",
+      "length_km": 26.3,
+      "rates": {
+        "I": 3000,
+        "II": 4000,
+        "III": 4000,
+        "IV": 7000,
+        "V": 7000
+      }
+    },
+    {
+      "sort_order": 340,
+      "name": "Kanci-Pejagan · Ciledug → Kanci",
+      "origin_name": "Ciledug",
+      "destination_name": "Kanci",
+      "length_km": 35.0,
+      "rates": {
+        "I": 17000,
+        "II": 25500,
+        "III": 25500,
+        "IV": 34000,
+        "V": 34000
+      }
+    },
+    {
+      "sort_order": 341,
+      "name": "Kanci-Pejagan · Ciledug → Pejagan",
+      "origin_name": "Ciledug",
+      "destination_name": "Pejagan",
+      "length_km": 35.0,
+      "rates": {
+        "I": 15000,
+        "II": 22000,
+        "III": 22000,
+        "IV": 29500,
+        "V": 29500
+      }
+    },
+    {
+      "sort_order": 342,
+      "name": "Kanci-Pejagan · Kanci → Ciledug",
+      "origin_name": "Kanci",
+      "destination_name": "Ciledug",
+      "length_km": 35.0,
+      "rates": {
+        "I": 17000,
+        "II": 25500,
+        "III": 25500,
+        "IV": 34000,
+        "V": 34000
+      }
+    },
+    {
+      "sort_order": 343,
+      "name": "Kanci-Pejagan · Kanci → Pejagan",
+      "origin_name": "Kanci",
+      "destination_name": "Pejagan",
+      "length_km": 35.0,
+      "rates": {
+        "I": 31500,
+        "II": 47500,
+        "III": 47500,
+        "IV": 63500,
+        "V": 63500
+      }
+    },
+    {
+      "sort_order": 344,
+      "name": "Kanci-Pejagan · Pejagan → Ciledug",
+      "origin_name": "Pejagan",
+      "destination_name": "Ciledug",
+      "length_km": 35.0,
+      "rates": {
+        "I": 15000,
+        "II": 22000,
+        "III": 22000,
+        "IV": 29500,
+        "V": 29500
+      }
+    },
+    {
+      "sort_order": 345,
+      "name": "Kanci-Pejagan · Pejagan → Kanci",
+      "origin_name": "Pejagan",
+      "destination_name": "Kanci",
+      "length_km": 35.0,
+      "rates": {
+        "I": 31500,
+        "II": 47500,
+        "III": 47500,
+        "IV": 63500,
+        "V": 63500
+      }
+    },
+    {
+      "sort_order": 360,
+      "name": "Pejagan-Pemalang · Brebes Barat → Brebes Timur",
+      "origin_name": "Brebes Barat",
+      "destination_name": "Brebes Timur",
+      "length_km": 57.5,
+      "rates": {
+        "I": 7000,
+        "II": 10500,
+        "III": 10500,
+        "IV": 14000,
+        "V": 14000
+      }
+    },
+    {
+      "sort_order": 361,
+      "name": "Pejagan-Pemalang · Brebes Barat → Pejagan",
+      "origin_name": "Brebes Barat",
+      "destination_name": "Pejagan",
+      "length_km": 57.5,
+      "rates": {
+        "I": 16500,
+        "II": 24500,
+        "III": 24500,
+        "IV": 32500,
+        "V": 32500
+      }
+    },
+    {
+      "sort_order": 362,
+      "name": "Pejagan-Pemalang · Brebes Barat → Pemalang",
+      "origin_name": "Brebes Barat",
+      "destination_name": "Pemalang",
+      "length_km": 57.5,
+      "rates": {
+        "I": 50000,
+        "II": 74500,
+        "III": 74500,
+        "IV": 99500,
+        "V": 99500
+      }
+    },
+    {
+      "sort_order": 363,
+      "name": "Pejagan-Pemalang · Brebes Barat → Tegal Timur",
+      "origin_name": "Brebes Barat",
+      "destination_name": "Tegal Timur",
+      "length_km": 57.5,
+      "rates": {
+        "I": 19000,
+        "II": 28500,
+        "III": 28500,
+        "IV": 37500,
+        "V": 37500
+      }
+    },
+    {
+      "sort_order": 364,
+      "name": "Pejagan-Pemalang · Brebes Timur → Brebes Barat",
+      "origin_name": "Brebes Timur",
+      "destination_name": "Brebes Barat",
+      "length_km": 57.5,
+      "rates": {
+        "I": 7000,
+        "II": 10500,
+        "III": 10500,
+        "IV": 14000,
+        "V": 14000
+      }
+    },
+    {
+      "sort_order": 365,
+      "name": "Pejagan-Pemalang · Brebes Timur → Pejagan",
+      "origin_name": "Brebes Timur",
+      "destination_name": "Pejagan",
+      "length_km": 57.5,
+      "rates": {
+        "I": 23000,
+        "II": 35000,
+        "III": 35000,
+        "IV": 46500,
+        "V": 46500
+      }
+    },
+    {
+      "sort_order": 366,
+      "name": "Pejagan-Pemalang · Brebes Timur → Pemalang",
+      "origin_name": "Brebes Timur",
+      "destination_name": "Pemalang",
+      "length_km": 57.5,
+      "rates": {
+        "I": 43000,
+        "II": 64500,
+        "III": 64500,
+        "IV": 86000,
+        "V": 86000
+      }
+    },
+    {
+      "sort_order": 367,
+      "name": "Pejagan-Pemalang · Brebes Timur → Tegal Timur",
+      "origin_name": "Brebes Timur",
+      "destination_name": "Tegal Timur",
+      "length_km": 57.5,
+      "rates": {
+        "I": 12000,
+        "II": 18000,
+        "III": 18000,
+        "IV": 24000,
+        "V": 24000
+      }
+    },
+    {
+      "sort_order": 368,
+      "name": "Pejagan-Pemalang · Pejagan → Brebes Barat",
+      "origin_name": "Pejagan",
+      "destination_name": "Brebes Barat",
+      "length_km": 57.5,
+      "rates": {
+        "I": 16500,
+        "II": 24500,
+        "III": 24500,
+        "IV": 32500,
+        "V": 32500
+      }
+    },
+    {
+      "sort_order": 369,
+      "name": "Pejagan-Pemalang · Pejagan → Brebes Timur",
+      "origin_name": "Pejagan",
+      "destination_name": "Brebes Timur",
+      "length_km": 57.5,
+      "rates": {
+        "I": 23000,
+        "II": 35000,
+        "III": 35000,
+        "IV": 46500,
+        "V": 46500
+      }
+    },
+    {
+      "sort_order": 370,
+      "name": "Pejagan-Pemalang · Pejagan → Pemalang",
+      "origin_name": "Pejagan",
+      "destination_name": "Pemalang",
+      "length_km": 57.5,
+      "rates": {
+        "I": 66000,
+        "II": 99000,
+        "III": 99000,
+        "IV": 132000,
+        "V": 132000
+      }
+    },
+    {
+      "sort_order": 371,
+      "name": "Pejagan-Pemalang · Pejagan → Tegal Timur",
+      "origin_name": "Pejagan",
+      "destination_name": "Tegal Timur",
+      "length_km": 57.5,
+      "rates": {
+        "I": 35000,
+        "II": 53000,
+        "III": 53000,
+        "IV": 70500,
+        "V": 70500
+      }
+    },
+    {
+      "sort_order": 372,
+      "name": "Pejagan-Pemalang · Pemalang → Brebes Barat",
+      "origin_name": "Pemalang",
+      "destination_name": "Brebes Barat",
+      "length_km": 57.5,
+      "rates": {
+        "I": 50000,
+        "II": 74500,
+        "III": 74500,
+        "IV": 99500,
+        "V": 99500
+      }
+    },
+    {
+      "sort_order": 373,
+      "name": "Pejagan-Pemalang · Pemalang → Brebes Timur",
+      "origin_name": "Pemalang",
+      "destination_name": "Brebes Timur",
+      "length_km": 57.5,
+      "rates": {
+        "I": 43000,
+        "II": 64500,
+        "III": 64500,
+        "IV": 86000,
+        "V": 86000
+      }
+    },
+    {
+      "sort_order": 374,
+      "name": "Pejagan-Pemalang · Pemalang → Pejagan",
+      "origin_name": "Pemalang",
+      "destination_name": "Pejagan",
+      "length_km": 57.5,
+      "rates": {
+        "I": 66000,
+        "II": 99000,
+        "III": 99000,
+        "IV": 132000,
+        "V": 132000
+      }
+    },
+    {
+      "sort_order": 375,
+      "name": "Pejagan-Pemalang · Pemalang → Tegal Timur",
+      "origin_name": "Pemalang",
+      "destination_name": "Tegal Timur",
+      "length_km": 57.5,
+      "rates": {
+        "I": 31000,
+        "II": 46500,
+        "III": 46500,
+        "IV": 62000,
+        "V": 62000
+      }
+    },
+    {
+      "sort_order": 376,
+      "name": "Pejagan-Pemalang · Tegal Timur → Brebes Barat",
+      "origin_name": "Tegal Timur",
+      "destination_name": "Brebes Barat",
+      "length_km": 57.5,
+      "rates": {
+        "I": 19000,
+        "II": 28500,
+        "III": 28500,
+        "IV": 37500,
+        "V": 37500
+      }
+    },
+    {
+      "sort_order": 377,
+      "name": "Pejagan-Pemalang · Tegal Timur → Brebes Timur",
+      "origin_name": "Tegal Timur",
+      "destination_name": "Brebes Timur",
+      "length_km": 57.5,
+      "rates": {
+        "I": 12000,
+        "II": 18000,
+        "III": 18000,
+        "IV": 24000,
+        "V": 24000
+      }
+    },
+    {
+      "sort_order": 378,
+      "name": "Pejagan-Pemalang · Tegal Timur → Pejagan",
+      "origin_name": "Tegal Timur",
+      "destination_name": "Pejagan",
+      "length_km": 57.5,
+      "rates": {
+        "I": 35000,
+        "II": 53000,
+        "III": 53000,
+        "IV": 70500,
+        "V": 70500
+      }
+    },
+    {
+      "sort_order": 379,
+      "name": "Pejagan-Pemalang · Tegal Timur → Pemalang",
+      "origin_name": "Tegal Timur",
+      "destination_name": "Pemalang",
+      "length_km": 57.5,
+      "rates": {
+        "I": 31000,
+        "II": 46500,
+        "III": 46500,
+        "IV": 62000,
+        "V": 62000
+      }
+    },
+    {
+      "sort_order": 400,
+      "name": "Pemalang-Batang · Batang → Pasekaran",
+      "origin_name": "Batang",
+      "destination_name": "Pasekaran",
+      "length_km": 39.2,
+      "rates": {
+        "I": 5500,
+        "II": 8500,
+        "III": 8500,
+        "IV": 11500,
+        "V": 11500
+      }
+    },
+    {
+      "sort_order": 401,
+      "name": "Pemalang-Batang · Batang → Pekalongan",
+      "origin_name": "Batang",
+      "destination_name": "Pekalongan",
+      "length_km": 39.2,
+      "rates": {
+        "I": 14500,
+        "II": 21500,
+        "III": 21500,
+        "IV": 29000,
+        "V": 29000
+      }
+    },
+    {
+      "sort_order": 402,
+      "name": "Pemalang-Batang · Batang → Pemalang",
+      "origin_name": "Batang",
+      "destination_name": "Pemalang",
+      "length_km": 39.2,
+      "rates": {
+        "I": 40000,
+        "II": 60000,
+        "III": 60000,
+        "IV": 80000,
+        "V": 80000
+      }
+    },
+    {
+      "sort_order": 403,
+      "name": "Pemalang-Batang · Batang → Pemalang/Sewaka",
+      "origin_name": "Batang",
+      "destination_name": "Pemalang/Sewaka",
+      "length_km": 39.2,
+      "rates": {
+        "I": 47500,
+        "II": 71000,
+        "III": 71000,
+        "IV": 95000,
+        "V": 95000
+      }
+    },
+    {
+      "sort_order": 404,
+      "name": "Pemalang-Batang · Pasekaran → Batang",
+      "origin_name": "Pasekaran",
+      "destination_name": "Batang",
+      "length_km": 39.2,
+      "rates": {
+        "I": 5500,
+        "II": 8500,
+        "III": 8500,
+        "IV": 11500,
+        "V": 11500
+      }
+    },
+    {
+      "sort_order": 405,
+      "name": "Pemalang-Batang · Pasekaran → Pekalongan",
+      "origin_name": "Pasekaran",
+      "destination_name": "Pekalongan",
+      "length_km": 39.2,
+      "rates": {
+        "I": 20000,
+        "II": 30500,
+        "III": 30500,
+        "IV": 40500,
+        "V": 40500
+      }
+    },
+    {
+      "sort_order": 406,
+      "name": "Pemalang-Batang · Pasekaran → Pemalang",
+      "origin_name": "Pasekaran",
+      "destination_name": "Pemalang",
+      "length_km": 39.2,
+      "rates": {
+        "I": 46000,
+        "II": 68500,
+        "III": 68500,
+        "IV": 91500,
+        "V": 91500
+      }
+    },
+    {
+      "sort_order": 407,
+      "name": "Pemalang-Batang · Pasekaran → Pemalang/Sewaka",
+      "origin_name": "Pasekaran",
+      "destination_name": "Pemalang/Sewaka",
+      "length_km": 39.2,
+      "rates": {
+        "I": 53000,
+        "II": 79500,
+        "III": 79500,
+        "IV": 106000,
+        "V": 106000
+      }
+    },
+    {
+      "sort_order": 408,
+      "name": "Pemalang-Batang · Pekalongan → Batang",
+      "origin_name": "Pekalongan",
+      "destination_name": "Batang",
+      "length_km": 39.2,
+      "rates": {
+        "I": 14500,
+        "II": 21500,
+        "III": 21500,
+        "IV": 29000,
+        "V": 29000
+      }
+    },
+    {
+      "sort_order": 409,
+      "name": "Pemalang-Batang · Pekalongan → Pasekaran",
+      "origin_name": "Pekalongan",
+      "destination_name": "Pasekaran",
+      "length_km": 39.2,
+      "rates": {
+        "I": 20000,
+        "II": 30500,
+        "III": 30500,
+        "IV": 40500,
+        "V": 40500
+      }
+    },
+    {
+      "sort_order": 410,
+      "name": "Pemalang-Batang · Pekalongan → Pemalang",
+      "origin_name": "Pekalongan",
+      "destination_name": "Pemalang",
+      "length_km": 39.2,
+      "rates": {
+        "I": 25500,
+        "II": 38500,
+        "III": 38500,
+        "IV": 51000,
+        "V": 51000
+      }
+    },
+    {
+      "sort_order": 411,
+      "name": "Pemalang-Batang · Pekalongan → Pemalang/Sewaka",
+      "origin_name": "Pekalongan",
+      "destination_name": "Pemalang/Sewaka",
+      "length_km": 39.2,
+      "rates": {
+        "I": 33000,
+        "II": 49500,
+        "III": 49500,
+        "IV": 66000,
+        "V": 66000
+      }
+    },
+    {
+      "sort_order": 412,
+      "name": "Pemalang-Batang · Pemalang → Batang",
+      "origin_name": "Pemalang",
+      "destination_name": "Batang",
+      "length_km": 39.2,
+      "rates": {
+        "I": 40000,
+        "II": 60000,
+        "III": 60000,
+        "IV": 80000,
+        "V": 80000
+      }
+    },
+    {
+      "sort_order": 413,
+      "name": "Pemalang-Batang · Pemalang → Pasekaran",
+      "origin_name": "Pemalang",
+      "destination_name": "Pasekaran",
+      "length_km": 39.2,
+      "rates": {
+        "I": 46000,
+        "II": 68500,
+        "III": 68500,
+        "IV": 91500,
+        "V": 91500
+      }
+    },
+    {
+      "sort_order": 414,
+      "name": "Pemalang-Batang · Pemalang → Pekalongan",
+      "origin_name": "Pemalang",
+      "destination_name": "Pekalongan",
+      "length_km": 39.2,
+      "rates": {
+        "I": 25500,
+        "II": 38500,
+        "III": 38500,
+        "IV": 51000,
+        "V": 51000
+      }
+    },
+    {
+      "sort_order": 415,
+      "name": "Pemalang-Batang · Pemalang → Pemalang/Sewaka",
+      "origin_name": "Pemalang",
+      "destination_name": "Pemalang/Sewaka",
+      "length_km": 39.2,
+      "rates": {
+        "I": 7500,
+        "II": 11000,
+        "III": 11000,
+        "IV": 14500,
+        "V": 14500
+      }
+    },
+    {
+      "sort_order": 416,
+      "name": "Pemalang-Batang · Pemalang/Sewaka → Batang",
+      "origin_name": "Pemalang/Sewaka",
+      "destination_name": "Batang",
+      "length_km": 39.2,
+      "rates": {
+        "I": 47500,
+        "II": 71000,
+        "III": 71000,
+        "IV": 95000,
+        "V": 95000
+      }
+    },
+    {
+      "sort_order": 417,
+      "name": "Pemalang-Batang · Pemalang/Sewaka → Pasekaran",
+      "origin_name": "Pemalang/Sewaka",
+      "destination_name": "Pasekaran",
+      "length_km": 39.2,
+      "rates": {
+        "I": 53000,
+        "II": 79500,
+        "III": 79500,
+        "IV": 106000,
+        "V": 106000
+      }
+    },
+    {
+      "sort_order": 418,
+      "name": "Pemalang-Batang · Pemalang/Sewaka → Pekalongan",
+      "origin_name": "Pemalang/Sewaka",
+      "destination_name": "Pekalongan",
+      "length_km": 39.2,
+      "rates": {
+        "I": 33000,
+        "II": 49500,
+        "III": 49500,
+        "IV": 66000,
+        "V": 66000
+      }
+    },
+    {
+      "sort_order": 419,
+      "name": "Pemalang-Batang · Pemalang/Sewaka → Pemalang",
+      "origin_name": "Pemalang/Sewaka",
+      "destination_name": "Pemalang",
+      "length_km": 39.2,
+      "rates": {
+        "I": 7500,
+        "II": 11000,
+        "III": 11000,
+        "IV": 14500,
+        "V": 14500
+      }
+    },
+    {
+      "sort_order": 440,
+      "name": "Batang-Semarang · Batang/Pasekaran → KIT Batang",
+      "origin_name": "Batang/Pasekaran",
+      "destination_name": "KIT Batang",
+      "length_km": 75.0,
+      "rates": {
+        "I": 51000,
+        "II": 76500,
+        "III": 76500,
+        "IV": 102000,
+        "V": 102000
+      }
+    },
+    {
+      "sort_order": 441,
+      "name": "Batang-Semarang · Batang/Pasekaran → Kalikangkung (Semarang)",
+      "origin_name": "Batang/Pasekaran",
+      "destination_name": "Kalikangkung (Semarang)",
+      "length_km": 75.0,
+      "rates": {
+        "I": 144500,
+        "II": 216500,
+        "III": 216500,
+        "IV": 289000,
+        "V": 289000
+      }
+    },
+    {
+      "sort_order": 442,
+      "name": "Batang-Semarang · Batang/Pasekaran → Kaliwungu",
+      "origin_name": "Batang/Pasekaran",
+      "destination_name": "Kaliwungu",
+      "length_km": 75.0,
+      "rates": {
+        "I": 123000,
+        "II": 184500,
+        "III": 184500,
+        "IV": 246000,
+        "V": 246000
+      }
+    },
+    {
+      "sort_order": 443,
+      "name": "Batang-Semarang · Batang/Pasekaran → Kandeman",
+      "origin_name": "Batang/Pasekaran",
+      "destination_name": "Kandeman",
+      "length_km": 75.0,
+      "rates": {
+        "I": 6000,
+        "II": 9500,
+        "III": 9500,
+        "IV": 12500,
+        "V": 12500
+      }
+    },
+    {
+      "sort_order": 444,
+      "name": "Batang-Semarang · Batang/Pasekaran → Kendal",
+      "origin_name": "Batang/Pasekaran",
+      "destination_name": "Kendal",
+      "length_km": 75.0,
+      "rates": {
+        "I": 97000,
+        "II": 145500,
+        "III": 145500,
+        "IV": 194000,
+        "V": 194000
+      }
+    },
+    {
+      "sort_order": 445,
+      "name": "Batang-Semarang · Batang/Pasekaran → Weleri",
+      "origin_name": "Batang/Pasekaran",
+      "destination_name": "Weleri",
+      "length_km": 75.0,
+      "rates": {
+        "I": 76000,
+        "II": 113500,
+        "III": 113500,
+        "IV": 151500,
+        "V": 151500
+      }
+    },
+    {
+      "sort_order": 446,
+      "name": "Batang-Semarang · KIT Batang → Batang/Pasekaran",
+      "origin_name": "KIT Batang",
+      "destination_name": "Batang/Pasekaran",
+      "length_km": 75.0,
+      "rates": {
+        "I": 51000,
+        "II": 76500,
+        "III": 76500,
+        "IV": 102000,
+        "V": 102000
+      }
+    },
+    {
+      "sort_order": 447,
+      "name": "Batang-Semarang · KIT Batang → Kalikangkung (Semarang)",
+      "origin_name": "KIT Batang",
+      "destination_name": "Kalikangkung (Semarang)",
+      "length_km": 75.0,
+      "rates": {
+        "I": 93500,
+        "II": 140000,
+        "III": 140000,
+        "IV": 187000,
+        "V": 187000
+      }
+    },
+    {
+      "sort_order": 448,
+      "name": "Batang-Semarang · KIT Batang → Kaliwungu",
+      "origin_name": "KIT Batang",
+      "destination_name": "Kaliwungu",
+      "length_km": 75.0,
+      "rates": {
+        "I": 72000,
+        "II": 108000,
+        "III": 108000,
+        "IV": 144000,
+        "V": 144000
+      }
+    },
+    {
+      "sort_order": 449,
+      "name": "Batang-Semarang · KIT Batang → Kandeman",
+      "origin_name": "KIT Batang",
+      "destination_name": "Kandeman",
+      "length_km": 75.0,
+      "rates": {
+        "I": 45000,
+        "II": 67500,
+        "III": 67500,
+        "IV": 90000,
+        "V": 90000
+      }
+    },
+    {
+      "sort_order": 450,
+      "name": "Batang-Semarang · KIT Batang → Kendal",
+      "origin_name": "KIT Batang",
+      "destination_name": "Kendal",
+      "length_km": 75.0,
+      "rates": {
+        "I": 46000,
+        "II": 69000,
+        "III": 69000,
+        "IV": 92000,
+        "V": 92000
+      }
+    },
+    {
+      "sort_order": 451,
+      "name": "Batang-Semarang · KIT Batang → Weleri",
+      "origin_name": "KIT Batang",
+      "destination_name": "Weleri",
+      "length_km": 75.0,
+      "rates": {
+        "I": 24500,
+        "II": 37000,
+        "III": 37000,
+        "IV": 49000,
+        "V": 49000
+      }
+    },
+    {
+      "sort_order": 452,
+      "name": "Batang-Semarang · Kalikangkung (Semarang) → Batang/Pasekaran",
+      "origin_name": "Kalikangkung (Semarang)",
+      "destination_name": "Batang/Pasekaran",
+      "length_km": 75.0,
+      "rates": {
+        "I": 144500,
+        "II": 216500,
+        "III": 216500,
+        "IV": 289000,
+        "V": 289000
+      }
+    },
+    {
+      "sort_order": 453,
+      "name": "Batang-Semarang · Kalikangkung (Semarang) → KIT Batang",
+      "origin_name": "Kalikangkung (Semarang)",
+      "destination_name": "KIT Batang",
+      "length_km": 75.0,
+      "rates": {
+        "I": 93500,
+        "II": 140000,
+        "III": 140000,
+        "IV": 187000,
+        "V": 187000
+      }
+    },
+    {
+      "sort_order": 454,
+      "name": "Batang-Semarang · Kalikangkung (Semarang) → Kaliwungu",
+      "origin_name": "Kalikangkung (Semarang)",
+      "destination_name": "Kaliwungu",
+      "length_km": 75.0,
+      "rates": {
+        "I": 21500,
+        "II": 32000,
+        "III": 32000,
+        "IV": 43000,
+        "V": 43000
+      }
+    },
+    {
+      "sort_order": 455,
+      "name": "Batang-Semarang · Kalikangkung (Semarang) → Kandeman",
+      "origin_name": "Kalikangkung (Semarang)",
+      "destination_name": "Kandeman",
+      "length_km": 75.0,
+      "rates": {
+        "I": 138000,
+        "II": 207000,
+        "III": 207000,
+        "IV": 276000,
+        "V": 276000
+      }
+    },
+    {
+      "sort_order": 456,
+      "name": "Batang-Semarang · Kalikangkung (Semarang) → Kendal",
+      "origin_name": "Kalikangkung (Semarang)",
+      "destination_name": "Kendal",
+      "length_km": 75.0,
+      "rates": {
+        "I": 47500,
+        "II": 71000,
+        "III": 71000,
+        "IV": 95000,
+        "V": 95000
+      }
+    },
+    {
+      "sort_order": 457,
+      "name": "Batang-Semarang · Kalikangkung (Semarang) → Weleri",
+      "origin_name": "Kalikangkung (Semarang)",
+      "destination_name": "Weleri",
+      "length_km": 75.0,
+      "rates": {
+        "I": 68500,
+        "II": 103000,
+        "III": 103000,
+        "IV": 137000,
+        "V": 137000
+      }
+    },
+    {
+      "sort_order": 458,
+      "name": "Batang-Semarang · Kaliwungu → Batang/Pasekaran",
+      "origin_name": "Kaliwungu",
+      "destination_name": "Batang/Pasekaran",
+      "length_km": 75.0,
+      "rates": {
+        "I": 123000,
+        "II": 184500,
+        "III": 184500,
+        "IV": 246000,
+        "V": 246000
+      }
+    },
+    {
+      "sort_order": 459,
+      "name": "Batang-Semarang · Kaliwungu → KIT Batang",
+      "origin_name": "Kaliwungu",
+      "destination_name": "KIT Batang",
+      "length_km": 75.0,
+      "rates": {
+        "I": 72000,
+        "II": 108000,
+        "III": 108000,
+        "IV": 144000,
+        "V": 144000
+      }
+    },
+    {
+      "sort_order": 460,
+      "name": "Batang-Semarang · Kaliwungu → Kalikangkung (Semarang)",
+      "origin_name": "Kaliwungu",
+      "destination_name": "Kalikangkung (Semarang)",
+      "length_km": 75.0,
+      "rates": {
+        "I": 21500,
+        "II": 32000,
+        "III": 32000,
+        "IV": 43000,
+        "V": 43000
+      }
+    },
+    {
+      "sort_order": 461,
+      "name": "Batang-Semarang · Kaliwungu → Kandeman",
+      "origin_name": "Kaliwungu",
+      "destination_name": "Kandeman",
+      "length_km": 75.0,
+      "rates": {
+        "I": 117000,
+        "II": 175500,
+        "III": 175500,
+        "IV": 234000,
+        "V": 234000
+      }
+    },
+    {
+      "sort_order": 462,
+      "name": "Batang-Semarang · Kaliwungu → Kendal",
+      "origin_name": "Kaliwungu",
+      "destination_name": "Kendal",
+      "length_km": 75.0,
+      "rates": {
+        "I": 26000,
+        "II": 39000,
+        "III": 39000,
+        "IV": 52000,
+        "V": 52000
+      }
+    },
+    {
+      "sort_order": 463,
+      "name": "Batang-Semarang · Kaliwungu → Weleri",
+      "origin_name": "Kaliwungu",
+      "destination_name": "Weleri",
+      "length_km": 75.0,
+      "rates": {
+        "I": 47000,
+        "II": 70500,
+        "III": 70500,
+        "IV": 94000,
+        "V": 94000
+      }
+    },
+    {
+      "sort_order": 464,
+      "name": "Batang-Semarang · Kandeman → Batang/Pasekaran",
+      "origin_name": "Kandeman",
+      "destination_name": "Batang/Pasekaran",
+      "length_km": 75.0,
+      "rates": {
+        "I": 6000,
+        "II": 9500,
+        "III": 9500,
+        "IV": 12500,
+        "V": 12500
+      }
+    },
+    {
+      "sort_order": 465,
+      "name": "Batang-Semarang · Kandeman → KIT Batang",
+      "origin_name": "Kandeman",
+      "destination_name": "KIT Batang",
+      "length_km": 75.0,
+      "rates": {
+        "I": 45000,
+        "II": 67500,
+        "III": 67500,
+        "IV": 90000,
+        "V": 90000
+      }
+    },
+    {
+      "sort_order": 466,
+      "name": "Batang-Semarang · Kandeman → Kalikangkung (Semarang)",
+      "origin_name": "Kandeman",
+      "destination_name": "Kalikangkung (Semarang)",
+      "length_km": 75.0,
+      "rates": {
+        "I": 138000,
+        "II": 207000,
+        "III": 207000,
+        "IV": 276000,
+        "V": 276000
+      }
+    },
+    {
+      "sort_order": 467,
+      "name": "Batang-Semarang · Kandeman → Kaliwungu",
+      "origin_name": "Kandeman",
+      "destination_name": "Kaliwungu",
+      "length_km": 75.0,
+      "rates": {
+        "I": 117000,
+        "II": 175500,
+        "III": 175500,
+        "IV": 234000,
+        "V": 234000
+      }
+    },
+    {
+      "sort_order": 468,
+      "name": "Batang-Semarang · Kandeman → Kendal",
+      "origin_name": "Kandeman",
+      "destination_name": "Kendal",
+      "length_km": 75.0,
+      "rates": {
+        "I": 91000,
+        "II": 136500,
+        "III": 136500,
+        "IV": 182000,
+        "V": 182000
+      }
+    },
+    {
+      "sort_order": 469,
+      "name": "Batang-Semarang · Kandeman → Weleri",
+      "origin_name": "Kandeman",
+      "destination_name": "Weleri",
+      "length_km": 75.0,
+      "rates": {
+        "I": 69500,
+        "II": 104000,
+        "III": 104000,
+        "IV": 139000,
+        "V": 139000
+      }
+    },
+    {
+      "sort_order": 470,
+      "name": "Batang-Semarang · Kendal → Batang/Pasekaran",
+      "origin_name": "Kendal",
+      "destination_name": "Batang/Pasekaran",
+      "length_km": 75.0,
+      "rates": {
+        "I": 97000,
+        "II": 145500,
+        "III": 145500,
+        "IV": 194000,
+        "V": 194000
+      }
+    },
+    {
+      "sort_order": 471,
+      "name": "Batang-Semarang · Kendal → KIT Batang",
+      "origin_name": "Kendal",
+      "destination_name": "KIT Batang",
+      "length_km": 75.0,
+      "rates": {
+        "I": 46000,
+        "II": 69000,
+        "III": 69000,
+        "IV": 92000,
+        "V": 92000
+      }
+    },
+    {
+      "sort_order": 472,
+      "name": "Batang-Semarang · Kendal → Kalikangkung (Semarang)",
+      "origin_name": "Kendal",
+      "destination_name": "Kalikangkung (Semarang)",
+      "length_km": 75.0,
+      "rates": {
+        "I": 47500,
+        "II": 71000,
+        "III": 71000,
+        "IV": 95000,
+        "V": 95000
+      }
+    },
+    {
+      "sort_order": 473,
+      "name": "Batang-Semarang · Kendal → Kaliwungu",
+      "origin_name": "Kendal",
+      "destination_name": "Kaliwungu",
+      "length_km": 75.0,
+      "rates": {
+        "I": 26000,
+        "II": 39000,
+        "III": 39000,
+        "IV": 52000,
+        "V": 52000
+      }
+    },
+    {
+      "sort_order": 474,
+      "name": "Batang-Semarang · Kendal → Kandeman",
+      "origin_name": "Kendal",
+      "destination_name": "Kandeman",
+      "length_km": 75.0,
+      "rates": {
+        "I": 91000,
+        "II": 136500,
+        "III": 136500,
+        "IV": 182000,
+        "V": 182000
+      }
+    },
+    {
+      "sort_order": 475,
+      "name": "Batang-Semarang · Kendal → Weleri",
+      "origin_name": "Kendal",
+      "destination_name": "Weleri",
+      "length_km": 75.0,
+      "rates": {
+        "I": 21000,
+        "II": 31500,
+        "III": 31500,
+        "IV": 42000,
+        "V": 42000
+      }
+    },
+    {
+      "sort_order": 476,
+      "name": "Batang-Semarang · Weleri → Batang/Pasekaran",
+      "origin_name": "Weleri",
+      "destination_name": "Batang/Pasekaran",
+      "length_km": 75.0,
+      "rates": {
+        "I": 76000,
+        "II": 113500,
+        "III": 113500,
+        "IV": 151500,
+        "V": 151500
+      }
+    },
+    {
+      "sort_order": 477,
+      "name": "Batang-Semarang · Weleri → KIT Batang",
+      "origin_name": "Weleri",
+      "destination_name": "KIT Batang",
+      "length_km": 75.0,
+      "rates": {
+        "I": 24500,
+        "II": 37000,
+        "III": 37000,
+        "IV": 49000,
+        "V": 49000
+      }
+    },
+    {
+      "sort_order": 478,
+      "name": "Batang-Semarang · Weleri → Kalikangkung (Semarang)",
+      "origin_name": "Weleri",
+      "destination_name": "Kalikangkung (Semarang)",
+      "length_km": 75.0,
+      "rates": {
+        "I": 68500,
+        "II": 103000,
+        "III": 103000,
+        "IV": 137000,
+        "V": 137000
+      }
+    },
+    {
+      "sort_order": 479,
+      "name": "Batang-Semarang · Weleri → Kaliwungu",
+      "origin_name": "Weleri",
+      "destination_name": "Kaliwungu",
+      "length_km": 75.0,
+      "rates": {
+        "I": 47000,
+        "II": 70500,
+        "III": 70500,
+        "IV": 94000,
+        "V": 94000
+      }
+    },
+    {
+      "sort_order": 480,
+      "name": "Batang-Semarang · Weleri → Kandeman",
+      "origin_name": "Weleri",
+      "destination_name": "Kandeman",
+      "length_km": 75.0,
+      "rates": {
+        "I": 69500,
+        "II": 104000,
+        "III": 104000,
+        "IV": 139000,
+        "V": 139000
+      }
+    },
+    {
+      "sort_order": 481,
+      "name": "Batang-Semarang · Weleri → Kendal",
+      "origin_name": "Weleri",
+      "destination_name": "Kendal",
+      "length_km": 75.0,
+      "rates": {
+        "I": 21000,
+        "II": 31500,
+        "III": 31500,
+        "IV": 42000,
+        "V": 42000
+      }
+    },
+    {
+      "sort_order": 500,
+      "name": "Semarang Seksi ABC · Banyumanik (Semarang) → Gayamsari (Semarang)",
+      "origin_name": "Banyumanik (Semarang)",
+      "destination_name": "Gayamsari (Semarang)",
+      "length_km": 24.75,
+      "rates": {
+        "I": 6000,
+        "II": 9000,
+        "III": 9000,
+        "IV": 12000,
+        "V": 12000
+      }
+    },
+    {
+      "sort_order": 501,
+      "name": "Semarang Seksi ABC · Banyumanik (Semarang) → Jatingaleh (Semarang)",
+      "origin_name": "Banyumanik (Semarang)",
+      "destination_name": "Jatingaleh (Semarang)",
+      "length_km": 24.75,
+      "rates": {
+        "I": 6000,
+        "II": 9000,
+        "III": 9000,
+        "IV": 12000,
+        "V": 12000
+      }
+    },
+    {
+      "sort_order": 502,
+      "name": "Semarang Seksi ABC · Banyumanik (Semarang) → Kalikangkung (Semarang)",
+      "origin_name": "Banyumanik (Semarang)",
+      "destination_name": "Kalikangkung (Semarang)",
+      "length_km": 24.75,
+      "rates": {
+        "I": 6000,
+        "II": 9000,
+        "III": 9000,
+        "IV": 12000,
+        "V": 12000
+      }
+    },
+    {
+      "sort_order": 503,
+      "name": "Semarang Seksi ABC · Banyumanik (Semarang) → Krapyak (Semarang)",
+      "origin_name": "Banyumanik (Semarang)",
+      "destination_name": "Krapyak (Semarang)",
+      "length_km": 24.75,
+      "rates": {
+        "I": 6000,
+        "II": 9000,
+        "III": 9000,
+        "IV": 12000,
+        "V": 12000
+      }
+    },
+    {
+      "sort_order": 504,
+      "name": "Semarang Seksi ABC · Banyumanik (Semarang) → Manyaran (Semarang)",
+      "origin_name": "Banyumanik (Semarang)",
+      "destination_name": "Manyaran (Semarang)",
+      "length_km": 24.75,
+      "rates": {
+        "I": 6000,
+        "II": 9000,
+        "III": 9000,
+        "IV": 12000,
+        "V": 12000
+      }
+    },
+    {
+      "sort_order": 505,
+      "name": "Semarang Seksi ABC · Banyumanik (Semarang) → Muktiharjo (Semarang)",
+      "origin_name": "Banyumanik (Semarang)",
+      "destination_name": "Muktiharjo (Semarang)",
+      "length_km": 24.75,
+      "rates": {
+        "I": 6000,
+        "II": 9000,
+        "III": 9000,
+        "IV": 12000,
+        "V": 12000
+      }
+    },
+    {
+      "sort_order": 506,
+      "name": "Semarang Seksi ABC · Banyumanik (Semarang) → Srondol (Semarang)",
+      "origin_name": "Banyumanik (Semarang)",
+      "destination_name": "Srondol (Semarang)",
+      "length_km": 24.75,
+      "rates": {
+        "I": 6000,
+        "II": 9000,
+        "III": 9000,
+        "IV": 12000,
+        "V": 12000
+      }
+    },
+    {
+      "sort_order": 507,
+      "name": "Semarang Seksi ABC · Banyumanik (Semarang) → Tembalang (Semarang)",
+      "origin_name": "Banyumanik (Semarang)",
+      "destination_name": "Tembalang (Semarang)",
+      "length_km": 24.75,
+      "rates": {
+        "I": 6000,
+        "II": 9000,
+        "III": 9000,
+        "IV": 12000,
+        "V": 12000
+      }
+    },
+    {
+      "sort_order": 508,
+      "name": "Semarang Seksi ABC · Gayamsari (Semarang) → Banyumanik (Semarang)",
+      "origin_name": "Gayamsari (Semarang)",
+      "destination_name": "Banyumanik (Semarang)",
+      "length_km": 24.75,
+      "rates": {
+        "I": 6000,
+        "II": 9000,
+        "III": 9000,
+        "IV": 12000,
+        "V": 12000
+      }
+    },
+    {
+      "sort_order": 509,
+      "name": "Semarang Seksi ABC · Gayamsari (Semarang) → Jatingaleh (Semarang)",
+      "origin_name": "Gayamsari (Semarang)",
+      "destination_name": "Jatingaleh (Semarang)",
+      "length_km": 24.75,
+      "rates": {
+        "I": 6000,
+        "II": 9000,
+        "III": 9000,
+        "IV": 12000,
+        "V": 12000
+      }
+    },
+    {
+      "sort_order": 510,
+      "name": "Semarang Seksi ABC · Gayamsari (Semarang) → Kalikangkung (Semarang)",
+      "origin_name": "Gayamsari (Semarang)",
+      "destination_name": "Kalikangkung (Semarang)",
+      "length_km": 24.75,
+      "rates": {
+        "I": 6000,
+        "II": 9000,
+        "III": 9000,
+        "IV": 12000,
+        "V": 12000
+      }
+    },
+    {
+      "sort_order": 511,
+      "name": "Semarang Seksi ABC · Gayamsari (Semarang) → Krapyak (Semarang)",
+      "origin_name": "Gayamsari (Semarang)",
+      "destination_name": "Krapyak (Semarang)",
+      "length_km": 24.75,
+      "rates": {
+        "I": 6000,
+        "II": 9000,
+        "III": 9000,
+        "IV": 12000,
+        "V": 12000
+      }
+    },
+    {
+      "sort_order": 512,
+      "name": "Semarang Seksi ABC · Gayamsari (Semarang) → Manyaran (Semarang)",
+      "origin_name": "Gayamsari (Semarang)",
+      "destination_name": "Manyaran (Semarang)",
+      "length_km": 24.75,
+      "rates": {
+        "I": 6000,
+        "II": 9000,
+        "III": 9000,
+        "IV": 12000,
+        "V": 12000
+      }
+    },
+    {
+      "sort_order": 513,
+      "name": "Semarang Seksi ABC · Gayamsari (Semarang) → Muktiharjo (Semarang)",
+      "origin_name": "Gayamsari (Semarang)",
+      "destination_name": "Muktiharjo (Semarang)",
+      "length_km": 24.75,
+      "rates": {
+        "I": 6000,
+        "II": 9000,
+        "III": 9000,
+        "IV": 12000,
+        "V": 12000
+      }
+    },
+    {
+      "sort_order": 514,
+      "name": "Semarang Seksi ABC · Gayamsari (Semarang) → Srondol (Semarang)",
+      "origin_name": "Gayamsari (Semarang)",
+      "destination_name": "Srondol (Semarang)",
+      "length_km": 24.75,
+      "rates": {
+        "I": 6000,
+        "II": 9000,
+        "III": 9000,
+        "IV": 12000,
+        "V": 12000
+      }
+    },
+    {
+      "sort_order": 515,
+      "name": "Semarang Seksi ABC · Gayamsari (Semarang) → Tembalang (Semarang)",
+      "origin_name": "Gayamsari (Semarang)",
+      "destination_name": "Tembalang (Semarang)",
+      "length_km": 24.75,
+      "rates": {
+        "I": 6000,
+        "II": 9000,
+        "III": 9000,
+        "IV": 12000,
+        "V": 12000
+      }
+    },
+    {
+      "sort_order": 516,
+      "name": "Semarang Seksi ABC · Jatingaleh (Semarang) → Banyumanik (Semarang)",
+      "origin_name": "Jatingaleh (Semarang)",
+      "destination_name": "Banyumanik (Semarang)",
+      "length_km": 24.75,
+      "rates": {
+        "I": 6000,
+        "II": 9000,
+        "III": 9000,
+        "IV": 12000,
+        "V": 12000
+      }
+    },
+    {
+      "sort_order": 517,
+      "name": "Semarang Seksi ABC · Jatingaleh (Semarang) → Gayamsari (Semarang)",
+      "origin_name": "Jatingaleh (Semarang)",
+      "destination_name": "Gayamsari (Semarang)",
+      "length_km": 24.75,
+      "rates": {
+        "I": 6000,
+        "II": 9000,
+        "III": 9000,
+        "IV": 12000,
+        "V": 12000
+      }
+    },
+    {
+      "sort_order": 518,
+      "name": "Semarang Seksi ABC · Jatingaleh (Semarang) → Kalikangkung (Semarang)",
+      "origin_name": "Jatingaleh (Semarang)",
+      "destination_name": "Kalikangkung (Semarang)",
+      "length_km": 24.75,
+      "rates": {
+        "I": 6000,
+        "II": 9000,
+        "III": 9000,
+        "IV": 12000,
+        "V": 12000
+      }
+    },
+    {
+      "sort_order": 519,
+      "name": "Semarang Seksi ABC · Jatingaleh (Semarang) → Krapyak (Semarang)",
+      "origin_name": "Jatingaleh (Semarang)",
+      "destination_name": "Krapyak (Semarang)",
+      "length_km": 24.75,
+      "rates": {
+        "I": 6000,
+        "II": 9000,
+        "III": 9000,
+        "IV": 12000,
+        "V": 12000
+      }
+    },
+    {
+      "sort_order": 520,
+      "name": "Semarang Seksi ABC · Jatingaleh (Semarang) → Manyaran (Semarang)",
+      "origin_name": "Jatingaleh (Semarang)",
+      "destination_name": "Manyaran (Semarang)",
+      "length_km": 24.75,
+      "rates": {
+        "I": 6000,
+        "II": 9000,
+        "III": 9000,
+        "IV": 12000,
+        "V": 12000
+      }
+    },
+    {
+      "sort_order": 521,
+      "name": "Semarang Seksi ABC · Jatingaleh (Semarang) → Muktiharjo (Semarang)",
+      "origin_name": "Jatingaleh (Semarang)",
+      "destination_name": "Muktiharjo (Semarang)",
+      "length_km": 24.75,
+      "rates": {
+        "I": 6000,
+        "II": 9000,
+        "III": 9000,
+        "IV": 12000,
+        "V": 12000
+      }
+    },
+    {
+      "sort_order": 522,
+      "name": "Semarang Seksi ABC · Jatingaleh (Semarang) → Srondol (Semarang)",
+      "origin_name": "Jatingaleh (Semarang)",
+      "destination_name": "Srondol (Semarang)",
+      "length_km": 24.75,
+      "rates": {
+        "I": 6000,
+        "II": 9000,
+        "III": 9000,
+        "IV": 12000,
+        "V": 12000
+      }
+    },
+    {
+      "sort_order": 523,
+      "name": "Semarang Seksi ABC · Jatingaleh (Semarang) → Tembalang (Semarang)",
+      "origin_name": "Jatingaleh (Semarang)",
+      "destination_name": "Tembalang (Semarang)",
+      "length_km": 24.75,
+      "rates": {
+        "I": 6000,
+        "II": 9000,
+        "III": 9000,
+        "IV": 12000,
+        "V": 12000
+      }
+    },
+    {
+      "sort_order": 524,
+      "name": "Semarang Seksi ABC · Kalikangkung (Semarang) → Banyumanik (Semarang)",
+      "origin_name": "Kalikangkung (Semarang)",
+      "destination_name": "Banyumanik (Semarang)",
+      "length_km": 24.75,
+      "rates": {
+        "I": 6000,
+        "II": 9000,
+        "III": 9000,
+        "IV": 12000,
+        "V": 12000
+      }
+    },
+    {
+      "sort_order": 525,
+      "name": "Semarang Seksi ABC · Kalikangkung (Semarang) → Gayamsari (Semarang)",
+      "origin_name": "Kalikangkung (Semarang)",
+      "destination_name": "Gayamsari (Semarang)",
+      "length_km": 24.75,
+      "rates": {
+        "I": 6000,
+        "II": 9000,
+        "III": 9000,
+        "IV": 12000,
+        "V": 12000
+      }
+    },
+    {
+      "sort_order": 526,
+      "name": "Semarang Seksi ABC · Kalikangkung (Semarang) → Jatingaleh (Semarang)",
+      "origin_name": "Kalikangkung (Semarang)",
+      "destination_name": "Jatingaleh (Semarang)",
+      "length_km": 24.75,
+      "rates": {
+        "I": 6000,
+        "II": 9000,
+        "III": 9000,
+        "IV": 12000,
+        "V": 12000
+      }
+    },
+    {
+      "sort_order": 527,
+      "name": "Semarang Seksi ABC · Kalikangkung (Semarang) → Krapyak (Semarang)",
+      "origin_name": "Kalikangkung (Semarang)",
+      "destination_name": "Krapyak (Semarang)",
+      "length_km": 24.75,
+      "rates": {
+        "I": 6000,
+        "II": 9000,
+        "III": 9000,
+        "IV": 12000,
+        "V": 12000
+      }
+    },
+    {
+      "sort_order": 528,
+      "name": "Semarang Seksi ABC · Kalikangkung (Semarang) → Manyaran (Semarang)",
+      "origin_name": "Kalikangkung (Semarang)",
+      "destination_name": "Manyaran (Semarang)",
+      "length_km": 24.75,
+      "rates": {
+        "I": 6000,
+        "II": 9000,
+        "III": 9000,
+        "IV": 12000,
+        "V": 12000
+      }
+    },
+    {
+      "sort_order": 529,
+      "name": "Semarang Seksi ABC · Kalikangkung (Semarang) → Muktiharjo (Semarang)",
+      "origin_name": "Kalikangkung (Semarang)",
+      "destination_name": "Muktiharjo (Semarang)",
+      "length_km": 24.75,
+      "rates": {
+        "I": 6000,
+        "II": 9000,
+        "III": 9000,
+        "IV": 12000,
+        "V": 12000
+      }
+    },
+    {
+      "sort_order": 530,
+      "name": "Semarang Seksi ABC · Kalikangkung (Semarang) → Srondol (Semarang)",
+      "origin_name": "Kalikangkung (Semarang)",
+      "destination_name": "Srondol (Semarang)",
+      "length_km": 24.75,
+      "rates": {
+        "I": 6000,
+        "II": 9000,
+        "III": 9000,
+        "IV": 12000,
+        "V": 12000
+      }
+    },
+    {
+      "sort_order": 531,
+      "name": "Semarang Seksi ABC · Kalikangkung (Semarang) → Tembalang (Semarang)",
+      "origin_name": "Kalikangkung (Semarang)",
+      "destination_name": "Tembalang (Semarang)",
+      "length_km": 24.75,
+      "rates": {
+        "I": 6000,
+        "II": 9000,
+        "III": 9000,
+        "IV": 12000,
+        "V": 12000
+      }
+    },
+    {
+      "sort_order": 532,
+      "name": "Semarang Seksi ABC · Krapyak (Semarang) → Banyumanik (Semarang)",
+      "origin_name": "Krapyak (Semarang)",
+      "destination_name": "Banyumanik (Semarang)",
+      "length_km": 24.75,
+      "rates": {
+        "I": 6000,
+        "II": 9000,
+        "III": 9000,
+        "IV": 12000,
+        "V": 12000
+      }
+    },
+    {
+      "sort_order": 533,
+      "name": "Semarang Seksi ABC · Krapyak (Semarang) → Gayamsari (Semarang)",
+      "origin_name": "Krapyak (Semarang)",
+      "destination_name": "Gayamsari (Semarang)",
+      "length_km": 24.75,
+      "rates": {
+        "I": 6000,
+        "II": 9000,
+        "III": 9000,
+        "IV": 12000,
+        "V": 12000
+      }
+    },
+    {
+      "sort_order": 534,
+      "name": "Semarang Seksi ABC · Krapyak (Semarang) → Jatingaleh (Semarang)",
+      "origin_name": "Krapyak (Semarang)",
+      "destination_name": "Jatingaleh (Semarang)",
+      "length_km": 24.75,
+      "rates": {
+        "I": 6000,
+        "II": 9000,
+        "III": 9000,
+        "IV": 12000,
+        "V": 12000
+      }
+    },
+    {
+      "sort_order": 535,
+      "name": "Semarang Seksi ABC · Krapyak (Semarang) → Kalikangkung (Semarang)",
+      "origin_name": "Krapyak (Semarang)",
+      "destination_name": "Kalikangkung (Semarang)",
+      "length_km": 24.75,
+      "rates": {
+        "I": 6000,
+        "II": 9000,
+        "III": 9000,
+        "IV": 12000,
+        "V": 12000
+      }
+    },
+    {
+      "sort_order": 536,
+      "name": "Semarang Seksi ABC · Krapyak (Semarang) → Manyaran (Semarang)",
+      "origin_name": "Krapyak (Semarang)",
+      "destination_name": "Manyaran (Semarang)",
+      "length_km": 24.75,
+      "rates": {
+        "I": 6000,
+        "II": 9000,
+        "III": 9000,
+        "IV": 12000,
+        "V": 12000
+      }
+    },
+    {
+      "sort_order": 537,
+      "name": "Semarang Seksi ABC · Krapyak (Semarang) → Muktiharjo (Semarang)",
+      "origin_name": "Krapyak (Semarang)",
+      "destination_name": "Muktiharjo (Semarang)",
+      "length_km": 24.75,
+      "rates": {
+        "I": 6000,
+        "II": 9000,
+        "III": 9000,
+        "IV": 12000,
+        "V": 12000
+      }
+    },
+    {
+      "sort_order": 538,
+      "name": "Semarang Seksi ABC · Krapyak (Semarang) → Srondol (Semarang)",
+      "origin_name": "Krapyak (Semarang)",
+      "destination_name": "Srondol (Semarang)",
+      "length_km": 24.75,
+      "rates": {
+        "I": 6000,
+        "II": 9000,
+        "III": 9000,
+        "IV": 12000,
+        "V": 12000
+      }
+    },
+    {
+      "sort_order": 539,
+      "name": "Semarang Seksi ABC · Krapyak (Semarang) → Tembalang (Semarang)",
+      "origin_name": "Krapyak (Semarang)",
+      "destination_name": "Tembalang (Semarang)",
+      "length_km": 24.75,
+      "rates": {
+        "I": 6000,
+        "II": 9000,
+        "III": 9000,
+        "IV": 12000,
+        "V": 12000
+      }
+    },
+    {
+      "sort_order": 540,
+      "name": "Semarang Seksi ABC · Manyaran (Semarang) → Banyumanik (Semarang)",
+      "origin_name": "Manyaran (Semarang)",
+      "destination_name": "Banyumanik (Semarang)",
+      "length_km": 24.75,
+      "rates": {
+        "I": 6000,
+        "II": 9000,
+        "III": 9000,
+        "IV": 12000,
+        "V": 12000
+      }
+    },
+    {
+      "sort_order": 541,
+      "name": "Semarang Seksi ABC · Manyaran (Semarang) → Gayamsari (Semarang)",
+      "origin_name": "Manyaran (Semarang)",
+      "destination_name": "Gayamsari (Semarang)",
+      "length_km": 24.75,
+      "rates": {
+        "I": 6000,
+        "II": 9000,
+        "III": 9000,
+        "IV": 12000,
+        "V": 12000
+      }
+    },
+    {
+      "sort_order": 542,
+      "name": "Semarang Seksi ABC · Manyaran (Semarang) → Jatingaleh (Semarang)",
+      "origin_name": "Manyaran (Semarang)",
+      "destination_name": "Jatingaleh (Semarang)",
+      "length_km": 24.75,
+      "rates": {
+        "I": 6000,
+        "II": 9000,
+        "III": 9000,
+        "IV": 12000,
+        "V": 12000
+      }
+    },
+    {
+      "sort_order": 543,
+      "name": "Semarang Seksi ABC · Manyaran (Semarang) → Kalikangkung (Semarang)",
+      "origin_name": "Manyaran (Semarang)",
+      "destination_name": "Kalikangkung (Semarang)",
+      "length_km": 24.75,
+      "rates": {
+        "I": 6000,
+        "II": 9000,
+        "III": 9000,
+        "IV": 12000,
+        "V": 12000
+      }
+    },
+    {
+      "sort_order": 544,
+      "name": "Semarang Seksi ABC · Manyaran (Semarang) → Krapyak (Semarang)",
+      "origin_name": "Manyaran (Semarang)",
+      "destination_name": "Krapyak (Semarang)",
+      "length_km": 24.75,
+      "rates": {
+        "I": 6000,
+        "II": 9000,
+        "III": 9000,
+        "IV": 12000,
+        "V": 12000
+      }
+    },
+    {
+      "sort_order": 545,
+      "name": "Semarang Seksi ABC · Manyaran (Semarang) → Muktiharjo (Semarang)",
+      "origin_name": "Manyaran (Semarang)",
+      "destination_name": "Muktiharjo (Semarang)",
+      "length_km": 24.75,
+      "rates": {
+        "I": 6000,
+        "II": 9000,
+        "III": 9000,
+        "IV": 12000,
+        "V": 12000
+      }
+    },
+    {
+      "sort_order": 546,
+      "name": "Semarang Seksi ABC · Manyaran (Semarang) → Srondol (Semarang)",
+      "origin_name": "Manyaran (Semarang)",
+      "destination_name": "Srondol (Semarang)",
+      "length_km": 24.75,
+      "rates": {
+        "I": 6000,
+        "II": 9000,
+        "III": 9000,
+        "IV": 12000,
+        "V": 12000
+      }
+    },
+    {
+      "sort_order": 547,
+      "name": "Semarang Seksi ABC · Manyaran (Semarang) → Tembalang (Semarang)",
+      "origin_name": "Manyaran (Semarang)",
+      "destination_name": "Tembalang (Semarang)",
+      "length_km": 24.75,
+      "rates": {
+        "I": 6000,
+        "II": 9000,
+        "III": 9000,
+        "IV": 12000,
+        "V": 12000
+      }
+    },
+    {
+      "sort_order": 548,
+      "name": "Semarang Seksi ABC · Muktiharjo (Semarang) → Banyumanik (Semarang)",
+      "origin_name": "Muktiharjo (Semarang)",
+      "destination_name": "Banyumanik (Semarang)",
+      "length_km": 24.75,
+      "rates": {
+        "I": 6000,
+        "II": 9000,
+        "III": 9000,
+        "IV": 12000,
+        "V": 12000
+      }
+    },
+    {
+      "sort_order": 549,
+      "name": "Semarang Seksi ABC · Muktiharjo (Semarang) → Gayamsari (Semarang)",
+      "origin_name": "Muktiharjo (Semarang)",
+      "destination_name": "Gayamsari (Semarang)",
+      "length_km": 24.75,
+      "rates": {
+        "I": 6000,
+        "II": 9000,
+        "III": 9000,
+        "IV": 12000,
+        "V": 12000
+      }
+    },
+    {
+      "sort_order": 550,
+      "name": "Semarang Seksi ABC · Muktiharjo (Semarang) → Jatingaleh (Semarang)",
+      "origin_name": "Muktiharjo (Semarang)",
+      "destination_name": "Jatingaleh (Semarang)",
+      "length_km": 24.75,
+      "rates": {
+        "I": 6000,
+        "II": 9000,
+        "III": 9000,
+        "IV": 12000,
+        "V": 12000
+      }
+    },
+    {
+      "sort_order": 551,
+      "name": "Semarang Seksi ABC · Muktiharjo (Semarang) → Kalikangkung (Semarang)",
+      "origin_name": "Muktiharjo (Semarang)",
+      "destination_name": "Kalikangkung (Semarang)",
+      "length_km": 24.75,
+      "rates": {
+        "I": 6000,
+        "II": 9000,
+        "III": 9000,
+        "IV": 12000,
+        "V": 12000
+      }
+    },
+    {
+      "sort_order": 552,
+      "name": "Semarang Seksi ABC · Muktiharjo (Semarang) → Krapyak (Semarang)",
+      "origin_name": "Muktiharjo (Semarang)",
+      "destination_name": "Krapyak (Semarang)",
+      "length_km": 24.75,
+      "rates": {
+        "I": 6000,
+        "II": 9000,
+        "III": 9000,
+        "IV": 12000,
+        "V": 12000
+      }
+    },
+    {
+      "sort_order": 553,
+      "name": "Semarang Seksi ABC · Muktiharjo (Semarang) → Manyaran (Semarang)",
+      "origin_name": "Muktiharjo (Semarang)",
+      "destination_name": "Manyaran (Semarang)",
+      "length_km": 24.75,
+      "rates": {
+        "I": 6000,
+        "II": 9000,
+        "III": 9000,
+        "IV": 12000,
+        "V": 12000
+      }
+    },
+    {
+      "sort_order": 554,
+      "name": "Semarang Seksi ABC · Muktiharjo (Semarang) → Srondol (Semarang)",
+      "origin_name": "Muktiharjo (Semarang)",
+      "destination_name": "Srondol (Semarang)",
+      "length_km": 24.75,
+      "rates": {
+        "I": 6000,
+        "II": 9000,
+        "III": 9000,
+        "IV": 12000,
+        "V": 12000
+      }
+    },
+    {
+      "sort_order": 555,
+      "name": "Semarang Seksi ABC · Muktiharjo (Semarang) → Tembalang (Semarang)",
+      "origin_name": "Muktiharjo (Semarang)",
+      "destination_name": "Tembalang (Semarang)",
+      "length_km": 24.75,
+      "rates": {
+        "I": 6000,
+        "II": 9000,
+        "III": 9000,
+        "IV": 12000,
+        "V": 12000
+      }
+    },
+    {
+      "sort_order": 556,
+      "name": "Semarang Seksi ABC · Srondol (Semarang) → Banyumanik (Semarang)",
+      "origin_name": "Srondol (Semarang)",
+      "destination_name": "Banyumanik (Semarang)",
+      "length_km": 24.75,
+      "rates": {
+        "I": 6000,
+        "II": 9000,
+        "III": 9000,
+        "IV": 12000,
+        "V": 12000
+      }
+    },
+    {
+      "sort_order": 557,
+      "name": "Semarang Seksi ABC · Srondol (Semarang) → Gayamsari (Semarang)",
+      "origin_name": "Srondol (Semarang)",
+      "destination_name": "Gayamsari (Semarang)",
+      "length_km": 24.75,
+      "rates": {
+        "I": 6000,
+        "II": 9000,
+        "III": 9000,
+        "IV": 12000,
+        "V": 12000
+      }
+    },
+    {
+      "sort_order": 558,
+      "name": "Semarang Seksi ABC · Srondol (Semarang) → Jatingaleh (Semarang)",
+      "origin_name": "Srondol (Semarang)",
+      "destination_name": "Jatingaleh (Semarang)",
+      "length_km": 24.75,
+      "rates": {
+        "I": 6000,
+        "II": 9000,
+        "III": 9000,
+        "IV": 12000,
+        "V": 12000
+      }
+    },
+    {
+      "sort_order": 559,
+      "name": "Semarang Seksi ABC · Srondol (Semarang) → Kalikangkung (Semarang)",
+      "origin_name": "Srondol (Semarang)",
+      "destination_name": "Kalikangkung (Semarang)",
+      "length_km": 24.75,
+      "rates": {
+        "I": 6000,
+        "II": 9000,
+        "III": 9000,
+        "IV": 12000,
+        "V": 12000
+      }
+    },
+    {
+      "sort_order": 560,
+      "name": "Semarang Seksi ABC · Srondol (Semarang) → Krapyak (Semarang)",
+      "origin_name": "Srondol (Semarang)",
+      "destination_name": "Krapyak (Semarang)",
+      "length_km": 24.75,
+      "rates": {
+        "I": 6000,
+        "II": 9000,
+        "III": 9000,
+        "IV": 12000,
+        "V": 12000
+      }
+    },
+    {
+      "sort_order": 561,
+      "name": "Semarang Seksi ABC · Srondol (Semarang) → Manyaran (Semarang)",
+      "origin_name": "Srondol (Semarang)",
+      "destination_name": "Manyaran (Semarang)",
+      "length_km": 24.75,
+      "rates": {
+        "I": 6000,
+        "II": 9000,
+        "III": 9000,
+        "IV": 12000,
+        "V": 12000
+      }
+    },
+    {
+      "sort_order": 562,
+      "name": "Semarang Seksi ABC · Srondol (Semarang) → Muktiharjo (Semarang)",
+      "origin_name": "Srondol (Semarang)",
+      "destination_name": "Muktiharjo (Semarang)",
+      "length_km": 24.75,
+      "rates": {
+        "I": 6000,
+        "II": 9000,
+        "III": 9000,
+        "IV": 12000,
+        "V": 12000
+      }
+    },
+    {
+      "sort_order": 563,
+      "name": "Semarang Seksi ABC · Srondol (Semarang) → Tembalang (Semarang)",
+      "origin_name": "Srondol (Semarang)",
+      "destination_name": "Tembalang (Semarang)",
+      "length_km": 24.75,
+      "rates": {
+        "I": 6000,
+        "II": 9000,
+        "III": 9000,
+        "IV": 12000,
+        "V": 12000
+      }
+    },
+    {
+      "sort_order": 564,
+      "name": "Semarang Seksi ABC · Tembalang (Semarang) → Banyumanik (Semarang)",
+      "origin_name": "Tembalang (Semarang)",
+      "destination_name": "Banyumanik (Semarang)",
+      "length_km": 24.75,
+      "rates": {
+        "I": 6000,
+        "II": 9000,
+        "III": 9000,
+        "IV": 12000,
+        "V": 12000
+      }
+    },
+    {
+      "sort_order": 565,
+      "name": "Semarang Seksi ABC · Tembalang (Semarang) → Gayamsari (Semarang)",
+      "origin_name": "Tembalang (Semarang)",
+      "destination_name": "Gayamsari (Semarang)",
+      "length_km": 24.75,
+      "rates": {
+        "I": 6000,
+        "II": 9000,
+        "III": 9000,
+        "IV": 12000,
+        "V": 12000
+      }
+    },
+    {
+      "sort_order": 566,
+      "name": "Semarang Seksi ABC · Tembalang (Semarang) → Jatingaleh (Semarang)",
+      "origin_name": "Tembalang (Semarang)",
+      "destination_name": "Jatingaleh (Semarang)",
+      "length_km": 24.75,
+      "rates": {
+        "I": 6000,
+        "II": 9000,
+        "III": 9000,
+        "IV": 12000,
+        "V": 12000
+      }
+    },
+    {
+      "sort_order": 567,
+      "name": "Semarang Seksi ABC · Tembalang (Semarang) → Kalikangkung (Semarang)",
+      "origin_name": "Tembalang (Semarang)",
+      "destination_name": "Kalikangkung (Semarang)",
+      "length_km": 24.75,
+      "rates": {
+        "I": 6000,
+        "II": 9000,
+        "III": 9000,
+        "IV": 12000,
+        "V": 12000
+      }
+    },
+    {
+      "sort_order": 568,
+      "name": "Semarang Seksi ABC · Tembalang (Semarang) → Krapyak (Semarang)",
+      "origin_name": "Tembalang (Semarang)",
+      "destination_name": "Krapyak (Semarang)",
+      "length_km": 24.75,
+      "rates": {
+        "I": 6000,
+        "II": 9000,
+        "III": 9000,
+        "IV": 12000,
+        "V": 12000
+      }
+    },
+    {
+      "sort_order": 569,
+      "name": "Semarang Seksi ABC · Tembalang (Semarang) → Manyaran (Semarang)",
+      "origin_name": "Tembalang (Semarang)",
+      "destination_name": "Manyaran (Semarang)",
+      "length_km": 24.75,
+      "rates": {
+        "I": 6000,
+        "II": 9000,
+        "III": 9000,
+        "IV": 12000,
+        "V": 12000
+      }
+    },
+    {
+      "sort_order": 570,
+      "name": "Semarang Seksi ABC · Tembalang (Semarang) → Muktiharjo (Semarang)",
+      "origin_name": "Tembalang (Semarang)",
+      "destination_name": "Muktiharjo (Semarang)",
+      "length_km": 24.75,
+      "rates": {
+        "I": 6000,
+        "II": 9000,
+        "III": 9000,
+        "IV": 12000,
+        "V": 12000
+      }
+    },
+    {
+      "sort_order": 571,
+      "name": "Semarang Seksi ABC · Tembalang (Semarang) → Srondol (Semarang)",
+      "origin_name": "Tembalang (Semarang)",
+      "destination_name": "Srondol (Semarang)",
+      "length_km": 24.75,
+      "rates": {
+        "I": 6000,
+        "II": 9000,
+        "III": 9000,
+        "IV": 12000,
+        "V": 12000
+      }
+    },
+    {
+      "sort_order": 530,
+      "name": "Semarang-Solo · Banyumanik (Semarang) → Bawen",
+      "origin_name": "Banyumanik (Semarang)",
+      "destination_name": "Bawen",
+      "length_km": 72.64,
+      "rates": {
+        "I": 22000,
+        "II": 33000,
+        "III": 33000,
+        "IV": 43500,
+        "V": 43500
+      }
+    },
+    {
+      "sort_order": 531,
+      "name": "Semarang-Solo · Banyumanik (Semarang) → Boyolali",
+      "origin_name": "Banyumanik (Semarang)",
+      "destination_name": "Boyolali",
+      "length_km": 72.64,
+      "rates": {
+        "I": 80000,
+        "II": 120500,
+        "III": 120500,
+        "IV": 160500,
+        "V": 160500
+      }
+    },
+    {
+      "sort_order": 532,
+      "name": "Semarang-Solo · Banyumanik (Semarang) → Colomadu",
+      "origin_name": "Banyumanik (Semarang)",
+      "destination_name": "Colomadu",
+      "length_km": 72.64,
+      "rates": {
+        "I": 92000,
+        "II": 138500,
+        "III": 138500,
+        "IV": 184500,
+        "V": 184500
+      }
+    },
+    {
+      "sort_order": 533,
+      "name": "Semarang-Solo · Banyumanik (Semarang) → Kartasura",
+      "origin_name": "Banyumanik (Semarang)",
+      "destination_name": "Kartasura",
+      "length_km": 72.64,
+      "rates": {
+        "I": 92000,
+        "II": 138500,
+        "III": 138500,
+        "IV": 184500,
+        "V": 184500
+      }
+    },
+    {
+      "sort_order": 534,
+      "name": "Semarang-Solo · Banyumanik (Semarang) → Salatiga",
+      "origin_name": "Banyumanik (Semarang)",
+      "destination_name": "Salatiga",
+      "length_km": 72.64,
+      "rates": {
+        "I": 47000,
+        "II": 70000,
+        "III": 70000,
+        "IV": 93500,
+        "V": 93500
+      }
+    },
+    {
+      "sort_order": 535,
+      "name": "Semarang-Solo · Banyumanik (Semarang) → Ungaran",
+      "origin_name": "Banyumanik (Semarang)",
+      "destination_name": "Ungaran",
+      "length_km": 72.64,
+      "rates": {
+        "I": 10500,
+        "II": 15500,
+        "III": 15500,
+        "IV": 21000,
+        "V": 21000
+      }
+    },
+    {
+      "sort_order": 536,
+      "name": "Semarang-Solo · Bawen → Banyumanik (Semarang)",
+      "origin_name": "Bawen",
+      "destination_name": "Banyumanik (Semarang)",
+      "length_km": 72.64,
+      "rates": {
+        "I": 22000,
+        "II": 33000,
+        "III": 33000,
+        "IV": 43500,
+        "V": 43500
+      }
+    },
+    {
+      "sort_order": 537,
+      "name": "Semarang-Solo · Bawen → Boyolali",
+      "origin_name": "Bawen",
+      "destination_name": "Boyolali",
+      "length_km": 72.64,
+      "rates": {
+        "I": 58500,
+        "II": 87500,
+        "III": 87500,
+        "IV": 116500,
+        "V": 116500
+      }
+    },
+    {
+      "sort_order": 538,
+      "name": "Semarang-Solo · Bawen → Kartasura",
+      "origin_name": "Bawen",
+      "destination_name": "Kartasura",
+      "length_km": 72.64,
+      "rates": {
+        "I": 70500,
+        "II": 105500,
+        "III": 105500,
+        "IV": 140500,
+        "V": 140500
+      }
+    },
+    {
+      "sort_order": 539,
+      "name": "Semarang-Solo · Bawen → Salatiga",
+      "origin_name": "Bawen",
+      "destination_name": "Salatiga",
+      "length_km": 72.64,
+      "rates": {
+        "I": 25000,
+        "II": 37500,
+        "III": 37500,
+        "IV": 50000,
+        "V": 50000
+      }
+    },
+    {
+      "sort_order": 540,
+      "name": "Semarang-Solo · Bawen → Ungaran",
+      "origin_name": "Bawen",
+      "destination_name": "Ungaran",
+      "length_km": 72.64,
+      "rates": {
+        "I": 11500,
+        "II": 17000,
+        "III": 17000,
+        "IV": 23000,
+        "V": 23000
+      }
+    },
+    {
+      "sort_order": 541,
+      "name": "Semarang-Solo · Boyolali → Banyumanik (Semarang)",
+      "origin_name": "Boyolali",
+      "destination_name": "Banyumanik (Semarang)",
+      "length_km": 72.64,
+      "rates": {
+        "I": 80000,
+        "II": 120500,
+        "III": 120500,
+        "IV": 160500,
+        "V": 160500
+      }
+    },
+    {
+      "sort_order": 542,
+      "name": "Semarang-Solo · Boyolali → Bawen",
+      "origin_name": "Boyolali",
+      "destination_name": "Bawen",
+      "length_km": 72.64,
+      "rates": {
+        "I": 58500,
+        "II": 87500,
+        "III": 87500,
+        "IV": 116500,
+        "V": 116500
+      }
+    },
+    {
+      "sort_order": 543,
+      "name": "Semarang-Solo · Boyolali → Kartasura",
+      "origin_name": "Boyolali",
+      "destination_name": "Kartasura",
+      "length_km": 72.64,
+      "rates": {
+        "I": 12000,
+        "II": 18000,
+        "III": 18000,
+        "IV": 24000,
+        "V": 24000
+      }
+    },
+    {
+      "sort_order": 544,
+      "name": "Semarang-Solo · Boyolali → Salatiga",
+      "origin_name": "Boyolali",
+      "destination_name": "Salatiga",
+      "length_km": 72.64,
+      "rates": {
+        "I": 33500,
+        "II": 50000,
+        "III": 50000,
+        "IV": 67000,
+        "V": 67000
+      }
+    },
+    {
+      "sort_order": 545,
+      "name": "Semarang-Solo · Boyolali → Ungaran",
+      "origin_name": "Boyolali",
+      "destination_name": "Ungaran",
+      "length_km": 72.64,
+      "rates": {
+        "I": 70000,
+        "II": 104500,
+        "III": 104500,
+        "IV": 139500,
+        "V": 139500
+      }
+    },
+    {
+      "sort_order": 546,
+      "name": "Semarang-Solo · Colomadu → Banyumanik (Semarang)",
+      "origin_name": "Colomadu",
+      "destination_name": "Banyumanik (Semarang)",
+      "length_km": 72.64,
+      "rates": {
+        "I": 92000,
+        "II": 138500,
+        "III": 138500,
+        "IV": 184500,
+        "V": 184500
+      }
+    },
+    {
+      "sort_order": 547,
+      "name": "Semarang-Solo · Kartasura → Banyumanik (Semarang)",
+      "origin_name": "Kartasura",
+      "destination_name": "Banyumanik (Semarang)",
+      "length_km": 72.64,
+      "rates": {
+        "I": 92000,
+        "II": 138500,
+        "III": 138500,
+        "IV": 184500,
+        "V": 184500
+      }
+    },
+    {
+      "sort_order": 548,
+      "name": "Semarang-Solo · Kartasura → Bawen",
+      "origin_name": "Kartasura",
+      "destination_name": "Bawen",
+      "length_km": 72.64,
+      "rates": {
+        "I": 70500,
+        "II": 105500,
+        "III": 105500,
+        "IV": 140500,
+        "V": 140500
+      }
+    },
+    {
+      "sort_order": 549,
+      "name": "Semarang-Solo · Kartasura → Boyolali",
+      "origin_name": "Kartasura",
+      "destination_name": "Boyolali",
+      "length_km": 72.64,
+      "rates": {
+        "I": 12000,
+        "II": 18000,
+        "III": 18000,
+        "IV": 24000,
+        "V": 24000
+      }
+    },
+    {
+      "sort_order": 550,
+      "name": "Semarang-Solo · Kartasura → Salatiga",
+      "origin_name": "Kartasura",
+      "destination_name": "Salatiga",
+      "length_km": 72.64,
+      "rates": {
+        "I": 45500,
+        "II": 68000,
+        "III": 68000,
+        "IV": 91000,
+        "V": 91000
+      }
+    },
+    {
+      "sort_order": 551,
+      "name": "Semarang-Solo · Kartasura → Ungaran",
+      "origin_name": "Kartasura",
+      "destination_name": "Ungaran",
+      "length_km": 72.64,
+      "rates": {
+        "I": 81500,
+        "II": 122500,
+        "III": 122500,
+        "IV": 163500,
+        "V": 163500
+      }
+    },
+    {
+      "sort_order": 552,
+      "name": "Semarang-Solo · Salatiga → Banyumanik (Semarang)",
+      "origin_name": "Salatiga",
+      "destination_name": "Banyumanik (Semarang)",
+      "length_km": 72.64,
+      "rates": {
+        "I": 47000,
+        "II": 70000,
+        "III": 70000,
+        "IV": 93500,
+        "V": 93500
+      }
+    },
+    {
+      "sort_order": 553,
+      "name": "Semarang-Solo · Salatiga → Bawen",
+      "origin_name": "Salatiga",
+      "destination_name": "Bawen",
+      "length_km": 72.64,
+      "rates": {
+        "I": 25000,
+        "II": 37500,
+        "III": 37500,
+        "IV": 50000,
+        "V": 50000
+      }
+    },
+    {
+      "sort_order": 554,
+      "name": "Semarang-Solo · Salatiga → Boyolali",
+      "origin_name": "Salatiga",
+      "destination_name": "Boyolali",
+      "length_km": 72.64,
+      "rates": {
+        "I": 33500,
+        "II": 50000,
+        "III": 50000,
+        "IV": 67000,
+        "V": 67000
+      }
+    },
+    {
+      "sort_order": 555,
+      "name": "Semarang-Solo · Salatiga → Kartasura",
+      "origin_name": "Salatiga",
+      "destination_name": "Kartasura",
+      "length_km": 72.64,
+      "rates": {
+        "I": 45500,
+        "II": 68000,
+        "III": 68000,
+        "IV": 91000,
+        "V": 91000
+      }
+    },
+    {
+      "sort_order": 556,
+      "name": "Semarang-Solo · Salatiga → Ungaran",
+      "origin_name": "Salatiga",
+      "destination_name": "Ungaran",
+      "length_km": 72.64,
+      "rates": {
+        "I": 36500,
+        "II": 54500,
+        "III": 54500,
+        "IV": 72500,
+        "V": 72500
+      }
+    },
+    {
+      "sort_order": 557,
+      "name": "Semarang-Solo · Ungaran → Banyumanik (Semarang)",
+      "origin_name": "Ungaran",
+      "destination_name": "Banyumanik (Semarang)",
+      "length_km": 72.64,
+      "rates": {
+        "I": 10500,
+        "II": 15500,
+        "III": 15500,
+        "IV": 21000,
+        "V": 21000
+      }
+    },
+    {
+      "sort_order": 558,
+      "name": "Semarang-Solo · Ungaran → Bawen",
+      "origin_name": "Ungaran",
+      "destination_name": "Bawen",
+      "length_km": 72.64,
+      "rates": {
+        "I": 11500,
+        "II": 17000,
+        "III": 17000,
+        "IV": 23000,
+        "V": 23000
+      }
+    },
+    {
+      "sort_order": 559,
+      "name": "Semarang-Solo · Ungaran → Boyolali",
+      "origin_name": "Ungaran",
+      "destination_name": "Boyolali",
+      "length_km": 72.64,
+      "rates": {
+        "I": 70000,
+        "II": 104500,
+        "III": 104500,
+        "IV": 139500,
+        "V": 139500
+      }
+    },
+    {
+      "sort_order": 560,
+      "name": "Semarang-Solo · Ungaran → Kartasura",
+      "origin_name": "Ungaran",
+      "destination_name": "Kartasura",
+      "length_km": 72.64,
+      "rates": {
+        "I": 81500,
+        "II": 122500,
+        "III": 122500,
+        "IV": 163500,
+        "V": 163500
+      }
+    },
+    {
+      "sort_order": 561,
+      "name": "Semarang-Solo · Ungaran → Salatiga",
+      "origin_name": "Ungaran",
+      "destination_name": "Salatiga",
+      "length_km": 72.64,
+      "rates": {
+        "I": 36500,
+        "II": 54500,
+        "III": 54500,
+        "IV": 72500,
+        "V": 72500
+      }
+    },
+    {
+      "sort_order": 590,
+      "name": "Solo-Ngawi · Bandara Adi Soemarmo → Colomadu",
+      "origin_name": "Bandara Adi Soemarmo",
+      "destination_name": "Colomadu",
+      "length_km": 90.12,
+      "rates": {
+        "I": 8500,
+        "II": 13000,
+        "III": 13000,
+        "IV": 17500,
+        "V": 17500
+      }
+    },
+    {
+      "sort_order": 591,
+      "name": "Solo-Ngawi · Bandara Adi Soemarmo → Karanganyar",
+      "origin_name": "Bandara Adi Soemarmo",
+      "destination_name": "Karanganyar",
+      "length_km": 90.12,
+      "rates": {
+        "I": 29500,
+        "II": 44500,
+        "III": 44500,
+        "IV": 59500,
+        "V": 59500
+      }
+    },
+    {
+      "sort_order": 592,
+      "name": "Solo-Ngawi · Bandara Adi Soemarmo → Kartasura",
+      "origin_name": "Bandara Adi Soemarmo",
+      "destination_name": "Kartasura",
+      "length_km": 90.12,
+      "rates": {
+        "I": 10000,
+        "II": 15000,
+        "III": 15000,
+        "IV": 20000,
+        "V": 20000
+      }
+    },
+    {
+      "sort_order": 593,
+      "name": "Solo-Ngawi · Bandara Adi Soemarmo → Klitik",
+      "origin_name": "Bandara Adi Soemarmo",
+      "destination_name": "Klitik",
+      "length_km": 90.12,
+      "rates": {
+        "I": 153500,
+        "II": 230500,
+        "III": 230500,
+        "IV": 307500,
+        "V": 307500
+      }
+    },
+    {
+      "sort_order": 594,
+      "name": "Solo-Ngawi · Bandara Adi Soemarmo → Ngawi",
+      "origin_name": "Bandara Adi Soemarmo",
+      "destination_name": "Ngawi",
+      "length_km": 90.12,
+      "rates": {
+        "I": 146500,
+        "II": 219500,
+        "III": 219500,
+        "IV": 293000,
+        "V": 293000
+      }
+    },
+    {
+      "sort_order": 595,
+      "name": "Solo-Ngawi · Bandara Adi Soemarmo → Ngemplak",
+      "origin_name": "Bandara Adi Soemarmo",
+      "destination_name": "Ngemplak",
+      "length_km": 90.12,
+      "rates": {
+        "I": 11500,
+        "II": 17500,
+        "III": 17500,
+        "IV": 23000,
+        "V": 23000
+      }
+    },
+    {
+      "sort_order": 596,
+      "name": "Solo-Ngawi · Bandara Adi Soemarmo → Purwodadi",
+      "origin_name": "Bandara Adi Soemarmo",
+      "destination_name": "Purwodadi",
+      "length_km": 90.12,
+      "rates": {
+        "I": 16500,
+        "II": 24500,
+        "III": 24500,
+        "IV": 32500,
+        "V": 32500
+      }
+    },
+    {
+      "sort_order": 597,
+      "name": "Solo-Ngawi · Bandara Adi Soemarmo → Sragen",
+      "origin_name": "Bandara Adi Soemarmo",
+      "destination_name": "Sragen",
+      "length_km": 90.12,
+      "rates": {
+        "I": 54500,
+        "II": 82000,
+        "III": 82000,
+        "IV": 109000,
+        "V": 109000
+      }
+    },
+    {
+      "sort_order": 598,
+      "name": "Solo-Ngawi · Bandara Adi Soemarmo → Sragen Timur",
+      "origin_name": "Bandara Adi Soemarmo",
+      "destination_name": "Sragen Timur",
+      "length_km": 90.12,
+      "rates": {
+        "I": 84500,
+        "II": 126500,
+        "III": 126500,
+        "IV": 169000,
+        "V": 169000
+      }
+    },
+    {
+      "sort_order": 599,
+      "name": "Solo-Ngawi · Colomadu → Bandara Adi Soemarmo",
+      "origin_name": "Colomadu",
+      "destination_name": "Bandara Adi Soemarmo",
+      "length_km": 90.12,
+      "rates": {
+        "I": 8500,
+        "II": 13000,
+        "III": 13000,
+        "IV": 17500,
+        "V": 17500
+      }
+    },
+    {
+      "sort_order": 600,
+      "name": "Solo-Ngawi · Colomadu → Kartasura",
+      "origin_name": "Colomadu",
+      "destination_name": "Kartasura",
+      "length_km": 90.12,
+      "rates": {
+        "I": 1000,
+        "II": 2000,
+        "III": 2000,
+        "IV": 2500,
+        "V": 2500
+      }
+    },
+    {
+      "sort_order": 601,
+      "name": "Solo-Ngawi · Colomadu → Ngawi",
+      "origin_name": "Colomadu",
+      "destination_name": "Ngawi",
+      "length_km": 90.12,
+      "rates": {
+        "I": 155000,
+        "II": 233000,
+        "III": 233000,
+        "IV": 310500,
+        "V": 310500
+      }
+    },
+    {
+      "sort_order": 602,
+      "name": "Solo-Ngawi · Karanganyar → Bandara Adi Soemarmo",
+      "origin_name": "Karanganyar",
+      "destination_name": "Bandara Adi Soemarmo",
+      "length_km": 90.12,
+      "rates": {
+        "I": 29500,
+        "II": 44500,
+        "III": 44500,
+        "IV": 59500,
+        "V": 59500
+      }
+    },
+    {
+      "sort_order": 603,
+      "name": "Solo-Ngawi · Karanganyar → Kartasura",
+      "origin_name": "Karanganyar",
+      "destination_name": "Kartasura",
+      "length_km": 90.12,
+      "rates": {
+        "I": 39500,
+        "II": 59500,
+        "III": 59500,
+        "IV": 79000,
+        "V": 79000
+      }
+    },
+    {
+      "sort_order": 604,
+      "name": "Solo-Ngawi · Karanganyar → Ngawi",
+      "origin_name": "Karanganyar",
+      "destination_name": "Ngawi",
+      "length_km": 90.12,
+      "rates": {
+        "I": 117000,
+        "II": 175000,
+        "III": 175000,
+        "IV": 233500,
+        "V": 233500
+      }
+    },
+    {
+      "sort_order": 605,
+      "name": "Solo-Ngawi · Kartasura → Bandara Adi Soemarmo",
+      "origin_name": "Kartasura",
+      "destination_name": "Bandara Adi Soemarmo",
+      "length_km": 90.12,
+      "rates": {
+        "I": 10000,
+        "II": 15000,
+        "III": 15000,
+        "IV": 20000,
+        "V": 20000
+      }
+    },
+    {
+      "sort_order": 606,
+      "name": "Solo-Ngawi · Kartasura → Colomadu",
+      "origin_name": "Kartasura",
+      "destination_name": "Colomadu",
+      "length_km": 90.12,
+      "rates": {
+        "I": 1000,
+        "II": 2000,
+        "III": 2000,
+        "IV": 2500,
+        "V": 2500
+      }
+    },
+    {
+      "sort_order": 607,
+      "name": "Solo-Ngawi · Kartasura → Karanganyar",
+      "origin_name": "Kartasura",
+      "destination_name": "Karanganyar",
+      "length_km": 90.12,
+      "rates": {
+        "I": 39500,
+        "II": 59500,
+        "III": 59500,
+        "IV": 79000,
+        "V": 79000
+      }
+    },
+    {
+      "sort_order": 608,
+      "name": "Solo-Ngawi · Kartasura → Klitik",
+      "origin_name": "Kartasura",
+      "destination_name": "Klitik",
+      "length_km": 90.12,
+      "rates": {
+        "I": 163500,
+        "II": 245500,
+        "III": 245500,
+        "IV": 327000,
+        "V": 327000
+      }
+    },
+    {
+      "sort_order": 609,
+      "name": "Solo-Ngawi · Kartasura → Ngawi",
+      "origin_name": "Kartasura",
+      "destination_name": "Ngawi",
+      "length_km": 90.12,
+      "rates": {
+        "I": 156500,
+        "II": 234500,
+        "III": 234500,
+        "IV": 312500,
+        "V": 312500
+      }
+    },
+    {
+      "sort_order": 610,
+      "name": "Solo-Ngawi · Kartasura → Ngemplak",
+      "origin_name": "Kartasura",
+      "destination_name": "Ngemplak",
+      "length_km": 90.12,
+      "rates": {
+        "I": 21500,
+        "II": 32000,
+        "III": 32000,
+        "IV": 43000,
+        "V": 43000
+      }
+    },
+    {
+      "sort_order": 611,
+      "name": "Solo-Ngawi · Kartasura → Purwodadi",
+      "origin_name": "Kartasura",
+      "destination_name": "Purwodadi",
+      "length_km": 90.12,
+      "rates": {
+        "I": 26000,
+        "II": 39000,
+        "III": 39000,
+        "IV": 52500,
+        "V": 52500
+      }
+    },
+    {
+      "sort_order": 612,
+      "name": "Solo-Ngawi · Kartasura → Sragen",
+      "origin_name": "Kartasura",
+      "destination_name": "Sragen",
+      "length_km": 90.12,
+      "rates": {
+        "I": 64500,
+        "II": 96500,
+        "III": 96500,
+        "IV": 129000,
+        "V": 129000
+      }
+    },
+    {
+      "sort_order": 613,
+      "name": "Solo-Ngawi · Kartasura → Sragen Timur",
+      "origin_name": "Kartasura",
+      "destination_name": "Sragen Timur",
+      "length_km": 90.12,
+      "rates": {
+        "I": 94500,
+        "II": 141500,
+        "III": 141500,
+        "IV": 188500,
+        "V": 188500
+      }
+    },
+    {
+      "sort_order": 614,
+      "name": "Solo-Ngawi · Klitik → Bandara Adi Soemarmo",
+      "origin_name": "Klitik",
+      "destination_name": "Bandara Adi Soemarmo",
+      "length_km": 90.12,
+      "rates": {
+        "I": 153500,
+        "II": 230500,
+        "III": 230500,
+        "IV": 307500,
+        "V": 307500
+      }
+    },
+    {
+      "sort_order": 615,
+      "name": "Solo-Ngawi · Klitik → Kartasura",
+      "origin_name": "Klitik",
+      "destination_name": "Kartasura",
+      "length_km": 90.12,
+      "rates": {
+        "I": 163500,
+        "II": 245500,
+        "III": 245500,
+        "IV": 327000,
+        "V": 327000
+      }
+    },
+    {
+      "sort_order": 616,
+      "name": "Solo-Ngawi · Klitik → Ngawi",
+      "origin_name": "Klitik",
+      "destination_name": "Ngawi",
+      "length_km": 90.12,
+      "rates": {
+        "I": 7000,
+        "II": 11000,
+        "III": 11000,
+        "IV": 14500,
+        "V": 14500
+      }
+    },
+    {
+      "sort_order": 617,
+      "name": "Solo-Ngawi · Ngawi → Bandara Adi Soemarmo",
+      "origin_name": "Ngawi",
+      "destination_name": "Bandara Adi Soemarmo",
+      "length_km": 90.12,
+      "rates": {
+        "I": 146500,
+        "II": 219500,
+        "III": 219500,
+        "IV": 293000,
+        "V": 293000
+      }
+    },
+    {
+      "sort_order": 618,
+      "name": "Solo-Ngawi · Ngawi → Colomadu",
+      "origin_name": "Ngawi",
+      "destination_name": "Colomadu",
+      "length_km": 90.12,
+      "rates": {
+        "I": 155000,
+        "II": 233000,
+        "III": 233000,
+        "IV": 310500,
+        "V": 310500
+      }
+    },
+    {
+      "sort_order": 619,
+      "name": "Solo-Ngawi · Ngawi → Karanganyar",
+      "origin_name": "Ngawi",
+      "destination_name": "Karanganyar",
+      "length_km": 90.12,
+      "rates": {
+        "I": 117000,
+        "II": 175000,
+        "III": 175000,
+        "IV": 233500,
+        "V": 233500
+      }
+    },
+    {
+      "sort_order": 620,
+      "name": "Solo-Ngawi · Ngawi → Kartasura",
+      "origin_name": "Ngawi",
+      "destination_name": "Kartasura",
+      "length_km": 90.12,
+      "rates": {
+        "I": 156500,
+        "II": 234500,
+        "III": 234500,
+        "IV": 312500,
+        "V": 312500
+      }
+    },
+    {
+      "sort_order": 621,
+      "name": "Solo-Ngawi · Ngawi → Klitik",
+      "origin_name": "Ngawi",
+      "destination_name": "Klitik",
+      "length_km": 90.12,
+      "rates": {
+        "I": 7000,
+        "II": 11000,
+        "III": 11000,
+        "IV": 14500,
+        "V": 14500
+      }
+    },
+    {
+      "sort_order": 622,
+      "name": "Solo-Ngawi · Ngawi → Ngemplak",
+      "origin_name": "Ngawi",
+      "destination_name": "Ngemplak",
+      "length_km": 90.12,
+      "rates": {
+        "I": 135000,
+        "II": 202500,
+        "III": 202500,
+        "IV": 270000,
+        "V": 270000
+      }
+    },
+    {
+      "sort_order": 623,
+      "name": "Solo-Ngawi · Ngawi → Purwodadi",
+      "origin_name": "Ngawi",
+      "destination_name": "Purwodadi",
+      "length_km": 90.12,
+      "rates": {
+        "I": 130000,
+        "II": 195500,
+        "III": 195500,
+        "IV": 260500,
+        "V": 260500
+      }
+    },
+    {
+      "sort_order": 624,
+      "name": "Solo-Ngawi · Ngawi → Sragen",
+      "origin_name": "Ngawi",
+      "destination_name": "Sragen",
+      "length_km": 90.12,
+      "rates": {
+        "I": 92000,
+        "II": 138000,
+        "III": 138000,
+        "IV": 184000,
+        "V": 184000
+      }
+    },
+    {
+      "sort_order": 625,
+      "name": "Solo-Ngawi · Ngawi → Sragen Timur",
+      "origin_name": "Ngawi",
+      "destination_name": "Sragen Timur",
+      "length_km": 90.12,
+      "rates": {
+        "I": 62000,
+        "II": 93000,
+        "III": 93000,
+        "IV": 124000,
+        "V": 124000
+      }
+    },
+    {
+      "sort_order": 626,
+      "name": "Solo-Ngawi · Ngemplak → Bandara Adi Soemarmo",
+      "origin_name": "Ngemplak",
+      "destination_name": "Bandara Adi Soemarmo",
+      "length_km": 90.12,
+      "rates": {
+        "I": 11500,
+        "II": 17500,
+        "III": 17500,
+        "IV": 23000,
+        "V": 23000
+      }
+    },
+    {
+      "sort_order": 627,
+      "name": "Solo-Ngawi · Ngemplak → Kartasura",
+      "origin_name": "Ngemplak",
+      "destination_name": "Kartasura",
+      "length_km": 90.12,
+      "rates": {
+        "I": 21500,
+        "II": 32000,
+        "III": 32000,
+        "IV": 43000,
+        "V": 43000
+      }
+    },
+    {
+      "sort_order": 628,
+      "name": "Solo-Ngawi · Ngemplak → Ngawi",
+      "origin_name": "Ngemplak",
+      "destination_name": "Ngawi",
+      "length_km": 90.12,
+      "rates": {
+        "I": 135000,
+        "II": 202500,
+        "III": 202500,
+        "IV": 270000,
+        "V": 270000
+      }
+    },
+    {
+      "sort_order": 629,
+      "name": "Solo-Ngawi · Purwodadi → Bandara Adi Soemarmo",
+      "origin_name": "Purwodadi",
+      "destination_name": "Bandara Adi Soemarmo",
+      "length_km": 90.12,
+      "rates": {
+        "I": 16500,
+        "II": 24500,
+        "III": 24500,
+        "IV": 32500,
+        "V": 32500
+      }
+    },
+    {
+      "sort_order": 630,
+      "name": "Solo-Ngawi · Purwodadi → Kartasura",
+      "origin_name": "Purwodadi",
+      "destination_name": "Kartasura",
+      "length_km": 90.12,
+      "rates": {
+        "I": 26000,
+        "II": 39000,
+        "III": 39000,
+        "IV": 52500,
+        "V": 52500
+      }
+    },
+    {
+      "sort_order": 631,
+      "name": "Solo-Ngawi · Purwodadi → Ngawi",
+      "origin_name": "Purwodadi",
+      "destination_name": "Ngawi",
+      "length_km": 90.12,
+      "rates": {
+        "I": 130000,
+        "II": 195500,
+        "III": 195500,
+        "IV": 260500,
+        "V": 260500
+      }
+    },
+    {
+      "sort_order": 632,
+      "name": "Solo-Ngawi · Sragen → Bandara Adi Soemarmo",
+      "origin_name": "Sragen",
+      "destination_name": "Bandara Adi Soemarmo",
+      "length_km": 90.12,
+      "rates": {
+        "I": 54500,
+        "II": 82000,
+        "III": 82000,
+        "IV": 109000,
+        "V": 109000
+      }
+    },
+    {
+      "sort_order": 633,
+      "name": "Solo-Ngawi · Sragen → Kartasura",
+      "origin_name": "Sragen",
+      "destination_name": "Kartasura",
+      "length_km": 90.12,
+      "rates": {
+        "I": 64500,
+        "II": 96500,
+        "III": 96500,
+        "IV": 129000,
+        "V": 129000
+      }
+    },
+    {
+      "sort_order": 634,
+      "name": "Solo-Ngawi · Sragen → Ngawi",
+      "origin_name": "Sragen",
+      "destination_name": "Ngawi",
+      "length_km": 90.12,
+      "rates": {
+        "I": 92000,
+        "II": 138000,
+        "III": 138000,
+        "IV": 184000,
+        "V": 184000
+      }
+    },
+    {
+      "sort_order": 635,
+      "name": "Solo-Ngawi · Sragen Timur → Bandara Adi Soemarmo",
+      "origin_name": "Sragen Timur",
+      "destination_name": "Bandara Adi Soemarmo",
+      "length_km": 90.12,
+      "rates": {
+        "I": 84500,
+        "II": 126500,
+        "III": 126500,
+        "IV": 169000,
+        "V": 169000
+      }
+    },
+    {
+      "sort_order": 636,
+      "name": "Solo-Ngawi · Sragen Timur → Kartasura",
+      "origin_name": "Sragen Timur",
+      "destination_name": "Kartasura",
+      "length_km": 90.12,
+      "rates": {
+        "I": 94500,
+        "II": 141500,
+        "III": 141500,
+        "IV": 188500,
+        "V": 188500
+      }
+    },
+    {
+      "sort_order": 637,
+      "name": "Solo-Ngawi · Sragen Timur → Ngawi",
+      "origin_name": "Sragen Timur",
+      "destination_name": "Ngawi",
+      "length_km": 90.12,
+      "rates": {
+        "I": 62000,
+        "II": 93000,
+        "III": 93000,
+        "IV": 124000,
+        "V": 124000
+      }
+    },
+    {
+      "sort_order": 660,
+      "name": "Ngawi-Kertosono · Caruban → Kertosono",
+      "origin_name": "Caruban",
+      "destination_name": "Kertosono",
+      "length_km": 87.02,
+      "rates": {
+        "I": 66500,
+        "II": 99500,
+        "III": 99500,
+        "IV": 132500,
+        "V": 132500
+      }
+    },
+    {
+      "sort_order": 661,
+      "name": "Ngawi-Kertosono · Caruban → Klitik",
+      "origin_name": "Caruban",
+      "destination_name": "Klitik",
+      "length_km": 87.02,
+      "rates": {
+        "I": 31500,
+        "II": 47500,
+        "III": 47500,
+        "IV": 63500,
+        "V": 63500
+      }
+    },
+    {
+      "sort_order": 662,
+      "name": "Ngawi-Kertosono · Caruban → Madiun",
+      "origin_name": "Caruban",
+      "destination_name": "Madiun",
+      "length_km": 87.02,
+      "rates": {
+        "I": 9500,
+        "II": 14000,
+        "III": 14000,
+        "IV": 19000,
+        "V": 19000
+      }
+    },
+    {
+      "sort_order": 663,
+      "name": "Ngawi-Kertosono · Caruban → Nganjuk",
+      "origin_name": "Caruban",
+      "destination_name": "Nganjuk",
+      "length_km": 87.02,
+      "rates": {
+        "I": 39000,
+        "II": 59000,
+        "III": 59000,
+        "IV": 78500,
+        "V": 78500
+      }
+    },
+    {
+      "sort_order": 664,
+      "name": "Ngawi-Kertosono · Kertosono → Caruban",
+      "origin_name": "Kertosono",
+      "destination_name": "Caruban",
+      "length_km": 87.02,
+      "rates": {
+        "I": 66500,
+        "II": 99500,
+        "III": 99500,
+        "IV": 132500,
+        "V": 132500
+      }
+    },
+    {
+      "sort_order": 665,
+      "name": "Ngawi-Kertosono · Kertosono → Klitik",
+      "origin_name": "Kertosono",
+      "destination_name": "Klitik",
+      "length_km": 87.02,
+      "rates": {
+        "I": 102000,
+        "II": 153000,
+        "III": 153000,
+        "IV": 204000,
+        "V": 204000
+      }
+    },
+    {
+      "sort_order": 666,
+      "name": "Ngawi-Kertosono · Kertosono → Madiun",
+      "origin_name": "Kertosono",
+      "destination_name": "Madiun",
+      "length_km": 87.02,
+      "rates": {
+        "I": 76000,
+        "II": 113500,
+        "III": 113500,
+        "IV": 151500,
+        "V": 151500
+      }
+    },
+    {
+      "sort_order": 667,
+      "name": "Ngawi-Kertosono · Kertosono → Nganjuk",
+      "origin_name": "Kertosono",
+      "destination_name": "Nganjuk",
+      "length_km": 87.02,
+      "rates": {
+        "I": 27000,
+        "II": 40500,
+        "III": 40500,
+        "IV": 54500,
+        "V": 54500
+      }
+    },
+    {
+      "sort_order": 668,
+      "name": "Ngawi-Kertosono · Kertosono → Ngawi",
+      "origin_name": "Kertosono",
+      "destination_name": "Ngawi",
+      "length_km": 87.02,
+      "rates": {
+        "I": 102000,
+        "II": 153000,
+        "III": 153000,
+        "IV": 204000,
+        "V": 204000
+      }
+    },
+    {
+      "sort_order": 669,
+      "name": "Ngawi-Kertosono · Klitik → Caruban",
+      "origin_name": "Klitik",
+      "destination_name": "Caruban",
+      "length_km": 87.02,
+      "rates": {
+        "I": 31500,
+        "II": 47500,
+        "III": 47500,
+        "IV": 63500,
+        "V": 63500
+      }
+    },
+    {
+      "sort_order": 670,
+      "name": "Ngawi-Kertosono · Klitik → Kertosono",
+      "origin_name": "Klitik",
+      "destination_name": "Kertosono",
+      "length_km": 87.02,
+      "rates": {
+        "I": 102000,
+        "II": 153000,
+        "III": 153000,
+        "IV": 204000,
+        "V": 204000
+      }
+    },
+    {
+      "sort_order": 671,
+      "name": "Ngawi-Kertosono · Klitik → Madiun",
+      "origin_name": "Klitik",
+      "destination_name": "Madiun",
+      "length_km": 87.02,
+      "rates": {
+        "I": 22500,
+        "II": 33500,
+        "III": 33500,
+        "IV": 44500,
+        "V": 44500
+      }
+    },
+    {
+      "sort_order": 672,
+      "name": "Ngawi-Kertosono · Klitik → Nganjuk",
+      "origin_name": "Klitik",
+      "destination_name": "Nganjuk",
+      "length_km": 87.02,
+      "rates": {
+        "I": 71000,
+        "II": 106500,
+        "III": 106500,
+        "IV": 141500,
+        "V": 141500
+      }
+    },
+    {
+      "sort_order": 673,
+      "name": "Ngawi-Kertosono · Madiun → Caruban",
+      "origin_name": "Madiun",
+      "destination_name": "Caruban",
+      "length_km": 87.02,
+      "rates": {
+        "I": 9500,
+        "II": 14000,
+        "III": 14000,
+        "IV": 19000,
+        "V": 19000
+      }
+    },
+    {
+      "sort_order": 674,
+      "name": "Ngawi-Kertosono · Madiun → Kertosono",
+      "origin_name": "Madiun",
+      "destination_name": "Kertosono",
+      "length_km": 87.02,
+      "rates": {
+        "I": 76000,
+        "II": 113500,
+        "III": 113500,
+        "IV": 151500,
+        "V": 151500
+      }
+    },
+    {
+      "sort_order": 675,
+      "name": "Ngawi-Kertosono · Madiun → Klitik",
+      "origin_name": "Madiun",
+      "destination_name": "Klitik",
+      "length_km": 87.02,
+      "rates": {
+        "I": 22500,
+        "II": 33500,
+        "III": 33500,
+        "IV": 44500,
+        "V": 44500
+      }
+    },
+    {
+      "sort_order": 676,
+      "name": "Ngawi-Kertosono · Madiun → Nganjuk",
+      "origin_name": "Madiun",
+      "destination_name": "Nganjuk",
+      "length_km": 87.02,
+      "rates": {
+        "I": 48500,
+        "II": 73000,
+        "III": 73000,
+        "IV": 97000,
+        "V": 97000
+      }
+    },
+    {
+      "sort_order": 677,
+      "name": "Ngawi-Kertosono · Nganjuk → Caruban",
+      "origin_name": "Nganjuk",
+      "destination_name": "Caruban",
+      "length_km": 87.02,
+      "rates": {
+        "I": 39000,
+        "II": 59000,
+        "III": 59000,
+        "IV": 78500,
+        "V": 78500
+      }
+    },
+    {
+      "sort_order": 678,
+      "name": "Ngawi-Kertosono · Nganjuk → Kertosono",
+      "origin_name": "Nganjuk",
+      "destination_name": "Kertosono",
+      "length_km": 87.02,
+      "rates": {
+        "I": 27000,
+        "II": 40500,
+        "III": 40500,
+        "IV": 54500,
+        "V": 54500
+      }
+    },
+    {
+      "sort_order": 679,
+      "name": "Ngawi-Kertosono · Nganjuk → Klitik",
+      "origin_name": "Nganjuk",
+      "destination_name": "Klitik",
+      "length_km": 87.02,
+      "rates": {
+        "I": 71000,
+        "II": 106500,
+        "III": 106500,
+        "IV": 141500,
+        "V": 141500
+      }
+    },
+    {
+      "sort_order": 680,
+      "name": "Ngawi-Kertosono · Nganjuk → Madiun",
+      "origin_name": "Nganjuk",
+      "destination_name": "Madiun",
+      "length_km": 87.02,
+      "rates": {
+        "I": 48500,
+        "II": 73000,
+        "III": 73000,
+        "IV": 97000,
+        "V": 97000
+      }
+    },
+    {
+      "sort_order": 681,
+      "name": "Ngawi-Kertosono · Ngawi → Kertosono",
+      "origin_name": "Ngawi",
+      "destination_name": "Kertosono",
+      "length_km": 87.02,
+      "rates": {
+        "I": 102000,
+        "II": 153000,
+        "III": 153000,
+        "IV": 204000,
+        "V": 204000
+      }
+    },
+    {
+      "sort_order": 700,
+      "name": "Kertosono-Mojokerto · Bandar → Jombang",
+      "origin_name": "Bandar",
+      "destination_name": "Jombang",
+      "length_km": 40.5,
+      "rates": {
+        "I": 20000,
+        "II": 33500,
+        "III": 33500,
+        "IV": 40000,
+        "V": 40000
+      }
+    },
+    {
+      "sort_order": 701,
+      "name": "Kertosono-Mojokerto · Bandar → Mojokerto",
+      "origin_name": "Bandar",
+      "destination_name": "Mojokerto",
+      "length_km": 40.5,
+      "rates": {
+        "I": 55000,
+        "II": 82500,
+        "III": 82500,
+        "IV": 110000,
+        "V": 110000
+      }
+    },
+    {
+      "sort_order": 702,
+      "name": "Kertosono-Mojokerto · Bandar → Mojokerto Barat",
+      "origin_name": "Bandar",
+      "destination_name": "Mojokerto Barat",
+      "length_km": 40.5,
+      "rates": {
+        "I": 47000,
+        "II": 79000,
+        "III": 79000,
+        "IV": 94000,
+        "V": 94000
+      }
+    },
+    {
+      "sort_order": 703,
+      "name": "Kertosono-Mojokerto · Jombang → Bandar",
+      "origin_name": "Jombang",
+      "destination_name": "Bandar",
+      "length_km": 40.5,
+      "rates": {
+        "I": 20000,
+        "II": 33500,
+        "III": 33500,
+        "IV": 40000,
+        "V": 40000
+      }
+    },
+    {
+      "sort_order": 704,
+      "name": "Kertosono-Mojokerto · Jombang → Mojokerto",
+      "origin_name": "Jombang",
+      "destination_name": "Mojokerto",
+      "length_km": 40.5,
+      "rates": {
+        "I": 34000,
+        "II": 56500,
+        "III": 56500,
+        "IV": 68000,
+        "V": 68000
+      }
+    },
+    {
+      "sort_order": 705,
+      "name": "Kertosono-Mojokerto · Jombang → Mojokerto Barat",
+      "origin_name": "Jombang",
+      "destination_name": "Mojokerto Barat",
+      "length_km": 40.5,
+      "rates": {
+        "I": 27000,
+        "II": 45500,
+        "III": 45500,
+        "IV": 54000,
+        "V": 54000
+      }
+    },
+    {
+      "sort_order": 706,
+      "name": "Kertosono-Mojokerto · Mojokerto → Bandar",
+      "origin_name": "Mojokerto",
+      "destination_name": "Bandar",
+      "length_km": 40.5,
+      "rates": {
+        "I": 55000,
+        "II": 82500,
+        "III": 82500,
+        "IV": 110000,
+        "V": 110000
+      }
+    },
+    {
+      "sort_order": 707,
+      "name": "Kertosono-Mojokerto · Mojokerto → Jombang",
+      "origin_name": "Mojokerto",
+      "destination_name": "Jombang",
+      "length_km": 40.5,
+      "rates": {
+        "I": 34000,
+        "II": 56500,
+        "III": 56500,
+        "IV": 68000,
+        "V": 68000
+      }
+    },
+    {
+      "sort_order": 708,
+      "name": "Kertosono-Mojokerto · Mojokerto → Mojokerto Barat",
+      "origin_name": "Mojokerto",
+      "destination_name": "Mojokerto Barat",
+      "length_km": 40.5,
+      "rates": {
+        "I": 7000,
+        "II": 11500,
+        "III": 11500,
+        "IV": 13500,
+        "V": 13500
+      }
+    },
+    {
+      "sort_order": 709,
+      "name": "Kertosono-Mojokerto · Mojokerto Barat → Bandar",
+      "origin_name": "Mojokerto Barat",
+      "destination_name": "Bandar",
+      "length_km": 40.5,
+      "rates": {
+        "I": 47000,
+        "II": 79000,
+        "III": 79000,
+        "IV": 94000,
+        "V": 94000
+      }
+    },
+    {
+      "sort_order": 710,
+      "name": "Kertosono-Mojokerto · Mojokerto Barat → Jombang",
+      "origin_name": "Mojokerto Barat",
+      "destination_name": "Jombang",
+      "length_km": 40.5,
+      "rates": {
+        "I": 27000,
+        "II": 45500,
+        "III": 45500,
+        "IV": 54000,
+        "V": 54000
+      }
+    },
+    {
+      "sort_order": 711,
+      "name": "Kertosono-Mojokerto · Mojokerto Barat → Mojokerto",
+      "origin_name": "Mojokerto Barat",
+      "destination_name": "Mojokerto",
+      "length_km": 40.5,
+      "rates": {
+        "I": 7000,
+        "II": 11500,
+        "III": 11500,
+        "IV": 13500,
+        "V": 13500
+      }
+    },
+    {
+      "sort_order": 730,
+      "name": "Mojokerto-Surabaya · Driyorejo → Krian",
+      "origin_name": "Driyorejo",
+      "destination_name": "Krian",
+      "length_km": 36.27,
+      "rates": {
+        "I": 7500,
+        "II": 12500,
+        "III": 12500,
+        "IV": 19000,
+        "V": 19000
+      }
+    },
+    {
+      "sort_order": 731,
+      "name": "Mojokerto-Surabaya · Driyorejo → Mojokerto",
+      "origin_name": "Driyorejo",
+      "destination_name": "Mojokerto",
+      "length_km": 36.27,
+      "rates": {
+        "I": 28500,
+        "II": 46500,
+        "III": 46500,
+        "IV": 70500,
+        "V": 70500
+      }
+    },
+    {
+      "sort_order": 732,
+      "name": "Mojokerto-Surabaya · Driyorejo → Warugunung",
+      "origin_name": "Driyorejo",
+      "destination_name": "Warugunung",
+      "length_km": 36.27,
+      "rates": {
+        "I": 6500,
+        "II": 10500,
+        "III": 10500,
+        "IV": 16000,
+        "V": 16000
+      }
+    },
+    {
+      "sort_order": 733,
+      "name": "Mojokerto-Surabaya · Driyorejo → Wringinanom",
+      "origin_name": "Driyorejo",
+      "destination_name": "Wringinanom",
+      "length_km": 36.27,
+      "rates": {
+        "I": 13500,
+        "II": 22000,
+        "III": 22000,
+        "IV": 33500,
+        "V": 33500
+      }
+    },
+    {
+      "sort_order": 734,
+      "name": "Mojokerto-Surabaya · Krian → Driyorejo",
+      "origin_name": "Krian",
+      "destination_name": "Driyorejo",
+      "length_km": 36.27,
+      "rates": {
+        "I": 7500,
+        "II": 12500,
+        "III": 12500,
+        "IV": 19000,
+        "V": 19000
+      }
+    },
+    {
+      "sort_order": 735,
+      "name": "Mojokerto-Surabaya · Krian → Mojokerto",
+      "origin_name": "Krian",
+      "destination_name": "Mojokerto",
+      "length_km": 36.27,
+      "rates": {
+        "I": 20500,
+        "II": 34000,
+        "III": 34000,
+        "IV": 51000,
+        "V": 51000
+      }
+    },
+    {
+      "sort_order": 736,
+      "name": "Mojokerto-Surabaya · Krian → Warugunung",
+      "origin_name": "Krian",
+      "destination_name": "Warugunung",
+      "length_km": 36.27,
+      "rates": {
+        "I": 14000,
+        "II": 23500,
+        "III": 23500,
+        "IV": 35500,
+        "V": 35500
+      }
+    },
+    {
+      "sort_order": 737,
+      "name": "Mojokerto-Surabaya · Krian → Wringinanom",
+      "origin_name": "Krian",
+      "destination_name": "Wringinanom",
+      "length_km": 36.27,
+      "rates": {
+        "I": 5500,
+        "II": 9500,
+        "III": 9500,
+        "IV": 14000,
+        "V": 14000
+      }
+    },
+    {
+      "sort_order": 738,
+      "name": "Mojokerto-Surabaya · Mojokerto → Driyorejo",
+      "origin_name": "Mojokerto",
+      "destination_name": "Driyorejo",
+      "length_km": 36.27,
+      "rates": {
+        "I": 28500,
+        "II": 46500,
+        "III": 46500,
+        "IV": 70500,
+        "V": 70500
+      }
+    },
+    {
+      "sort_order": 739,
+      "name": "Mojokerto-Surabaya · Mojokerto → Krian",
+      "origin_name": "Mojokerto",
+      "destination_name": "Krian",
+      "length_km": 36.27,
+      "rates": {
+        "I": 20500,
+        "II": 34000,
+        "III": 34000,
+        "IV": 51000,
+        "V": 51000
+      }
+    },
+    {
+      "sort_order": 740,
+      "name": "Mojokerto-Surabaya · Mojokerto → Warugunung",
+      "origin_name": "Mojokerto",
+      "destination_name": "Warugunung",
+      "length_km": 36.27,
+      "rates": {
+        "I": 43500,
+        "II": 65250,
+        "III": 65250,
+        "IV": 87000,
+        "V": 87000
+      }
+    },
+    {
+      "sort_order": 741,
+      "name": "Mojokerto-Surabaya · Mojokerto → Wringinanom",
+      "origin_name": "Mojokerto",
+      "destination_name": "Wringinanom",
+      "length_km": 36.27,
+      "rates": {
+        "I": 15000,
+        "II": 24500,
+        "III": 24500,
+        "IV": 37000,
+        "V": 37000
+      }
+    },
+    {
+      "sort_order": 742,
+      "name": "Mojokerto-Surabaya · Sepanjang → Waru",
+      "origin_name": "Sepanjang",
+      "destination_name": "Waru",
+      "length_km": 36.27,
+      "rates": {
+        "I": 3000,
+        "II": 5000,
+        "III": 5000,
+        "IV": 7000,
+        "V": 7000
+      }
+    },
+    {
+      "sort_order": 743,
+      "name": "Mojokerto-Surabaya · Waru → Sepanjang",
+      "origin_name": "Waru",
+      "destination_name": "Sepanjang",
+      "length_km": 36.27,
+      "rates": {
+        "I": 3000,
+        "II": 5000,
+        "III": 5000,
+        "IV": 7000,
+        "V": 7000
+      }
+    },
+    {
+      "sort_order": 744,
+      "name": "Mojokerto-Surabaya · Waru → Warugunung",
+      "origin_name": "Waru",
+      "destination_name": "Warugunung",
+      "length_km": 36.27,
+      "rates": {
+        "I": 8500,
+        "II": 14000,
+        "III": 14000,
+        "IV": 21000,
+        "V": 21000
+      }
+    },
+    {
+      "sort_order": 745,
+      "name": "Mojokerto-Surabaya · Warugunung → Driyorejo",
+      "origin_name": "Warugunung",
+      "destination_name": "Driyorejo",
+      "length_km": 36.27,
+      "rates": {
+        "I": 6500,
+        "II": 10500,
+        "III": 10500,
+        "IV": 16000,
+        "V": 16000
+      }
+    },
+    {
+      "sort_order": 746,
+      "name": "Mojokerto-Surabaya · Warugunung → Krian",
+      "origin_name": "Warugunung",
+      "destination_name": "Krian",
+      "length_km": 36.27,
+      "rates": {
+        "I": 14000,
+        "II": 23500,
+        "III": 23500,
+        "IV": 35500,
+        "V": 35500
+      }
+    },
+    {
+      "sort_order": 747,
+      "name": "Mojokerto-Surabaya · Warugunung → Mojokerto",
+      "origin_name": "Warugunung",
+      "destination_name": "Mojokerto",
+      "length_km": 36.27,
+      "rates": {
+        "I": 43500,
+        "II": 65250,
+        "III": 65250,
+        "IV": 87000,
+        "V": 87000
+      }
+    },
+    {
+      "sort_order": 748,
+      "name": "Mojokerto-Surabaya · Warugunung → Waru",
+      "origin_name": "Warugunung",
+      "destination_name": "Waru",
+      "length_km": 36.27,
+      "rates": {
+        "I": 8500,
+        "II": 14000,
+        "III": 14000,
+        "IV": 21000,
+        "V": 21000
+      }
+    },
+    {
+      "sort_order": 749,
+      "name": "Mojokerto-Surabaya · Warugunung → Wringinanom",
+      "origin_name": "Warugunung",
+      "destination_name": "Wringinanom",
+      "length_km": 36.27,
+      "rates": {
+        "I": 20000,
+        "II": 32500,
+        "III": 32500,
+        "IV": 49500,
+        "V": 49500
+      }
+    },
+    {
+      "sort_order": 750,
+      "name": "Mojokerto-Surabaya · Wringinanom → Driyorejo",
+      "origin_name": "Wringinanom",
+      "destination_name": "Driyorejo",
+      "length_km": 36.27,
+      "rates": {
+        "I": 13500,
+        "II": 22000,
+        "III": 22000,
+        "IV": 33500,
+        "V": 33500
+      }
+    },
+    {
+      "sort_order": 751,
+      "name": "Mojokerto-Surabaya · Wringinanom → Krian",
+      "origin_name": "Wringinanom",
+      "destination_name": "Krian",
+      "length_km": 36.27,
+      "rates": {
+        "I": 5500,
+        "II": 9500,
+        "III": 9500,
+        "IV": 14000,
+        "V": 14000
+      }
+    },
+    {
+      "sort_order": 752,
+      "name": "Mojokerto-Surabaya · Wringinanom → Mojokerto",
+      "origin_name": "Wringinanom",
+      "destination_name": "Mojokerto",
+      "length_km": 36.27,
+      "rates": {
+        "I": 15000,
+        "II": 24500,
+        "III": 24500,
+        "IV": 37000,
+        "V": 37000
+      }
+    },
+    {
+      "sort_order": 753,
+      "name": "Mojokerto-Surabaya · Wringinanom → Warugunung",
+      "origin_name": "Wringinanom",
+      "destination_name": "Warugunung",
+      "length_km": 36.27,
+      "rates": {
+        "I": 20000,
+        "II": 32500,
+        "III": 32500,
+        "IV": 49500,
+        "V": 49500
+      }
+    }
+  ],
+  "matrices": [
+    {
+      "section_name": "Palimanan-Kanci (Palikanci)",
+      "fares": [
+        {
+          "entry": "Ciperna",
+          "exit": "Kanci",
+          "rates": {
+            "I": 6500,
+            "II": 9500,
+            "III": 9500,
+            "IV": 15500,
+            "V": 15500
+          }
+        },
+        {
+          "entry": "Ciperna",
+          "exit": "Palimanan",
+          "rates": {
+            "I": 7000,
+            "II": 10000,
+            "III": 10000,
+            "IV": 16000,
+            "V": 16000
+          }
+        },
+        {
+          "entry": "Ciperna",
+          "exit": "Plumbon",
+          "rates": {
+            "I": 4000,
+            "II": 5500,
+            "III": 5500,
+            "IV": 9500,
+            "V": 9500
+          }
+        },
+        {
+          "entry": "Kanci",
+          "exit": "Ciperna",
+          "rates": {
+            "I": 6500,
+            "II": 9500,
+            "III": 9500,
+            "IV": 15500,
+            "V": 15500
+          }
+        },
+        {
+          "entry": "Kanci",
+          "exit": "Palimanan",
+          "rates": {
+            "I": 13500,
+            "II": 19500,
+            "III": 19500,
+            "IV": 32000,
+            "V": 32000
+          }
+        },
+        {
+          "entry": "Kanci",
+          "exit": "Plumbon",
+          "rates": {
+            "I": 10500,
+            "II": 15000,
+            "III": 15000,
+            "IV": 25000,
+            "V": 25000
+          }
+        },
+        {
+          "entry": "Palimanan",
+          "exit": "Ciperna",
+          "rates": {
+            "I": 7000,
+            "II": 10000,
+            "III": 10000,
+            "IV": 16000,
+            "V": 16000
+          }
+        },
+        {
+          "entry": "Palimanan",
+          "exit": "Kanci",
+          "rates": {
+            "I": 13500,
+            "II": 19500,
+            "III": 19500,
+            "IV": 32000,
+            "V": 32000
+          }
+        },
+        {
+          "entry": "Palimanan",
+          "exit": "Plumbon",
+          "rates": {
+            "I": 3000,
+            "II": 4000,
+            "III": 4000,
+            "IV": 7000,
+            "V": 7000
+          }
+        },
+        {
+          "entry": "Plumbon",
+          "exit": "Ciperna",
+          "rates": {
+            "I": 4000,
+            "II": 5500,
+            "III": 5500,
+            "IV": 9500,
+            "V": 9500
+          }
+        },
+        {
+          "entry": "Plumbon",
+          "exit": "Kanci",
+          "rates": {
+            "I": 10500,
+            "II": 15000,
+            "III": 15000,
+            "IV": 25000,
+            "V": 25000
+          }
+        },
+        {
+          "entry": "Plumbon",
+          "exit": "Palimanan",
+          "rates": {
+            "I": 3000,
+            "II": 4000,
+            "III": 4000,
+            "IV": 7000,
+            "V": 7000
+          }
+        }
+      ]
+    },
+    {
+      "section_name": "Kanci-Pejagan",
+      "fares": [
+        {
+          "entry": "Ciledug",
+          "exit": "Kanci",
+          "rates": {
+            "I": 17000,
+            "II": 25500,
+            "III": 25500,
+            "IV": 34000,
+            "V": 34000
+          }
+        },
+        {
+          "entry": "Ciledug",
+          "exit": "Pejagan",
+          "rates": {
+            "I": 15000,
+            "II": 22000,
+            "III": 22000,
+            "IV": 29500,
+            "V": 29500
+          }
+        },
+        {
+          "entry": "Kanci",
+          "exit": "Ciledug",
+          "rates": {
+            "I": 17000,
+            "II": 25500,
+            "III": 25500,
+            "IV": 34000,
+            "V": 34000
+          }
+        },
+        {
+          "entry": "Kanci",
+          "exit": "Pejagan",
+          "rates": {
+            "I": 31500,
+            "II": 47500,
+            "III": 47500,
+            "IV": 63500,
+            "V": 63500
+          }
+        },
+        {
+          "entry": "Pejagan",
+          "exit": "Ciledug",
+          "rates": {
+            "I": 15000,
+            "II": 22000,
+            "III": 22000,
+            "IV": 29500,
+            "V": 29500
+          }
+        },
+        {
+          "entry": "Pejagan",
+          "exit": "Kanci",
+          "rates": {
+            "I": 31500,
+            "II": 47500,
+            "III": 47500,
+            "IV": 63500,
+            "V": 63500
+          }
+        }
+      ]
+    },
+    {
+      "section_name": "Pejagan-Pemalang",
+      "fares": [
+        {
+          "entry": "Brebes Barat",
+          "exit": "Brebes Timur",
+          "rates": {
+            "I": 7000,
+            "II": 10500,
+            "III": 10500,
+            "IV": 14000,
+            "V": 14000
+          }
+        },
+        {
+          "entry": "Brebes Barat",
+          "exit": "Pejagan",
+          "rates": {
+            "I": 16500,
+            "II": 24500,
+            "III": 24500,
+            "IV": 32500,
+            "V": 32500
+          }
+        },
+        {
+          "entry": "Brebes Barat",
+          "exit": "Pemalang",
+          "rates": {
+            "I": 50000,
+            "II": 74500,
+            "III": 74500,
+            "IV": 99500,
+            "V": 99500
+          }
+        },
+        {
+          "entry": "Brebes Barat",
+          "exit": "Tegal Timur",
+          "rates": {
+            "I": 19000,
+            "II": 28500,
+            "III": 28500,
+            "IV": 37500,
+            "V": 37500
+          }
+        },
+        {
+          "entry": "Brebes Timur",
+          "exit": "Brebes Barat",
+          "rates": {
+            "I": 7000,
+            "II": 10500,
+            "III": 10500,
+            "IV": 14000,
+            "V": 14000
+          }
+        },
+        {
+          "entry": "Brebes Timur",
+          "exit": "Pejagan",
+          "rates": {
+            "I": 23000,
+            "II": 35000,
+            "III": 35000,
+            "IV": 46500,
+            "V": 46500
+          }
+        },
+        {
+          "entry": "Brebes Timur",
+          "exit": "Pemalang",
+          "rates": {
+            "I": 43000,
+            "II": 64500,
+            "III": 64500,
+            "IV": 86000,
+            "V": 86000
+          }
+        },
+        {
+          "entry": "Brebes Timur",
+          "exit": "Tegal Timur",
+          "rates": {
+            "I": 12000,
+            "II": 18000,
+            "III": 18000,
+            "IV": 24000,
+            "V": 24000
+          }
+        },
+        {
+          "entry": "Pejagan",
+          "exit": "Brebes Barat",
+          "rates": {
+            "I": 16500,
+            "II": 24500,
+            "III": 24500,
+            "IV": 32500,
+            "V": 32500
+          }
+        },
+        {
+          "entry": "Pejagan",
+          "exit": "Brebes Timur",
+          "rates": {
+            "I": 23000,
+            "II": 35000,
+            "III": 35000,
+            "IV": 46500,
+            "V": 46500
+          }
+        },
+        {
+          "entry": "Pejagan",
+          "exit": "Pemalang",
+          "rates": {
+            "I": 66000,
+            "II": 99000,
+            "III": 99000,
+            "IV": 132000,
+            "V": 132000
+          }
+        },
+        {
+          "entry": "Pejagan",
+          "exit": "Tegal Timur",
+          "rates": {
+            "I": 35000,
+            "II": 53000,
+            "III": 53000,
+            "IV": 70500,
+            "V": 70500
+          }
+        },
+        {
+          "entry": "Pemalang",
+          "exit": "Brebes Barat",
+          "rates": {
+            "I": 50000,
+            "II": 74500,
+            "III": 74500,
+            "IV": 99500,
+            "V": 99500
+          }
+        },
+        {
+          "entry": "Pemalang",
+          "exit": "Brebes Timur",
+          "rates": {
+            "I": 43000,
+            "II": 64500,
+            "III": 64500,
+            "IV": 86000,
+            "V": 86000
+          }
+        },
+        {
+          "entry": "Pemalang",
+          "exit": "Pejagan",
+          "rates": {
+            "I": 66000,
+            "II": 99000,
+            "III": 99000,
+            "IV": 132000,
+            "V": 132000
+          }
+        },
+        {
+          "entry": "Pemalang",
+          "exit": "Tegal Timur",
+          "rates": {
+            "I": 31000,
+            "II": 46500,
+            "III": 46500,
+            "IV": 62000,
+            "V": 62000
+          }
+        },
+        {
+          "entry": "Tegal Timur",
+          "exit": "Brebes Barat",
+          "rates": {
+            "I": 19000,
+            "II": 28500,
+            "III": 28500,
+            "IV": 37500,
+            "V": 37500
+          }
+        },
+        {
+          "entry": "Tegal Timur",
+          "exit": "Brebes Timur",
+          "rates": {
+            "I": 12000,
+            "II": 18000,
+            "III": 18000,
+            "IV": 24000,
+            "V": 24000
+          }
+        },
+        {
+          "entry": "Tegal Timur",
+          "exit": "Pejagan",
+          "rates": {
+            "I": 35000,
+            "II": 53000,
+            "III": 53000,
+            "IV": 70500,
+            "V": 70500
+          }
+        },
+        {
+          "entry": "Tegal Timur",
+          "exit": "Pemalang",
+          "rates": {
+            "I": 31000,
+            "II": 46500,
+            "III": 46500,
+            "IV": 62000,
+            "V": 62000
+          }
+        }
+      ]
+    },
+    {
+      "section_name": "Pemalang-Batang",
+      "fares": [
+        {
+          "entry": "Batang",
+          "exit": "Pasekaran",
+          "rates": {
+            "I": 5500,
+            "II": 8500,
+            "III": 8500,
+            "IV": 11500,
+            "V": 11500
+          }
+        },
+        {
+          "entry": "Batang",
+          "exit": "Pekalongan",
+          "rates": {
+            "I": 14500,
+            "II": 21500,
+            "III": 21500,
+            "IV": 29000,
+            "V": 29000
+          }
+        },
+        {
+          "entry": "Batang",
+          "exit": "Pemalang",
+          "rates": {
+            "I": 40000,
+            "II": 60000,
+            "III": 60000,
+            "IV": 80000,
+            "V": 80000
+          }
+        },
+        {
+          "entry": "Batang",
+          "exit": "Pemalang/Sewaka",
+          "rates": {
+            "I": 47500,
+            "II": 71000,
+            "III": 71000,
+            "IV": 95000,
+            "V": 95000
+          }
+        },
+        {
+          "entry": "Pasekaran",
+          "exit": "Batang",
+          "rates": {
+            "I": 5500,
+            "II": 8500,
+            "III": 8500,
+            "IV": 11500,
+            "V": 11500
+          }
+        },
+        {
+          "entry": "Pasekaran",
+          "exit": "Pekalongan",
+          "rates": {
+            "I": 20000,
+            "II": 30500,
+            "III": 30500,
+            "IV": 40500,
+            "V": 40500
+          }
+        },
+        {
+          "entry": "Pasekaran",
+          "exit": "Pemalang",
+          "rates": {
+            "I": 46000,
+            "II": 68500,
+            "III": 68500,
+            "IV": 91500,
+            "V": 91500
+          }
+        },
+        {
+          "entry": "Pasekaran",
+          "exit": "Pemalang/Sewaka",
+          "rates": {
+            "I": 53000,
+            "II": 79500,
+            "III": 79500,
+            "IV": 106000,
+            "V": 106000
+          }
+        },
+        {
+          "entry": "Pekalongan",
+          "exit": "Batang",
+          "rates": {
+            "I": 14500,
+            "II": 21500,
+            "III": 21500,
+            "IV": 29000,
+            "V": 29000
+          }
+        },
+        {
+          "entry": "Pekalongan",
+          "exit": "Pasekaran",
+          "rates": {
+            "I": 20000,
+            "II": 30500,
+            "III": 30500,
+            "IV": 40500,
+            "V": 40500
+          }
+        },
+        {
+          "entry": "Pekalongan",
+          "exit": "Pemalang",
+          "rates": {
+            "I": 25500,
+            "II": 38500,
+            "III": 38500,
+            "IV": 51000,
+            "V": 51000
+          }
+        },
+        {
+          "entry": "Pekalongan",
+          "exit": "Pemalang/Sewaka",
+          "rates": {
+            "I": 33000,
+            "II": 49500,
+            "III": 49500,
+            "IV": 66000,
+            "V": 66000
+          }
+        },
+        {
+          "entry": "Pemalang",
+          "exit": "Batang",
+          "rates": {
+            "I": 40000,
+            "II": 60000,
+            "III": 60000,
+            "IV": 80000,
+            "V": 80000
+          }
+        },
+        {
+          "entry": "Pemalang",
+          "exit": "Pasekaran",
+          "rates": {
+            "I": 46000,
+            "II": 68500,
+            "III": 68500,
+            "IV": 91500,
+            "V": 91500
+          }
+        },
+        {
+          "entry": "Pemalang",
+          "exit": "Pekalongan",
+          "rates": {
+            "I": 25500,
+            "II": 38500,
+            "III": 38500,
+            "IV": 51000,
+            "V": 51000
+          }
+        },
+        {
+          "entry": "Pemalang",
+          "exit": "Pemalang/Sewaka",
+          "rates": {
+            "I": 7500,
+            "II": 11000,
+            "III": 11000,
+            "IV": 14500,
+            "V": 14500
+          }
+        },
+        {
+          "entry": "Pemalang/Sewaka",
+          "exit": "Batang",
+          "rates": {
+            "I": 47500,
+            "II": 71000,
+            "III": 71000,
+            "IV": 95000,
+            "V": 95000
+          }
+        },
+        {
+          "entry": "Pemalang/Sewaka",
+          "exit": "Pasekaran",
+          "rates": {
+            "I": 53000,
+            "II": 79500,
+            "III": 79500,
+            "IV": 106000,
+            "V": 106000
+          }
+        },
+        {
+          "entry": "Pemalang/Sewaka",
+          "exit": "Pekalongan",
+          "rates": {
+            "I": 33000,
+            "II": 49500,
+            "III": 49500,
+            "IV": 66000,
+            "V": 66000
+          }
+        },
+        {
+          "entry": "Pemalang/Sewaka",
+          "exit": "Pemalang",
+          "rates": {
+            "I": 7500,
+            "II": 11000,
+            "III": 11000,
+            "IV": 14500,
+            "V": 14500
+          }
+        }
+      ]
+    },
+    {
+      "section_name": "Batang-Semarang",
+      "fares": [
+        {
+          "entry": "Batang/Pasekaran",
+          "exit": "KIT Batang",
+          "rates": {
+            "I": 51000,
+            "II": 76500,
+            "III": 76500,
+            "IV": 102000,
+            "V": 102000
+          }
+        },
+        {
+          "entry": "Batang/Pasekaran",
+          "exit": "Kalikangkung (Semarang)",
+          "rates": {
+            "I": 144500,
+            "II": 216500,
+            "III": 216500,
+            "IV": 289000,
+            "V": 289000
+          }
+        },
+        {
+          "entry": "Batang/Pasekaran",
+          "exit": "Kaliwungu",
+          "rates": {
+            "I": 123000,
+            "II": 184500,
+            "III": 184500,
+            "IV": 246000,
+            "V": 246000
+          }
+        },
+        {
+          "entry": "Batang/Pasekaran",
+          "exit": "Kandeman",
+          "rates": {
+            "I": 6000,
+            "II": 9500,
+            "III": 9500,
+            "IV": 12500,
+            "V": 12500
+          }
+        },
+        {
+          "entry": "Batang/Pasekaran",
+          "exit": "Kendal",
+          "rates": {
+            "I": 97000,
+            "II": 145500,
+            "III": 145500,
+            "IV": 194000,
+            "V": 194000
+          }
+        },
+        {
+          "entry": "Batang/Pasekaran",
+          "exit": "Weleri",
+          "rates": {
+            "I": 76000,
+            "II": 113500,
+            "III": 113500,
+            "IV": 151500,
+            "V": 151500
+          }
+        },
+        {
+          "entry": "KIT Batang",
+          "exit": "Batang/Pasekaran",
+          "rates": {
+            "I": 51000,
+            "II": 76500,
+            "III": 76500,
+            "IV": 102000,
+            "V": 102000
+          }
+        },
+        {
+          "entry": "KIT Batang",
+          "exit": "Kalikangkung (Semarang)",
+          "rates": {
+            "I": 93500,
+            "II": 140000,
+            "III": 140000,
+            "IV": 187000,
+            "V": 187000
+          }
+        },
+        {
+          "entry": "KIT Batang",
+          "exit": "Kaliwungu",
+          "rates": {
+            "I": 72000,
+            "II": 108000,
+            "III": 108000,
+            "IV": 144000,
+            "V": 144000
+          }
+        },
+        {
+          "entry": "KIT Batang",
+          "exit": "Kandeman",
+          "rates": {
+            "I": 45000,
+            "II": 67500,
+            "III": 67500,
+            "IV": 90000,
+            "V": 90000
+          }
+        },
+        {
+          "entry": "KIT Batang",
+          "exit": "Kendal",
+          "rates": {
+            "I": 46000,
+            "II": 69000,
+            "III": 69000,
+            "IV": 92000,
+            "V": 92000
+          }
+        },
+        {
+          "entry": "KIT Batang",
+          "exit": "Weleri",
+          "rates": {
+            "I": 24500,
+            "II": 37000,
+            "III": 37000,
+            "IV": 49000,
+            "V": 49000
+          }
+        },
+        {
+          "entry": "Kalikangkung (Semarang)",
+          "exit": "Batang/Pasekaran",
+          "rates": {
+            "I": 144500,
+            "II": 216500,
+            "III": 216500,
+            "IV": 289000,
+            "V": 289000
+          }
+        },
+        {
+          "entry": "Kalikangkung (Semarang)",
+          "exit": "KIT Batang",
+          "rates": {
+            "I": 93500,
+            "II": 140000,
+            "III": 140000,
+            "IV": 187000,
+            "V": 187000
+          }
+        },
+        {
+          "entry": "Kalikangkung (Semarang)",
+          "exit": "Kaliwungu",
+          "rates": {
+            "I": 21500,
+            "II": 32000,
+            "III": 32000,
+            "IV": 43000,
+            "V": 43000
+          }
+        },
+        {
+          "entry": "Kalikangkung (Semarang)",
+          "exit": "Kandeman",
+          "rates": {
+            "I": 138000,
+            "II": 207000,
+            "III": 207000,
+            "IV": 276000,
+            "V": 276000
+          }
+        },
+        {
+          "entry": "Kalikangkung (Semarang)",
+          "exit": "Kendal",
+          "rates": {
+            "I": 47500,
+            "II": 71000,
+            "III": 71000,
+            "IV": 95000,
+            "V": 95000
+          }
+        },
+        {
+          "entry": "Kalikangkung (Semarang)",
+          "exit": "Weleri",
+          "rates": {
+            "I": 68500,
+            "II": 103000,
+            "III": 103000,
+            "IV": 137000,
+            "V": 137000
+          }
+        },
+        {
+          "entry": "Kaliwungu",
+          "exit": "Batang/Pasekaran",
+          "rates": {
+            "I": 123000,
+            "II": 184500,
+            "III": 184500,
+            "IV": 246000,
+            "V": 246000
+          }
+        },
+        {
+          "entry": "Kaliwungu",
+          "exit": "KIT Batang",
+          "rates": {
+            "I": 72000,
+            "II": 108000,
+            "III": 108000,
+            "IV": 144000,
+            "V": 144000
+          }
+        },
+        {
+          "entry": "Kaliwungu",
+          "exit": "Kalikangkung (Semarang)",
+          "rates": {
+            "I": 21500,
+            "II": 32000,
+            "III": 32000,
+            "IV": 43000,
+            "V": 43000
+          }
+        },
+        {
+          "entry": "Kaliwungu",
+          "exit": "Kandeman",
+          "rates": {
+            "I": 117000,
+            "II": 175500,
+            "III": 175500,
+            "IV": 234000,
+            "V": 234000
+          }
+        },
+        {
+          "entry": "Kaliwungu",
+          "exit": "Kendal",
+          "rates": {
+            "I": 26000,
+            "II": 39000,
+            "III": 39000,
+            "IV": 52000,
+            "V": 52000
+          }
+        },
+        {
+          "entry": "Kaliwungu",
+          "exit": "Weleri",
+          "rates": {
+            "I": 47000,
+            "II": 70500,
+            "III": 70500,
+            "IV": 94000,
+            "V": 94000
+          }
+        },
+        {
+          "entry": "Kandeman",
+          "exit": "Batang/Pasekaran",
+          "rates": {
+            "I": 6000,
+            "II": 9500,
+            "III": 9500,
+            "IV": 12500,
+            "V": 12500
+          }
+        },
+        {
+          "entry": "Kandeman",
+          "exit": "KIT Batang",
+          "rates": {
+            "I": 45000,
+            "II": 67500,
+            "III": 67500,
+            "IV": 90000,
+            "V": 90000
+          }
+        },
+        {
+          "entry": "Kandeman",
+          "exit": "Kalikangkung (Semarang)",
+          "rates": {
+            "I": 138000,
+            "II": 207000,
+            "III": 207000,
+            "IV": 276000,
+            "V": 276000
+          }
+        },
+        {
+          "entry": "Kandeman",
+          "exit": "Kaliwungu",
+          "rates": {
+            "I": 117000,
+            "II": 175500,
+            "III": 175500,
+            "IV": 234000,
+            "V": 234000
+          }
+        },
+        {
+          "entry": "Kandeman",
+          "exit": "Kendal",
+          "rates": {
+            "I": 91000,
+            "II": 136500,
+            "III": 136500,
+            "IV": 182000,
+            "V": 182000
+          }
+        },
+        {
+          "entry": "Kandeman",
+          "exit": "Weleri",
+          "rates": {
+            "I": 69500,
+            "II": 104000,
+            "III": 104000,
+            "IV": 139000,
+            "V": 139000
+          }
+        },
+        {
+          "entry": "Kendal",
+          "exit": "Batang/Pasekaran",
+          "rates": {
+            "I": 97000,
+            "II": 145500,
+            "III": 145500,
+            "IV": 194000,
+            "V": 194000
+          }
+        },
+        {
+          "entry": "Kendal",
+          "exit": "KIT Batang",
+          "rates": {
+            "I": 46000,
+            "II": 69000,
+            "III": 69000,
+            "IV": 92000,
+            "V": 92000
+          }
+        },
+        {
+          "entry": "Kendal",
+          "exit": "Kalikangkung (Semarang)",
+          "rates": {
+            "I": 47500,
+            "II": 71000,
+            "III": 71000,
+            "IV": 95000,
+            "V": 95000
+          }
+        },
+        {
+          "entry": "Kendal",
+          "exit": "Kaliwungu",
+          "rates": {
+            "I": 26000,
+            "II": 39000,
+            "III": 39000,
+            "IV": 52000,
+            "V": 52000
+          }
+        },
+        {
+          "entry": "Kendal",
+          "exit": "Kandeman",
+          "rates": {
+            "I": 91000,
+            "II": 136500,
+            "III": 136500,
+            "IV": 182000,
+            "V": 182000
+          }
+        },
+        {
+          "entry": "Kendal",
+          "exit": "Weleri",
+          "rates": {
+            "I": 21000,
+            "II": 31500,
+            "III": 31500,
+            "IV": 42000,
+            "V": 42000
+          }
+        },
+        {
+          "entry": "Weleri",
+          "exit": "Batang/Pasekaran",
+          "rates": {
+            "I": 76000,
+            "II": 113500,
+            "III": 113500,
+            "IV": 151500,
+            "V": 151500
+          }
+        },
+        {
+          "entry": "Weleri",
+          "exit": "KIT Batang",
+          "rates": {
+            "I": 24500,
+            "II": 37000,
+            "III": 37000,
+            "IV": 49000,
+            "V": 49000
+          }
+        },
+        {
+          "entry": "Weleri",
+          "exit": "Kalikangkung (Semarang)",
+          "rates": {
+            "I": 68500,
+            "II": 103000,
+            "III": 103000,
+            "IV": 137000,
+            "V": 137000
+          }
+        },
+        {
+          "entry": "Weleri",
+          "exit": "Kaliwungu",
+          "rates": {
+            "I": 47000,
+            "II": 70500,
+            "III": 70500,
+            "IV": 94000,
+            "V": 94000
+          }
+        },
+        {
+          "entry": "Weleri",
+          "exit": "Kandeman",
+          "rates": {
+            "I": 69500,
+            "II": 104000,
+            "III": 104000,
+            "IV": 139000,
+            "V": 139000
+          }
+        },
+        {
+          "entry": "Weleri",
+          "exit": "Kendal",
+          "rates": {
+            "I": 21000,
+            "II": 31500,
+            "III": 31500,
+            "IV": 42000,
+            "V": 42000
+          }
+        }
+      ]
+    },
+    {
+      "section_name": "Semarang Seksi ABC",
+      "fares": [
+        {
+          "entry": "Banyumanik (Semarang)",
+          "exit": "Gayamsari (Semarang)",
+          "rates": {
+            "I": 6000,
+            "II": 9000,
+            "III": 9000,
+            "IV": 12000,
+            "V": 12000
+          }
+        },
+        {
+          "entry": "Banyumanik (Semarang)",
+          "exit": "Jatingaleh (Semarang)",
+          "rates": {
+            "I": 6000,
+            "II": 9000,
+            "III": 9000,
+            "IV": 12000,
+            "V": 12000
+          }
+        },
+        {
+          "entry": "Banyumanik (Semarang)",
+          "exit": "Kalikangkung (Semarang)",
+          "rates": {
+            "I": 6000,
+            "II": 9000,
+            "III": 9000,
+            "IV": 12000,
+            "V": 12000
+          }
+        },
+        {
+          "entry": "Banyumanik (Semarang)",
+          "exit": "Krapyak (Semarang)",
+          "rates": {
+            "I": 6000,
+            "II": 9000,
+            "III": 9000,
+            "IV": 12000,
+            "V": 12000
+          }
+        },
+        {
+          "entry": "Banyumanik (Semarang)",
+          "exit": "Manyaran (Semarang)",
+          "rates": {
+            "I": 6000,
+            "II": 9000,
+            "III": 9000,
+            "IV": 12000,
+            "V": 12000
+          }
+        },
+        {
+          "entry": "Banyumanik (Semarang)",
+          "exit": "Muktiharjo (Semarang)",
+          "rates": {
+            "I": 6000,
+            "II": 9000,
+            "III": 9000,
+            "IV": 12000,
+            "V": 12000
+          }
+        },
+        {
+          "entry": "Banyumanik (Semarang)",
+          "exit": "Srondol (Semarang)",
+          "rates": {
+            "I": 6000,
+            "II": 9000,
+            "III": 9000,
+            "IV": 12000,
+            "V": 12000
+          }
+        },
+        {
+          "entry": "Banyumanik (Semarang)",
+          "exit": "Tembalang (Semarang)",
+          "rates": {
+            "I": 6000,
+            "II": 9000,
+            "III": 9000,
+            "IV": 12000,
+            "V": 12000
+          }
+        },
+        {
+          "entry": "Gayamsari (Semarang)",
+          "exit": "Banyumanik (Semarang)",
+          "rates": {
+            "I": 6000,
+            "II": 9000,
+            "III": 9000,
+            "IV": 12000,
+            "V": 12000
+          }
+        },
+        {
+          "entry": "Gayamsari (Semarang)",
+          "exit": "Jatingaleh (Semarang)",
+          "rates": {
+            "I": 6000,
+            "II": 9000,
+            "III": 9000,
+            "IV": 12000,
+            "V": 12000
+          }
+        },
+        {
+          "entry": "Gayamsari (Semarang)",
+          "exit": "Kalikangkung (Semarang)",
+          "rates": {
+            "I": 6000,
+            "II": 9000,
+            "III": 9000,
+            "IV": 12000,
+            "V": 12000
+          }
+        },
+        {
+          "entry": "Gayamsari (Semarang)",
+          "exit": "Krapyak (Semarang)",
+          "rates": {
+            "I": 6000,
+            "II": 9000,
+            "III": 9000,
+            "IV": 12000,
+            "V": 12000
+          }
+        },
+        {
+          "entry": "Gayamsari (Semarang)",
+          "exit": "Manyaran (Semarang)",
+          "rates": {
+            "I": 6000,
+            "II": 9000,
+            "III": 9000,
+            "IV": 12000,
+            "V": 12000
+          }
+        },
+        {
+          "entry": "Gayamsari (Semarang)",
+          "exit": "Muktiharjo (Semarang)",
+          "rates": {
+            "I": 6000,
+            "II": 9000,
+            "III": 9000,
+            "IV": 12000,
+            "V": 12000
+          }
+        },
+        {
+          "entry": "Gayamsari (Semarang)",
+          "exit": "Srondol (Semarang)",
+          "rates": {
+            "I": 6000,
+            "II": 9000,
+            "III": 9000,
+            "IV": 12000,
+            "V": 12000
+          }
+        },
+        {
+          "entry": "Gayamsari (Semarang)",
+          "exit": "Tembalang (Semarang)",
+          "rates": {
+            "I": 6000,
+            "II": 9000,
+            "III": 9000,
+            "IV": 12000,
+            "V": 12000
+          }
+        },
+        {
+          "entry": "Jatingaleh (Semarang)",
+          "exit": "Banyumanik (Semarang)",
+          "rates": {
+            "I": 6000,
+            "II": 9000,
+            "III": 9000,
+            "IV": 12000,
+            "V": 12000
+          }
+        },
+        {
+          "entry": "Jatingaleh (Semarang)",
+          "exit": "Gayamsari (Semarang)",
+          "rates": {
+            "I": 6000,
+            "II": 9000,
+            "III": 9000,
+            "IV": 12000,
+            "V": 12000
+          }
+        },
+        {
+          "entry": "Jatingaleh (Semarang)",
+          "exit": "Kalikangkung (Semarang)",
+          "rates": {
+            "I": 6000,
+            "II": 9000,
+            "III": 9000,
+            "IV": 12000,
+            "V": 12000
+          }
+        },
+        {
+          "entry": "Jatingaleh (Semarang)",
+          "exit": "Krapyak (Semarang)",
+          "rates": {
+            "I": 6000,
+            "II": 9000,
+            "III": 9000,
+            "IV": 12000,
+            "V": 12000
+          }
+        },
+        {
+          "entry": "Jatingaleh (Semarang)",
+          "exit": "Manyaran (Semarang)",
+          "rates": {
+            "I": 6000,
+            "II": 9000,
+            "III": 9000,
+            "IV": 12000,
+            "V": 12000
+          }
+        },
+        {
+          "entry": "Jatingaleh (Semarang)",
+          "exit": "Muktiharjo (Semarang)",
+          "rates": {
+            "I": 6000,
+            "II": 9000,
+            "III": 9000,
+            "IV": 12000,
+            "V": 12000
+          }
+        },
+        {
+          "entry": "Jatingaleh (Semarang)",
+          "exit": "Srondol (Semarang)",
+          "rates": {
+            "I": 6000,
+            "II": 9000,
+            "III": 9000,
+            "IV": 12000,
+            "V": 12000
+          }
+        },
+        {
+          "entry": "Jatingaleh (Semarang)",
+          "exit": "Tembalang (Semarang)",
+          "rates": {
+            "I": 6000,
+            "II": 9000,
+            "III": 9000,
+            "IV": 12000,
+            "V": 12000
+          }
+        },
+        {
+          "entry": "Kalikangkung (Semarang)",
+          "exit": "Banyumanik (Semarang)",
+          "rates": {
+            "I": 6000,
+            "II": 9000,
+            "III": 9000,
+            "IV": 12000,
+            "V": 12000
+          }
+        },
+        {
+          "entry": "Kalikangkung (Semarang)",
+          "exit": "Gayamsari (Semarang)",
+          "rates": {
+            "I": 6000,
+            "II": 9000,
+            "III": 9000,
+            "IV": 12000,
+            "V": 12000
+          }
+        },
+        {
+          "entry": "Kalikangkung (Semarang)",
+          "exit": "Jatingaleh (Semarang)",
+          "rates": {
+            "I": 6000,
+            "II": 9000,
+            "III": 9000,
+            "IV": 12000,
+            "V": 12000
+          }
+        },
+        {
+          "entry": "Kalikangkung (Semarang)",
+          "exit": "Krapyak (Semarang)",
+          "rates": {
+            "I": 6000,
+            "II": 9000,
+            "III": 9000,
+            "IV": 12000,
+            "V": 12000
+          }
+        },
+        {
+          "entry": "Kalikangkung (Semarang)",
+          "exit": "Manyaran (Semarang)",
+          "rates": {
+            "I": 6000,
+            "II": 9000,
+            "III": 9000,
+            "IV": 12000,
+            "V": 12000
+          }
+        },
+        {
+          "entry": "Kalikangkung (Semarang)",
+          "exit": "Muktiharjo (Semarang)",
+          "rates": {
+            "I": 6000,
+            "II": 9000,
+            "III": 9000,
+            "IV": 12000,
+            "V": 12000
+          }
+        },
+        {
+          "entry": "Kalikangkung (Semarang)",
+          "exit": "Srondol (Semarang)",
+          "rates": {
+            "I": 6000,
+            "II": 9000,
+            "III": 9000,
+            "IV": 12000,
+            "V": 12000
+          }
+        },
+        {
+          "entry": "Kalikangkung (Semarang)",
+          "exit": "Tembalang (Semarang)",
+          "rates": {
+            "I": 6000,
+            "II": 9000,
+            "III": 9000,
+            "IV": 12000,
+            "V": 12000
+          }
+        },
+        {
+          "entry": "Krapyak (Semarang)",
+          "exit": "Banyumanik (Semarang)",
+          "rates": {
+            "I": 6000,
+            "II": 9000,
+            "III": 9000,
+            "IV": 12000,
+            "V": 12000
+          }
+        },
+        {
+          "entry": "Krapyak (Semarang)",
+          "exit": "Gayamsari (Semarang)",
+          "rates": {
+            "I": 6000,
+            "II": 9000,
+            "III": 9000,
+            "IV": 12000,
+            "V": 12000
+          }
+        },
+        {
+          "entry": "Krapyak (Semarang)",
+          "exit": "Jatingaleh (Semarang)",
+          "rates": {
+            "I": 6000,
+            "II": 9000,
+            "III": 9000,
+            "IV": 12000,
+            "V": 12000
+          }
+        },
+        {
+          "entry": "Krapyak (Semarang)",
+          "exit": "Kalikangkung (Semarang)",
+          "rates": {
+            "I": 6000,
+            "II": 9000,
+            "III": 9000,
+            "IV": 12000,
+            "V": 12000
+          }
+        },
+        {
+          "entry": "Krapyak (Semarang)",
+          "exit": "Manyaran (Semarang)",
+          "rates": {
+            "I": 6000,
+            "II": 9000,
+            "III": 9000,
+            "IV": 12000,
+            "V": 12000
+          }
+        },
+        {
+          "entry": "Krapyak (Semarang)",
+          "exit": "Muktiharjo (Semarang)",
+          "rates": {
+            "I": 6000,
+            "II": 9000,
+            "III": 9000,
+            "IV": 12000,
+            "V": 12000
+          }
+        },
+        {
+          "entry": "Krapyak (Semarang)",
+          "exit": "Srondol (Semarang)",
+          "rates": {
+            "I": 6000,
+            "II": 9000,
+            "III": 9000,
+            "IV": 12000,
+            "V": 12000
+          }
+        },
+        {
+          "entry": "Krapyak (Semarang)",
+          "exit": "Tembalang (Semarang)",
+          "rates": {
+            "I": 6000,
+            "II": 9000,
+            "III": 9000,
+            "IV": 12000,
+            "V": 12000
+          }
+        },
+        {
+          "entry": "Manyaran (Semarang)",
+          "exit": "Banyumanik (Semarang)",
+          "rates": {
+            "I": 6000,
+            "II": 9000,
+            "III": 9000,
+            "IV": 12000,
+            "V": 12000
+          }
+        },
+        {
+          "entry": "Manyaran (Semarang)",
+          "exit": "Gayamsari (Semarang)",
+          "rates": {
+            "I": 6000,
+            "II": 9000,
+            "III": 9000,
+            "IV": 12000,
+            "V": 12000
+          }
+        },
+        {
+          "entry": "Manyaran (Semarang)",
+          "exit": "Jatingaleh (Semarang)",
+          "rates": {
+            "I": 6000,
+            "II": 9000,
+            "III": 9000,
+            "IV": 12000,
+            "V": 12000
+          }
+        },
+        {
+          "entry": "Manyaran (Semarang)",
+          "exit": "Kalikangkung (Semarang)",
+          "rates": {
+            "I": 6000,
+            "II": 9000,
+            "III": 9000,
+            "IV": 12000,
+            "V": 12000
+          }
+        },
+        {
+          "entry": "Manyaran (Semarang)",
+          "exit": "Krapyak (Semarang)",
+          "rates": {
+            "I": 6000,
+            "II": 9000,
+            "III": 9000,
+            "IV": 12000,
+            "V": 12000
+          }
+        },
+        {
+          "entry": "Manyaran (Semarang)",
+          "exit": "Muktiharjo (Semarang)",
+          "rates": {
+            "I": 6000,
+            "II": 9000,
+            "III": 9000,
+            "IV": 12000,
+            "V": 12000
+          }
+        },
+        {
+          "entry": "Manyaran (Semarang)",
+          "exit": "Srondol (Semarang)",
+          "rates": {
+            "I": 6000,
+            "II": 9000,
+            "III": 9000,
+            "IV": 12000,
+            "V": 12000
+          }
+        },
+        {
+          "entry": "Manyaran (Semarang)",
+          "exit": "Tembalang (Semarang)",
+          "rates": {
+            "I": 6000,
+            "II": 9000,
+            "III": 9000,
+            "IV": 12000,
+            "V": 12000
+          }
+        },
+        {
+          "entry": "Muktiharjo (Semarang)",
+          "exit": "Banyumanik (Semarang)",
+          "rates": {
+            "I": 6000,
+            "II": 9000,
+            "III": 9000,
+            "IV": 12000,
+            "V": 12000
+          }
+        },
+        {
+          "entry": "Muktiharjo (Semarang)",
+          "exit": "Gayamsari (Semarang)",
+          "rates": {
+            "I": 6000,
+            "II": 9000,
+            "III": 9000,
+            "IV": 12000,
+            "V": 12000
+          }
+        },
+        {
+          "entry": "Muktiharjo (Semarang)",
+          "exit": "Jatingaleh (Semarang)",
+          "rates": {
+            "I": 6000,
+            "II": 9000,
+            "III": 9000,
+            "IV": 12000,
+            "V": 12000
+          }
+        },
+        {
+          "entry": "Muktiharjo (Semarang)",
+          "exit": "Kalikangkung (Semarang)",
+          "rates": {
+            "I": 6000,
+            "II": 9000,
+            "III": 9000,
+            "IV": 12000,
+            "V": 12000
+          }
+        },
+        {
+          "entry": "Muktiharjo (Semarang)",
+          "exit": "Krapyak (Semarang)",
+          "rates": {
+            "I": 6000,
+            "II": 9000,
+            "III": 9000,
+            "IV": 12000,
+            "V": 12000
+          }
+        },
+        {
+          "entry": "Muktiharjo (Semarang)",
+          "exit": "Manyaran (Semarang)",
+          "rates": {
+            "I": 6000,
+            "II": 9000,
+            "III": 9000,
+            "IV": 12000,
+            "V": 12000
+          }
+        },
+        {
+          "entry": "Muktiharjo (Semarang)",
+          "exit": "Srondol (Semarang)",
+          "rates": {
+            "I": 6000,
+            "II": 9000,
+            "III": 9000,
+            "IV": 12000,
+            "V": 12000
+          }
+        },
+        {
+          "entry": "Muktiharjo (Semarang)",
+          "exit": "Tembalang (Semarang)",
+          "rates": {
+            "I": 6000,
+            "II": 9000,
+            "III": 9000,
+            "IV": 12000,
+            "V": 12000
+          }
+        },
+        {
+          "entry": "Srondol (Semarang)",
+          "exit": "Banyumanik (Semarang)",
+          "rates": {
+            "I": 6000,
+            "II": 9000,
+            "III": 9000,
+            "IV": 12000,
+            "V": 12000
+          }
+        },
+        {
+          "entry": "Srondol (Semarang)",
+          "exit": "Gayamsari (Semarang)",
+          "rates": {
+            "I": 6000,
+            "II": 9000,
+            "III": 9000,
+            "IV": 12000,
+            "V": 12000
+          }
+        },
+        {
+          "entry": "Srondol (Semarang)",
+          "exit": "Jatingaleh (Semarang)",
+          "rates": {
+            "I": 6000,
+            "II": 9000,
+            "III": 9000,
+            "IV": 12000,
+            "V": 12000
+          }
+        },
+        {
+          "entry": "Srondol (Semarang)",
+          "exit": "Kalikangkung (Semarang)",
+          "rates": {
+            "I": 6000,
+            "II": 9000,
+            "III": 9000,
+            "IV": 12000,
+            "V": 12000
+          }
+        },
+        {
+          "entry": "Srondol (Semarang)",
+          "exit": "Krapyak (Semarang)",
+          "rates": {
+            "I": 6000,
+            "II": 9000,
+            "III": 9000,
+            "IV": 12000,
+            "V": 12000
+          }
+        },
+        {
+          "entry": "Srondol (Semarang)",
+          "exit": "Manyaran (Semarang)",
+          "rates": {
+            "I": 6000,
+            "II": 9000,
+            "III": 9000,
+            "IV": 12000,
+            "V": 12000
+          }
+        },
+        {
+          "entry": "Srondol (Semarang)",
+          "exit": "Muktiharjo (Semarang)",
+          "rates": {
+            "I": 6000,
+            "II": 9000,
+            "III": 9000,
+            "IV": 12000,
+            "V": 12000
+          }
+        },
+        {
+          "entry": "Srondol (Semarang)",
+          "exit": "Tembalang (Semarang)",
+          "rates": {
+            "I": 6000,
+            "II": 9000,
+            "III": 9000,
+            "IV": 12000,
+            "V": 12000
+          }
+        },
+        {
+          "entry": "Tembalang (Semarang)",
+          "exit": "Banyumanik (Semarang)",
+          "rates": {
+            "I": 6000,
+            "II": 9000,
+            "III": 9000,
+            "IV": 12000,
+            "V": 12000
+          }
+        },
+        {
+          "entry": "Tembalang (Semarang)",
+          "exit": "Gayamsari (Semarang)",
+          "rates": {
+            "I": 6000,
+            "II": 9000,
+            "III": 9000,
+            "IV": 12000,
+            "V": 12000
+          }
+        },
+        {
+          "entry": "Tembalang (Semarang)",
+          "exit": "Jatingaleh (Semarang)",
+          "rates": {
+            "I": 6000,
+            "II": 9000,
+            "III": 9000,
+            "IV": 12000,
+            "V": 12000
+          }
+        },
+        {
+          "entry": "Tembalang (Semarang)",
+          "exit": "Kalikangkung (Semarang)",
+          "rates": {
+            "I": 6000,
+            "II": 9000,
+            "III": 9000,
+            "IV": 12000,
+            "V": 12000
+          }
+        },
+        {
+          "entry": "Tembalang (Semarang)",
+          "exit": "Krapyak (Semarang)",
+          "rates": {
+            "I": 6000,
+            "II": 9000,
+            "III": 9000,
+            "IV": 12000,
+            "V": 12000
+          }
+        },
+        {
+          "entry": "Tembalang (Semarang)",
+          "exit": "Manyaran (Semarang)",
+          "rates": {
+            "I": 6000,
+            "II": 9000,
+            "III": 9000,
+            "IV": 12000,
+            "V": 12000
+          }
+        },
+        {
+          "entry": "Tembalang (Semarang)",
+          "exit": "Muktiharjo (Semarang)",
+          "rates": {
+            "I": 6000,
+            "II": 9000,
+            "III": 9000,
+            "IV": 12000,
+            "V": 12000
+          }
+        },
+        {
+          "entry": "Tembalang (Semarang)",
+          "exit": "Srondol (Semarang)",
+          "rates": {
+            "I": 6000,
+            "II": 9000,
+            "III": 9000,
+            "IV": 12000,
+            "V": 12000
+          }
+        }
+      ]
+    },
+    {
+      "section_name": "Semarang-Solo",
+      "fares": [
+        {
+          "entry": "Banyumanik (Semarang)",
+          "exit": "Bawen",
+          "rates": {
+            "I": 22000,
+            "II": 33000,
+            "III": 33000,
+            "IV": 43500,
+            "V": 43500
+          }
+        },
+        {
+          "entry": "Banyumanik (Semarang)",
+          "exit": "Boyolali",
+          "rates": {
+            "I": 80000,
+            "II": 120500,
+            "III": 120500,
+            "IV": 160500,
+            "V": 160500
+          }
+        },
+        {
+          "entry": "Banyumanik (Semarang)",
+          "exit": "Colomadu",
+          "rates": {
+            "I": 92000,
+            "II": 138500,
+            "III": 138500,
+            "IV": 184500,
+            "V": 184500
+          }
+        },
+        {
+          "entry": "Banyumanik (Semarang)",
+          "exit": "Kartasura",
+          "rates": {
+            "I": 92000,
+            "II": 138500,
+            "III": 138500,
+            "IV": 184500,
+            "V": 184500
+          }
+        },
+        {
+          "entry": "Banyumanik (Semarang)",
+          "exit": "Salatiga",
+          "rates": {
+            "I": 47000,
+            "II": 70000,
+            "III": 70000,
+            "IV": 93500,
+            "V": 93500
+          }
+        },
+        {
+          "entry": "Banyumanik (Semarang)",
+          "exit": "Ungaran",
+          "rates": {
+            "I": 10500,
+            "II": 15500,
+            "III": 15500,
+            "IV": 21000,
+            "V": 21000
+          }
+        },
+        {
+          "entry": "Bawen",
+          "exit": "Banyumanik (Semarang)",
+          "rates": {
+            "I": 22000,
+            "II": 33000,
+            "III": 33000,
+            "IV": 43500,
+            "V": 43500
+          }
+        },
+        {
+          "entry": "Bawen",
+          "exit": "Boyolali",
+          "rates": {
+            "I": 58500,
+            "II": 87500,
+            "III": 87500,
+            "IV": 116500,
+            "V": 116500
+          }
+        },
+        {
+          "entry": "Bawen",
+          "exit": "Kartasura",
+          "rates": {
+            "I": 70500,
+            "II": 105500,
+            "III": 105500,
+            "IV": 140500,
+            "V": 140500
+          }
+        },
+        {
+          "entry": "Bawen",
+          "exit": "Salatiga",
+          "rates": {
+            "I": 25000,
+            "II": 37500,
+            "III": 37500,
+            "IV": 50000,
+            "V": 50000
+          }
+        },
+        {
+          "entry": "Bawen",
+          "exit": "Ungaran",
+          "rates": {
+            "I": 11500,
+            "II": 17000,
+            "III": 17000,
+            "IV": 23000,
+            "V": 23000
+          }
+        },
+        {
+          "entry": "Boyolali",
+          "exit": "Banyumanik (Semarang)",
+          "rates": {
+            "I": 80000,
+            "II": 120500,
+            "III": 120500,
+            "IV": 160500,
+            "V": 160500
+          }
+        },
+        {
+          "entry": "Boyolali",
+          "exit": "Bawen",
+          "rates": {
+            "I": 58500,
+            "II": 87500,
+            "III": 87500,
+            "IV": 116500,
+            "V": 116500
+          }
+        },
+        {
+          "entry": "Boyolali",
+          "exit": "Kartasura",
+          "rates": {
+            "I": 12000,
+            "II": 18000,
+            "III": 18000,
+            "IV": 24000,
+            "V": 24000
+          }
+        },
+        {
+          "entry": "Boyolali",
+          "exit": "Salatiga",
+          "rates": {
+            "I": 33500,
+            "II": 50000,
+            "III": 50000,
+            "IV": 67000,
+            "V": 67000
+          }
+        },
+        {
+          "entry": "Boyolali",
+          "exit": "Ungaran",
+          "rates": {
+            "I": 70000,
+            "II": 104500,
+            "III": 104500,
+            "IV": 139500,
+            "V": 139500
+          }
+        },
+        {
+          "entry": "Colomadu",
+          "exit": "Banyumanik (Semarang)",
+          "rates": {
+            "I": 92000,
+            "II": 138500,
+            "III": 138500,
+            "IV": 184500,
+            "V": 184500
+          }
+        },
+        {
+          "entry": "Kartasura",
+          "exit": "Banyumanik (Semarang)",
+          "rates": {
+            "I": 92000,
+            "II": 138500,
+            "III": 138500,
+            "IV": 184500,
+            "V": 184500
+          }
+        },
+        {
+          "entry": "Kartasura",
+          "exit": "Bawen",
+          "rates": {
+            "I": 70500,
+            "II": 105500,
+            "III": 105500,
+            "IV": 140500,
+            "V": 140500
+          }
+        },
+        {
+          "entry": "Kartasura",
+          "exit": "Boyolali",
+          "rates": {
+            "I": 12000,
+            "II": 18000,
+            "III": 18000,
+            "IV": 24000,
+            "V": 24000
+          }
+        },
+        {
+          "entry": "Kartasura",
+          "exit": "Salatiga",
+          "rates": {
+            "I": 45500,
+            "II": 68000,
+            "III": 68000,
+            "IV": 91000,
+            "V": 91000
+          }
+        },
+        {
+          "entry": "Kartasura",
+          "exit": "Ungaran",
+          "rates": {
+            "I": 81500,
+            "II": 122500,
+            "III": 122500,
+            "IV": 163500,
+            "V": 163500
+          }
+        },
+        {
+          "entry": "Salatiga",
+          "exit": "Banyumanik (Semarang)",
+          "rates": {
+            "I": 47000,
+            "II": 70000,
+            "III": 70000,
+            "IV": 93500,
+            "V": 93500
+          }
+        },
+        {
+          "entry": "Salatiga",
+          "exit": "Bawen",
+          "rates": {
+            "I": 25000,
+            "II": 37500,
+            "III": 37500,
+            "IV": 50000,
+            "V": 50000
+          }
+        },
+        {
+          "entry": "Salatiga",
+          "exit": "Boyolali",
+          "rates": {
+            "I": 33500,
+            "II": 50000,
+            "III": 50000,
+            "IV": 67000,
+            "V": 67000
+          }
+        },
+        {
+          "entry": "Salatiga",
+          "exit": "Kartasura",
+          "rates": {
+            "I": 45500,
+            "II": 68000,
+            "III": 68000,
+            "IV": 91000,
+            "V": 91000
+          }
+        },
+        {
+          "entry": "Salatiga",
+          "exit": "Ungaran",
+          "rates": {
+            "I": 36500,
+            "II": 54500,
+            "III": 54500,
+            "IV": 72500,
+            "V": 72500
+          }
+        },
+        {
+          "entry": "Ungaran",
+          "exit": "Banyumanik (Semarang)",
+          "rates": {
+            "I": 10500,
+            "II": 15500,
+            "III": 15500,
+            "IV": 21000,
+            "V": 21000
+          }
+        },
+        {
+          "entry": "Ungaran",
+          "exit": "Bawen",
+          "rates": {
+            "I": 11500,
+            "II": 17000,
+            "III": 17000,
+            "IV": 23000,
+            "V": 23000
+          }
+        },
+        {
+          "entry": "Ungaran",
+          "exit": "Boyolali",
+          "rates": {
+            "I": 70000,
+            "II": 104500,
+            "III": 104500,
+            "IV": 139500,
+            "V": 139500
+          }
+        },
+        {
+          "entry": "Ungaran",
+          "exit": "Kartasura",
+          "rates": {
+            "I": 81500,
+            "II": 122500,
+            "III": 122500,
+            "IV": 163500,
+            "V": 163500
+          }
+        },
+        {
+          "entry": "Ungaran",
+          "exit": "Salatiga",
+          "rates": {
+            "I": 36500,
+            "II": 54500,
+            "III": 54500,
+            "IV": 72500,
+            "V": 72500
+          }
+        }
+      ]
+    },
+    {
+      "section_name": "Solo-Ngawi",
+      "fares": [
+        {
+          "entry": "Bandara Adi Soemarmo",
+          "exit": "Colomadu",
+          "rates": {
+            "I": 8500,
+            "II": 13000,
+            "III": 13000,
+            "IV": 17500,
+            "V": 17500
+          }
+        },
+        {
+          "entry": "Bandara Adi Soemarmo",
+          "exit": "Karanganyar",
+          "rates": {
+            "I": 29500,
+            "II": 44500,
+            "III": 44500,
+            "IV": 59500,
+            "V": 59500
+          }
+        },
+        {
+          "entry": "Bandara Adi Soemarmo",
+          "exit": "Kartasura",
+          "rates": {
+            "I": 10000,
+            "II": 15000,
+            "III": 15000,
+            "IV": 20000,
+            "V": 20000
+          }
+        },
+        {
+          "entry": "Bandara Adi Soemarmo",
+          "exit": "Klitik",
+          "rates": {
+            "I": 153500,
+            "II": 230500,
+            "III": 230500,
+            "IV": 307500,
+            "V": 307500
+          }
+        },
+        {
+          "entry": "Bandara Adi Soemarmo",
+          "exit": "Ngawi",
+          "rates": {
+            "I": 146500,
+            "II": 219500,
+            "III": 219500,
+            "IV": 293000,
+            "V": 293000
+          }
+        },
+        {
+          "entry": "Bandara Adi Soemarmo",
+          "exit": "Ngemplak",
+          "rates": {
+            "I": 11500,
+            "II": 17500,
+            "III": 17500,
+            "IV": 23000,
+            "V": 23000
+          }
+        },
+        {
+          "entry": "Bandara Adi Soemarmo",
+          "exit": "Purwodadi",
+          "rates": {
+            "I": 16500,
+            "II": 24500,
+            "III": 24500,
+            "IV": 32500,
+            "V": 32500
+          }
+        },
+        {
+          "entry": "Bandara Adi Soemarmo",
+          "exit": "Sragen",
+          "rates": {
+            "I": 54500,
+            "II": 82000,
+            "III": 82000,
+            "IV": 109000,
+            "V": 109000
+          }
+        },
+        {
+          "entry": "Bandara Adi Soemarmo",
+          "exit": "Sragen Timur",
+          "rates": {
+            "I": 84500,
+            "II": 126500,
+            "III": 126500,
+            "IV": 169000,
+            "V": 169000
+          }
+        },
+        {
+          "entry": "Colomadu",
+          "exit": "Bandara Adi Soemarmo",
+          "rates": {
+            "I": 8500,
+            "II": 13000,
+            "III": 13000,
+            "IV": 17500,
+            "V": 17500
+          }
+        },
+        {
+          "entry": "Colomadu",
+          "exit": "Kartasura",
+          "rates": {
+            "I": 1000,
+            "II": 2000,
+            "III": 2000,
+            "IV": 2500,
+            "V": 2500
+          }
+        },
+        {
+          "entry": "Colomadu",
+          "exit": "Ngawi",
+          "rates": {
+            "I": 155000,
+            "II": 233000,
+            "III": 233000,
+            "IV": 310500,
+            "V": 310500
+          }
+        },
+        {
+          "entry": "Karanganyar",
+          "exit": "Bandara Adi Soemarmo",
+          "rates": {
+            "I": 29500,
+            "II": 44500,
+            "III": 44500,
+            "IV": 59500,
+            "V": 59500
+          }
+        },
+        {
+          "entry": "Karanganyar",
+          "exit": "Kartasura",
+          "rates": {
+            "I": 39500,
+            "II": 59500,
+            "III": 59500,
+            "IV": 79000,
+            "V": 79000
+          }
+        },
+        {
+          "entry": "Karanganyar",
+          "exit": "Ngawi",
+          "rates": {
+            "I": 117000,
+            "II": 175000,
+            "III": 175000,
+            "IV": 233500,
+            "V": 233500
+          }
+        },
+        {
+          "entry": "Kartasura",
+          "exit": "Bandara Adi Soemarmo",
+          "rates": {
+            "I": 10000,
+            "II": 15000,
+            "III": 15000,
+            "IV": 20000,
+            "V": 20000
+          }
+        },
+        {
+          "entry": "Kartasura",
+          "exit": "Colomadu",
+          "rates": {
+            "I": 1000,
+            "II": 2000,
+            "III": 2000,
+            "IV": 2500,
+            "V": 2500
+          }
+        },
+        {
+          "entry": "Kartasura",
+          "exit": "Karanganyar",
+          "rates": {
+            "I": 39500,
+            "II": 59500,
+            "III": 59500,
+            "IV": 79000,
+            "V": 79000
+          }
+        },
+        {
+          "entry": "Kartasura",
+          "exit": "Klitik",
+          "rates": {
+            "I": 163500,
+            "II": 245500,
+            "III": 245500,
+            "IV": 327000,
+            "V": 327000
+          }
+        },
+        {
+          "entry": "Kartasura",
+          "exit": "Ngawi",
+          "rates": {
+            "I": 156500,
+            "II": 234500,
+            "III": 234500,
+            "IV": 312500,
+            "V": 312500
+          }
+        },
+        {
+          "entry": "Kartasura",
+          "exit": "Ngemplak",
+          "rates": {
+            "I": 21500,
+            "II": 32000,
+            "III": 32000,
+            "IV": 43000,
+            "V": 43000
+          }
+        },
+        {
+          "entry": "Kartasura",
+          "exit": "Purwodadi",
+          "rates": {
+            "I": 26000,
+            "II": 39000,
+            "III": 39000,
+            "IV": 52500,
+            "V": 52500
+          }
+        },
+        {
+          "entry": "Kartasura",
+          "exit": "Sragen",
+          "rates": {
+            "I": 64500,
+            "II": 96500,
+            "III": 96500,
+            "IV": 129000,
+            "V": 129000
+          }
+        },
+        {
+          "entry": "Kartasura",
+          "exit": "Sragen Timur",
+          "rates": {
+            "I": 94500,
+            "II": 141500,
+            "III": 141500,
+            "IV": 188500,
+            "V": 188500
+          }
+        },
+        {
+          "entry": "Klitik",
+          "exit": "Bandara Adi Soemarmo",
+          "rates": {
+            "I": 153500,
+            "II": 230500,
+            "III": 230500,
+            "IV": 307500,
+            "V": 307500
+          }
+        },
+        {
+          "entry": "Klitik",
+          "exit": "Kartasura",
+          "rates": {
+            "I": 163500,
+            "II": 245500,
+            "III": 245500,
+            "IV": 327000,
+            "V": 327000
+          }
+        },
+        {
+          "entry": "Klitik",
+          "exit": "Ngawi",
+          "rates": {
+            "I": 7000,
+            "II": 11000,
+            "III": 11000,
+            "IV": 14500,
+            "V": 14500
+          }
+        },
+        {
+          "entry": "Ngawi",
+          "exit": "Bandara Adi Soemarmo",
+          "rates": {
+            "I": 146500,
+            "II": 219500,
+            "III": 219500,
+            "IV": 293000,
+            "V": 293000
+          }
+        },
+        {
+          "entry": "Ngawi",
+          "exit": "Colomadu",
+          "rates": {
+            "I": 155000,
+            "II": 233000,
+            "III": 233000,
+            "IV": 310500,
+            "V": 310500
+          }
+        },
+        {
+          "entry": "Ngawi",
+          "exit": "Karanganyar",
+          "rates": {
+            "I": 117000,
+            "II": 175000,
+            "III": 175000,
+            "IV": 233500,
+            "V": 233500
+          }
+        },
+        {
+          "entry": "Ngawi",
+          "exit": "Kartasura",
+          "rates": {
+            "I": 156500,
+            "II": 234500,
+            "III": 234500,
+            "IV": 312500,
+            "V": 312500
+          }
+        },
+        {
+          "entry": "Ngawi",
+          "exit": "Klitik",
+          "rates": {
+            "I": 7000,
+            "II": 11000,
+            "III": 11000,
+            "IV": 14500,
+            "V": 14500
+          }
+        },
+        {
+          "entry": "Ngawi",
+          "exit": "Ngemplak",
+          "rates": {
+            "I": 135000,
+            "II": 202500,
+            "III": 202500,
+            "IV": 270000,
+            "V": 270000
+          }
+        },
+        {
+          "entry": "Ngawi",
+          "exit": "Purwodadi",
+          "rates": {
+            "I": 130000,
+            "II": 195500,
+            "III": 195500,
+            "IV": 260500,
+            "V": 260500
+          }
+        },
+        {
+          "entry": "Ngawi",
+          "exit": "Sragen",
+          "rates": {
+            "I": 92000,
+            "II": 138000,
+            "III": 138000,
+            "IV": 184000,
+            "V": 184000
+          }
+        },
+        {
+          "entry": "Ngawi",
+          "exit": "Sragen Timur",
+          "rates": {
+            "I": 62000,
+            "II": 93000,
+            "III": 93000,
+            "IV": 124000,
+            "V": 124000
+          }
+        },
+        {
+          "entry": "Ngemplak",
+          "exit": "Bandara Adi Soemarmo",
+          "rates": {
+            "I": 11500,
+            "II": 17500,
+            "III": 17500,
+            "IV": 23000,
+            "V": 23000
+          }
+        },
+        {
+          "entry": "Ngemplak",
+          "exit": "Kartasura",
+          "rates": {
+            "I": 21500,
+            "II": 32000,
+            "III": 32000,
+            "IV": 43000,
+            "V": 43000
+          }
+        },
+        {
+          "entry": "Ngemplak",
+          "exit": "Ngawi",
+          "rates": {
+            "I": 135000,
+            "II": 202500,
+            "III": 202500,
+            "IV": 270000,
+            "V": 270000
+          }
+        },
+        {
+          "entry": "Purwodadi",
+          "exit": "Bandara Adi Soemarmo",
+          "rates": {
+            "I": 16500,
+            "II": 24500,
+            "III": 24500,
+            "IV": 32500,
+            "V": 32500
+          }
+        },
+        {
+          "entry": "Purwodadi",
+          "exit": "Kartasura",
+          "rates": {
+            "I": 26000,
+            "II": 39000,
+            "III": 39000,
+            "IV": 52500,
+            "V": 52500
+          }
+        },
+        {
+          "entry": "Purwodadi",
+          "exit": "Ngawi",
+          "rates": {
+            "I": 130000,
+            "II": 195500,
+            "III": 195500,
+            "IV": 260500,
+            "V": 260500
+          }
+        },
+        {
+          "entry": "Sragen",
+          "exit": "Bandara Adi Soemarmo",
+          "rates": {
+            "I": 54500,
+            "II": 82000,
+            "III": 82000,
+            "IV": 109000,
+            "V": 109000
+          }
+        },
+        {
+          "entry": "Sragen",
+          "exit": "Kartasura",
+          "rates": {
+            "I": 64500,
+            "II": 96500,
+            "III": 96500,
+            "IV": 129000,
+            "V": 129000
+          }
+        },
+        {
+          "entry": "Sragen",
+          "exit": "Ngawi",
+          "rates": {
+            "I": 92000,
+            "II": 138000,
+            "III": 138000,
+            "IV": 184000,
+            "V": 184000
+          }
+        },
+        {
+          "entry": "Sragen Timur",
+          "exit": "Bandara Adi Soemarmo",
+          "rates": {
+            "I": 84500,
+            "II": 126500,
+            "III": 126500,
+            "IV": 169000,
+            "V": 169000
+          }
+        },
+        {
+          "entry": "Sragen Timur",
+          "exit": "Kartasura",
+          "rates": {
+            "I": 94500,
+            "II": 141500,
+            "III": 141500,
+            "IV": 188500,
+            "V": 188500
+          }
+        },
+        {
+          "entry": "Sragen Timur",
+          "exit": "Ngawi",
+          "rates": {
+            "I": 62000,
+            "II": 93000,
+            "III": 93000,
+            "IV": 124000,
+            "V": 124000
+          }
+        }
+      ]
+    },
+    {
+      "section_name": "Ngawi-Kertosono",
+      "fares": [
+        {
+          "entry": "Caruban",
+          "exit": "Kertosono",
+          "rates": {
+            "I": 66500,
+            "II": 99500,
+            "III": 99500,
+            "IV": 132500,
+            "V": 132500
+          }
+        },
+        {
+          "entry": "Caruban",
+          "exit": "Klitik",
+          "rates": {
+            "I": 31500,
+            "II": 47500,
+            "III": 47500,
+            "IV": 63500,
+            "V": 63500
+          }
+        },
+        {
+          "entry": "Caruban",
+          "exit": "Madiun",
+          "rates": {
+            "I": 9500,
+            "II": 14000,
+            "III": 14000,
+            "IV": 19000,
+            "V": 19000
+          }
+        },
+        {
+          "entry": "Caruban",
+          "exit": "Nganjuk",
+          "rates": {
+            "I": 39000,
+            "II": 59000,
+            "III": 59000,
+            "IV": 78500,
+            "V": 78500
+          }
+        },
+        {
+          "entry": "Kertosono",
+          "exit": "Caruban",
+          "rates": {
+            "I": 66500,
+            "II": 99500,
+            "III": 99500,
+            "IV": 132500,
+            "V": 132500
+          }
+        },
+        {
+          "entry": "Kertosono",
+          "exit": "Klitik",
+          "rates": {
+            "I": 102000,
+            "II": 153000,
+            "III": 153000,
+            "IV": 204000,
+            "V": 204000
+          }
+        },
+        {
+          "entry": "Kertosono",
+          "exit": "Madiun",
+          "rates": {
+            "I": 76000,
+            "II": 113500,
+            "III": 113500,
+            "IV": 151500,
+            "V": 151500
+          }
+        },
+        {
+          "entry": "Kertosono",
+          "exit": "Nganjuk",
+          "rates": {
+            "I": 27000,
+            "II": 40500,
+            "III": 40500,
+            "IV": 54500,
+            "V": 54500
+          }
+        },
+        {
+          "entry": "Kertosono",
+          "exit": "Ngawi",
+          "rates": {
+            "I": 102000,
+            "II": 153000,
+            "III": 153000,
+            "IV": 204000,
+            "V": 204000
+          }
+        },
+        {
+          "entry": "Klitik",
+          "exit": "Caruban",
+          "rates": {
+            "I": 31500,
+            "II": 47500,
+            "III": 47500,
+            "IV": 63500,
+            "V": 63500
+          }
+        },
+        {
+          "entry": "Klitik",
+          "exit": "Kertosono",
+          "rates": {
+            "I": 102000,
+            "II": 153000,
+            "III": 153000,
+            "IV": 204000,
+            "V": 204000
+          }
+        },
+        {
+          "entry": "Klitik",
+          "exit": "Madiun",
+          "rates": {
+            "I": 22500,
+            "II": 33500,
+            "III": 33500,
+            "IV": 44500,
+            "V": 44500
+          }
+        },
+        {
+          "entry": "Klitik",
+          "exit": "Nganjuk",
+          "rates": {
+            "I": 71000,
+            "II": 106500,
+            "III": 106500,
+            "IV": 141500,
+            "V": 141500
+          }
+        },
+        {
+          "entry": "Madiun",
+          "exit": "Caruban",
+          "rates": {
+            "I": 9500,
+            "II": 14000,
+            "III": 14000,
+            "IV": 19000,
+            "V": 19000
+          }
+        },
+        {
+          "entry": "Madiun",
+          "exit": "Kertosono",
+          "rates": {
+            "I": 76000,
+            "II": 113500,
+            "III": 113500,
+            "IV": 151500,
+            "V": 151500
+          }
+        },
+        {
+          "entry": "Madiun",
+          "exit": "Klitik",
+          "rates": {
+            "I": 22500,
+            "II": 33500,
+            "III": 33500,
+            "IV": 44500,
+            "V": 44500
+          }
+        },
+        {
+          "entry": "Madiun",
+          "exit": "Nganjuk",
+          "rates": {
+            "I": 48500,
+            "II": 73000,
+            "III": 73000,
+            "IV": 97000,
+            "V": 97000
+          }
+        },
+        {
+          "entry": "Nganjuk",
+          "exit": "Caruban",
+          "rates": {
+            "I": 39000,
+            "II": 59000,
+            "III": 59000,
+            "IV": 78500,
+            "V": 78500
+          }
+        },
+        {
+          "entry": "Nganjuk",
+          "exit": "Kertosono",
+          "rates": {
+            "I": 27000,
+            "II": 40500,
+            "III": 40500,
+            "IV": 54500,
+            "V": 54500
+          }
+        },
+        {
+          "entry": "Nganjuk",
+          "exit": "Klitik",
+          "rates": {
+            "I": 71000,
+            "II": 106500,
+            "III": 106500,
+            "IV": 141500,
+            "V": 141500
+          }
+        },
+        {
+          "entry": "Nganjuk",
+          "exit": "Madiun",
+          "rates": {
+            "I": 48500,
+            "II": 73000,
+            "III": 73000,
+            "IV": 97000,
+            "V": 97000
+          }
+        },
+        {
+          "entry": "Ngawi",
+          "exit": "Kertosono",
+          "rates": {
+            "I": 102000,
+            "II": 153000,
+            "III": 153000,
+            "IV": 204000,
+            "V": 204000
+          }
+        }
+      ]
+    },
+    {
+      "section_name": "Kertosono-Mojokerto",
+      "fares": [
+        {
+          "entry": "Bandar",
+          "exit": "Jombang",
+          "rates": {
+            "I": 20000,
+            "II": 33500,
+            "III": 33500,
+            "IV": 40000,
+            "V": 40000
+          }
+        },
+        {
+          "entry": "Bandar",
+          "exit": "Mojokerto",
+          "rates": {
+            "I": 55000,
+            "II": 82500,
+            "III": 82500,
+            "IV": 110000,
+            "V": 110000
+          }
+        },
+        {
+          "entry": "Bandar",
+          "exit": "Mojokerto Barat",
+          "rates": {
+            "I": 47000,
+            "II": 79000,
+            "III": 79000,
+            "IV": 94000,
+            "V": 94000
+          }
+        },
+        {
+          "entry": "Jombang",
+          "exit": "Bandar",
+          "rates": {
+            "I": 20000,
+            "II": 33500,
+            "III": 33500,
+            "IV": 40000,
+            "V": 40000
+          }
+        },
+        {
+          "entry": "Jombang",
+          "exit": "Mojokerto",
+          "rates": {
+            "I": 34000,
+            "II": 56500,
+            "III": 56500,
+            "IV": 68000,
+            "V": 68000
+          }
+        },
+        {
+          "entry": "Jombang",
+          "exit": "Mojokerto Barat",
+          "rates": {
+            "I": 27000,
+            "II": 45500,
+            "III": 45500,
+            "IV": 54000,
+            "V": 54000
+          }
+        },
+        {
+          "entry": "Mojokerto",
+          "exit": "Bandar",
+          "rates": {
+            "I": 55000,
+            "II": 82500,
+            "III": 82500,
+            "IV": 110000,
+            "V": 110000
+          }
+        },
+        {
+          "entry": "Mojokerto",
+          "exit": "Jombang",
+          "rates": {
+            "I": 34000,
+            "II": 56500,
+            "III": 56500,
+            "IV": 68000,
+            "V": 68000
+          }
+        },
+        {
+          "entry": "Mojokerto",
+          "exit": "Mojokerto Barat",
+          "rates": {
+            "I": 7000,
+            "II": 11500,
+            "III": 11500,
+            "IV": 13500,
+            "V": 13500
+          }
+        },
+        {
+          "entry": "Mojokerto Barat",
+          "exit": "Bandar",
+          "rates": {
+            "I": 47000,
+            "II": 79000,
+            "III": 79000,
+            "IV": 94000,
+            "V": 94000
+          }
+        },
+        {
+          "entry": "Mojokerto Barat",
+          "exit": "Jombang",
+          "rates": {
+            "I": 27000,
+            "II": 45500,
+            "III": 45500,
+            "IV": 54000,
+            "V": 54000
+          }
+        },
+        {
+          "entry": "Mojokerto Barat",
+          "exit": "Mojokerto",
+          "rates": {
+            "I": 7000,
+            "II": 11500,
+            "III": 11500,
+            "IV": 13500,
+            "V": 13500
+          }
+        }
+      ]
+    },
+    {
+      "section_name": "Mojokerto-Surabaya",
+      "fares": [
+        {
+          "entry": "Driyorejo",
+          "exit": "Krian",
+          "rates": {
+            "I": 7500,
+            "II": 12500,
+            "III": 12500,
+            "IV": 19000,
+            "V": 19000
+          }
+        },
+        {
+          "entry": "Driyorejo",
+          "exit": "Mojokerto",
+          "rates": {
+            "I": 28500,
+            "II": 46500,
+            "III": 46500,
+            "IV": 70500,
+            "V": 70500
+          }
+        },
+        {
+          "entry": "Driyorejo",
+          "exit": "Warugunung",
+          "rates": {
+            "I": 6500,
+            "II": 10500,
+            "III": 10500,
+            "IV": 16000,
+            "V": 16000
+          }
+        },
+        {
+          "entry": "Driyorejo",
+          "exit": "Wringinanom",
+          "rates": {
+            "I": 13500,
+            "II": 22000,
+            "III": 22000,
+            "IV": 33500,
+            "V": 33500
+          }
+        },
+        {
+          "entry": "Krian",
+          "exit": "Driyorejo",
+          "rates": {
+            "I": 7500,
+            "II": 12500,
+            "III": 12500,
+            "IV": 19000,
+            "V": 19000
+          }
+        },
+        {
+          "entry": "Krian",
+          "exit": "Mojokerto",
+          "rates": {
+            "I": 20500,
+            "II": 34000,
+            "III": 34000,
+            "IV": 51000,
+            "V": 51000
+          }
+        },
+        {
+          "entry": "Krian",
+          "exit": "Warugunung",
+          "rates": {
+            "I": 14000,
+            "II": 23500,
+            "III": 23500,
+            "IV": 35500,
+            "V": 35500
+          }
+        },
+        {
+          "entry": "Krian",
+          "exit": "Wringinanom",
+          "rates": {
+            "I": 5500,
+            "II": 9500,
+            "III": 9500,
+            "IV": 14000,
+            "V": 14000
+          }
+        },
+        {
+          "entry": "Mojokerto",
+          "exit": "Driyorejo",
+          "rates": {
+            "I": 28500,
+            "II": 46500,
+            "III": 46500,
+            "IV": 70500,
+            "V": 70500
+          }
+        },
+        {
+          "entry": "Mojokerto",
+          "exit": "Krian",
+          "rates": {
+            "I": 20500,
+            "II": 34000,
+            "III": 34000,
+            "IV": 51000,
+            "V": 51000
+          }
+        },
+        {
+          "entry": "Mojokerto",
+          "exit": "Warugunung",
+          "rates": {
+            "I": 43500,
+            "II": 65250,
+            "III": 65250,
+            "IV": 87000,
+            "V": 87000
+          }
+        },
+        {
+          "entry": "Mojokerto",
+          "exit": "Wringinanom",
+          "rates": {
+            "I": 15000,
+            "II": 24500,
+            "III": 24500,
+            "IV": 37000,
+            "V": 37000
+          }
+        },
+        {
+          "entry": "Sepanjang",
+          "exit": "Waru",
+          "rates": {
+            "I": 3000,
+            "II": 5000,
+            "III": 5000,
+            "IV": 7000,
+            "V": 7000
+          }
+        },
+        {
+          "entry": "Waru",
+          "exit": "Sepanjang",
+          "rates": {
+            "I": 3000,
+            "II": 5000,
+            "III": 5000,
+            "IV": 7000,
+            "V": 7000
+          }
+        },
+        {
+          "entry": "Waru",
+          "exit": "Warugunung",
+          "rates": {
+            "I": 8500,
+            "II": 14000,
+            "III": 14000,
+            "IV": 21000,
+            "V": 21000
+          }
+        },
+        {
+          "entry": "Warugunung",
+          "exit": "Driyorejo",
+          "rates": {
+            "I": 6500,
+            "II": 10500,
+            "III": 10500,
+            "IV": 16000,
+            "V": 16000
+          }
+        },
+        {
+          "entry": "Warugunung",
+          "exit": "Krian",
+          "rates": {
+            "I": 14000,
+            "II": 23500,
+            "III": 23500,
+            "IV": 35500,
+            "V": 35500
+          }
+        },
+        {
+          "entry": "Warugunung",
+          "exit": "Mojokerto",
+          "rates": {
+            "I": 43500,
+            "II": 65250,
+            "III": 65250,
+            "IV": 87000,
+            "V": 87000
+          }
+        },
+        {
+          "entry": "Warugunung",
+          "exit": "Waru",
+          "rates": {
+            "I": 8500,
+            "II": 14000,
+            "III": 14000,
+            "IV": 21000,
+            "V": 21000
+          }
+        },
+        {
+          "entry": "Warugunung",
+          "exit": "Wringinanom",
+          "rates": {
+            "I": 20000,
+            "II": 32500,
+            "III": 32500,
+            "IV": 49500,
+            "V": 49500
+          }
+        },
+        {
+          "entry": "Wringinanom",
+          "exit": "Driyorejo",
+          "rates": {
+            "I": 13500,
+            "II": 22000,
+            "III": 22000,
+            "IV": 33500,
+            "V": 33500
+          }
+        },
+        {
+          "entry": "Wringinanom",
+          "exit": "Krian",
+          "rates": {
+            "I": 5500,
+            "II": 9500,
+            "III": 9500,
+            "IV": 14000,
+            "V": 14000
+          }
+        },
+        {
+          "entry": "Wringinanom",
+          "exit": "Mojokerto",
+          "rates": {
+            "I": 15000,
+            "II": 24500,
+            "III": 24500,
+            "IV": 37000,
+            "V": 37000
+          }
+        },
+        {
+          "entry": "Wringinanom",
+          "exit": "Warugunung",
+          "rates": {
+            "I": 20000,
+            "II": 32500,
+            "III": 32500,
+            "IV": 49500,
+            "V": 49500
+          }
+        }
+      ]
+    }
+  ]
+}

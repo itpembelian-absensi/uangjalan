@@ -2,10 +2,12 @@ import React, { useEffect, useState } from 'react';
 import { Navigate, useLocation } from 'react-router-dom';
 import { LogIn, Eye, EyeOff } from 'lucide-react';
 import { useAuth } from '../auth/AuthContext';
+import { useLicense } from '../components/LicenseGate';
 import { loadLoginPrefs, saveLoginPrefs } from '../auth/loginStorage';
 
 const Login = () => {
   const { user, loading, login, refresh } = useAuth();
+  const license = useLicense();
   const location = useLocation();
   const [username, setUsername] = useState('');
   const [password, setPassword] = useState('');
@@ -171,6 +173,18 @@ const Login = () => {
             <br />
             <strong>Auto Login OFF:</strong> wajib isi password setiap login (8 jam).
           </p>
+          {license?.ok && license.customer_name && (
+            <p className="login-license">
+              Lisensi: {license.customer_name}
+              {license.expires_at
+                ? ` · berlaku s/d ${new Date(`${license.expires_at}T00:00:00`).toLocaleDateString('id-ID', {
+                    day: 'numeric',
+                    month: 'long',
+                    year: 'numeric',
+                  })}`
+                : ' · tanpa batas waktu'}
+            </p>
+          )}
         </div>
       </div>
     </div>

@@ -78,6 +78,7 @@ DEFAULT_MENUS: list[MenuDef] = [
     MenuDef("users", "Manajemen User", "/users", "Administrasi", "Shield", 47, "users:read", "users:write"),
     MenuDef("access_matrix", "Matriks Akses", "/access-matrix", "Administrasi", "Table2", 48, "access_matrix:read", "access_matrix:write"),
     MenuDef("app_settings", "Pengaturan Aplikasi", "/app-settings", "Administrasi", "Settings", 49, "app_settings:read", "app_settings:write"),
+    MenuDef("license_info", "Informasi Lisensi", "/license", "Administrasi", "KeyRound", 50, "license:read"),
 ]
 
 
@@ -127,6 +128,7 @@ def _default_access_level(menu: MenuDef, role: Role) -> str:
         "users": {Role.ADMIN: "full", Role.FINANCE: "none", Role.MARKETING: "none", Role.GUDANG: "none"},
         "access_matrix": {Role.ADMIN: "full", Role.FINANCE: "read", Role.MARKETING: "read", Role.GUDANG: "none"},
         "app_settings": {Role.ADMIN: "full", Role.FINANCE: "read", Role.MARKETING: "read", Role.GUDANG: "read"},
+        "license_info": {Role.ADMIN: "read", Role.FINANCE: "read", Role.MARKETING: "read", Role.GUDANG: "read"},
     }
     return defaults.get(menu.id, {}).get(role, "none")
 

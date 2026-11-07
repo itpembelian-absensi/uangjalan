@@ -2304,3 +2304,110 @@ body.customer-lookup-dragging .customer-lookup-drag-handle {
     display: none;
   }
 }
+
+.license-card {
+  max-width: 560px;
+}
+
+.license-id-block {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin-bottom: 1.25rem;
+}
+
+.license-id-label {
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.license-id {
+  font-family: ui-monospace, Consolas, monospace;
+  font-size: 1rem;
+  letter-spacing: 0.03em;
+  line-height: 1.5;
+  text-align: center;
+  background: #f8fafc;
+  border: 1px dashed #94a3b8;
+  border-radius: 10px;
+  padding: 0.9rem 0.75rem;
+  word-break: break-all;
+  user-select: all;
+}
+
+.license-paste {
+  min-height: 120px;
+  resize: vertical;
+  font-family: ui-monospace, Consolas, monospace;
+  font-size: 0.85rem;
+}
+
+.login-license {
+  margin-top: 0.75rem;
+}
+
+.license-info-card {
+  max-width: 720px;
+}
+
+.license-info-message {
+  margin: 0 0 1.25rem;
+  color: var(--text-secondary, #64748b);
+}
+
+.license-info-list {
+  display: grid;
+  gap: 1rem;
+  margin: 0;
+}
+
+.license-info-list > div {
+  display: grid;
+  grid-template-columns: 160px 1fr;
+  gap: 0.75rem 1.25rem;
+  align-items: center;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--card-border, #e2e8f0);
+}
+
+.license-info-list > div:last-child {
+  padding-bottom: 0;
+  border-bottom: none;
+}
+
+.license-info-list dt {
+  margin: 0;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-secondary, #64748b);
+}
+
+.license-info-list dd {
+  margin: 0;
+  font-size: 1rem;
+}
+
+.license-info-value {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.license-info-mono {
+  font-family: ui-monospace, Consolas, monospace;
+  font-size: 0.95rem;
+  word-break: break-all;
+}
+
+.license-info-copy {
+  padding: 0.35rem 0.7rem;
+  font-size: 0.8rem;
+}
+
+@media (max-width: 640px) {
+  .license-info-list > div {
+    grid-template-columns: 1fr;
+    gap: 0.35rem;
+  }
+}

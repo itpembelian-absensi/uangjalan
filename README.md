@@ -159,6 +159,25 @@ cd "d:\Programer\Uang Pengiriman\backend"
 .\seed.ps1
 ```
 
+## Lisensi pelanggan (kunci ke komputer)
+
+Lisensi ditandatangani kunci privat vendor. Aplikasi pelanggan hanya menyimpan kunci publik, jadi file lisensi tidak bisa dipalsukan.
+
+Terbitkan lisensi dari aplikasi lokal (hanya di komputer vendor):
+
+Klik dua kali `tools\Buat Lisensi.bat`, atau jalankan:
+
+```powershell
+cd "d:\Programer\Uang Pengiriman"
+.\backend\.venv\Scripts\python.exe tools\license_admin.py desk
+```
+
+Pelanggan menyalin Hardware ID dari layar aktivasi, lalu mengirimkannya. Di formulir, isi nama pelanggan, masa berlaku, dan Hardware ID itu. Unduh file `.lic` dan kirim ke pelanggan. Lisensi hanya bisa dipasang di komputer dengan Hardware ID tersebut.
+
+Hardware ID dikunci ke identitas instalasi Windows (MachineGuid) atau machine-id server. ID itu tidak berubah hanya karena aplikasi dibuka ulang. ID baru muncul bila Windows diinstal ulang, atau kontainer Docker dibuat ulang tanpa memakai machine-id komputer induk.
+
+Kunci privat ada di `tools/license-keys/vendor_ed25519.pem`. Cadangkan file itu di tempat aman. Jangan salin folder `tools/license-keys` ke komputer pelanggan. Kalau kunci privat hilang, lisensi yang sudah terbit tidak bisa diperpanjang tanpa mengganti kunci publik di aplikasi.
+
 ## Fitur tambahan
 
 - Detail surat jalan + tambah/hapus pengeluaran per SJ

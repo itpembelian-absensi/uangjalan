@@ -12,6 +12,7 @@ import {
   FileBarChart,
   Shield,
   Table2,
+  KeyRound,
   Minus,
 } from 'lucide-react';
 
@@ -29,6 +30,7 @@ export const MENU_ICONS = {
   FileBarChart,
   Shield,
   Table2,
+  KeyRound,
   Minus,
 };
 

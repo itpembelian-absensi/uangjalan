@@ -451,15 +451,58 @@ def _road_section_match_score(road_name: str, section: dict) -> float:
     return score
 
 
-def _find_section_for_road(road_name: str, sections: list[dict]) -> dict | None:
+def _sections_for_road(road_name: str, sections: list[dict]) -> list[dict]:
+    """Semua varian gerbang dengan skor nama tertinggi (mis. Jakarta–Merak per exit)."""
     scored = [
         (sec, _road_section_match_score(road_name, sec))
         for sec in sections
     ]
     scored = [(sec, pts) for sec, pts in scored if pts > 0]
     if not scored:
+        return []
+    best = max(pts for _, pts in scored)
+    return [sec for sec, pts in scored if pts == best]
+
+
+def _pick_section_for_road(
+    road_name: str,
+    sections: list[dict],
+    start: tuple[float, float] | None = None,
+    end: tuple[float, float] | None = None,
+) -> dict | None:
+    """Pilih varian asal→tujuan yang gerbang keluarnya paling dekat ujung ruas di peta."""
+    candidates = _sections_for_road(road_name, sections)
+    if not candidates:
         return None
-    return max(scored, key=lambda item: item[1])[0]
+    if len(candidates) == 1 or end is None:
+        return candidates[0]
+
+    end_lat, end_lng = end
+    start_lat, start_lng = start if start else end
+
+    def _distance(sec: dict) -> float:
+        dest = gate_coordinate_lookup(sec.get("destination_name") or "")
+        if not dest:
+            return 1e9
+        exit_km = haversine_km(end_lat, end_lng, dest[0], dest[1])
+        origin = gate_coordinate_lookup(sec.get("origin_name") or "")
+        entry_km = (
+            haversine_km(start_lat, start_lng, origin[0], origin[1]) if origin else 0.0
+        )
+        return exit_km + 0.35 * entry_km
+
+    located = [
+        sec
+        for sec in candidates
+        if gate_coordinate_lookup(sec.get("destination_name") or "")
+    ]
+    if not located:
+        return candidates[0]
+    return min(located, key=_distance)
+
+
+def _find_section_for_road(road_name: str, sections: list[dict]) -> dict | None:
+    return _pick_section_for_road(road_name, sections)
 
 
 def _segment_dedup_key(segment: dict) -> str:
@@ -776,7 +819,9 @@ def _segment_for_map_road(
     start_lat, start_lng = seg_start
     end_lat, end_lng = seg_end
 
-    section_meta = _find_section_for_road(road_name, sections)
+    section_meta = _pick_section_for_road(
+        road_name, sections, (start_lat, start_lng), (end_lat, end_lng)
+    )
     if section_meta and _is_flat_section(section_meta):
         flat_segment = _build_flat_segment(section_meta, golongan_code)
         if flat_segment:
@@ -915,7 +960,17 @@ def breakdown_from_route_sections_only(
 
     for item in toll_items:
         road_name = item["name"]
-        sec = _find_section_for_road(road_name, sections)
+        seg_start, seg_end = _toll_item_endpoints(
+            item, 0.0, 0.0, 0.0, 0.0
+        )
+        # Endpoint ruas kalau ada geometri; kalau tidak, pemilih tetap pakai nama.
+        has_geom = len(item.get("geometry") or []) >= 2
+        sec = _pick_section_for_road(
+            road_name,
+            sections,
+            seg_start if has_geom else None,
+            seg_end if has_geom else None,
+        )
         if not sec:
             continue
         fallback = _build_route_section_fallback(road_name, sec, golongan_code)

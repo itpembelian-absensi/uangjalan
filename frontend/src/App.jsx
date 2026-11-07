@@ -31,9 +31,12 @@ import Users from './pages/Users';
 import AccessMatrix from './pages/AccessMatrix';
 import DbTools from './pages/DbTools';
 import AppSettings from './pages/AppSettings';
+import LicenseInfo from './pages/LicenseInfo';
+import LicenseGate from './components/LicenseGate';
 
 function App() {
   return (
+    <LicenseGate>
     <BrowserRouter>
       <AppSettingsProvider>
         <AuthProvider>
@@ -80,6 +83,7 @@ function App() {
                 <Route path="users" element={<Users />} />
                 <Route path="access-matrix" element={<AccessMatrix />} />
                 <Route path="app-settings" element={<AppSettings />} />
+                <Route path="license" element={<LicenseInfo />} />
               </Route>
             </Route>
           </Routes>
@@ -87,6 +91,7 @@ function App() {
         </AuthProvider>
       </AppSettingsProvider>
     </BrowserRouter>
+    </LicenseGate>
   );
 }
 

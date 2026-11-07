@@ -3054,7 +3054,7 @@ def process_route(
             origin_lng,
             dest_lat,
             dest_lng,
-            sections=sections_auto,
+            sections=sections_full,
             force_toll=payload.force_toll,
             gate_context=gate_context,
             prefer_cheapest_toll=bool(payload.prefer_cheapest_toll),

@@ -1,8 +1,10 @@
 from __future__ import annotations
 
+import os
+
 from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import JSONResponse, RedirectResponse
+from fastapi.responses import FileResponse, JSONResponse, RedirectResponse
 from sqlalchemy.exc import IntegrityError, SQLAlchemyError
 from starlette.middleware.sessions import SessionMiddleware
 
@@ -10,6 +12,9 @@ from app.api import router as api_router
 from app.auth_routes import router as auth_router, users_router
 from app.core.config import settings
 from app.db import ensure_schema
+from app.desktop_ui import frontend_dist, mount_desktop_frontend
+from app.licensing.gate import LicenseMiddleware
+from app.licensing.routes import router as license_router
 from app.ui import auth_router as ui_auth_router
 from app.ui import router as ui_router
 
@@ -57,6 +62,7 @@ def create_app() -> FastAPI:
             content={"detail": _friendly_db_message(exc)},
         )
 
+    app.add_middleware(LicenseMiddleware)
     app.add_middleware(
         SessionMiddleware,
         secret_key=settings.session_secret,
@@ -75,8 +81,12 @@ def create_app() -> FastAPI:
 
     @app.get("/", include_in_schema=False)
     def root():
+        dist = frontend_dist() if os.environ.get("UP_DESKTOP") == "1" else None
+        if dist is not None:
+            return FileResponse(dist / "index.html")
         return RedirectResponse(url="/ui")
 
+    app.include_router(license_router)
     app.include_router(auth_router)
     app.include_router(users_router)
     app.include_router(api_router)
@@ -87,6 +97,7 @@ def create_app() -> FastAPI:
         from app.db_tools import router as db_tools_router
         app.include_router(db_tools_router)
 
+    mount_desktop_frontend(app)
     return app
 
 

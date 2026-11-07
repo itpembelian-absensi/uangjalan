@@ -535,6 +535,72 @@
       "latitude": -7.102,
       "longitude": 107.812,
       "source": "manual:Cisumdawu Paseh"
+    },
+    "jakartadalamkota": {
+      "name": "Jakarta (Dalam Kota)",
+      "latitude": -6.181638,
+      "longitude": 106.793521,
+      "source": "manual:Tomang / akses Jakarta-Merak"
+    },
+    "balarajatimur": {
+      "name": "Balaraja Timur",
+      "latitude": -6.196,
+      "longitude": 106.47,
+      "source": "manual:Tol Jakarta-Merak"
+    },
+    "balarajabarat": {
+      "name": "Balaraja Barat",
+      "latitude": -6.19,
+      "longitude": 106.44,
+      "source": "manual:Tol Jakarta-Merak"
+    },
+    "cikande": {
+      "name": "Cikande",
+      "latitude": -6.178,
+      "longitude": 106.34,
+      "source": "manual:Tol Jakarta-Merak"
+    },
+    "ciujung": {
+      "name": "Ciujung",
+      "latitude": -6.14,
+      "longitude": 106.25,
+      "source": "manual:Tol Jakarta-Merak"
+    },
+    "sswalantaka": {
+      "name": "SS Walantaka",
+      "latitude": -6.13,
+      "longitude": 106.2,
+      "source": "manual:Tol Jakarta-Merak"
+    },
+    "serangtimur": {
+      "name": "Serang Timur",
+      "latitude": -6.115,
+      "longitude": 106.175,
+      "source": "manual:Tol Jakarta-Merak"
+    },
+    "serangbarat": {
+      "name": "Serang Barat",
+      "latitude": -6.1,
+      "longitude": 106.12,
+      "source": "manual:Tol Jakarta-Merak"
+    },
+    "cilegontimur": {
+      "name": "Cilegon Timur",
+      "latitude": -6.02,
+      "longitude": 106.07,
+      "source": "manual:Tol Jakarta-Merak"
+    },
+    "cilegonbarat": {
+      "name": "Cilegon Barat",
+      "latitude": -5.99,
+      "longitude": 106.02,
+      "source": "manual:Tol Jakarta-Merak"
+    },
+    "merak": {
+      "name": "Merak",
+      "latitude": -5.93,
+      "longitude": 105.99,
+      "source": "manual:Tol Jakarta-Merak"
     }
   }
 }

@@ -15,3 +15,15 @@ __pycache__/
 venv/
 actions.json
 jobs.json
+
+# Kunci privat vendor dan lisensi mesin lokal. Jangan ikut ke pelanggan.
+tools/license-keys/*.pem
+tools/license-keys/activations.json
+tools/license-keys/issued/
+tools/license-keys/issued-licenses.json
+backend/data/license.lic
+backend/data/.license_state.json
+backend/data/.license_bind.json
+
+# Hasil build installer pelanggan (berkas besar, jangan di-commit).
+packaging/windows/cache/

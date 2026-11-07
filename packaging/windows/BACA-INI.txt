@@ -1,0 +1,25 @@
+Uang Pengiriman untuk pelanggan
+
+Cara memasang
+1. Jalankan UangPengiriman-Setup.exe
+2. Setelah selesai, buka ikon Uang Pengiriman di desktop.
+
+Cara memakai
+1. Jangan tutup jendela aplikasi selama program dipakai. Menutup jendela akan mematikan aplikasi dan database.
+2. Browser terbuka sendiri ke aplikasi.
+3. Layar pertama adalah aktivasi lisensi. Salin Hardware ID, kirim ke penjual, lalu pasang file lisensi yang dikirim kembali.
+4. Masuk dengan nama pengguna dan kata sandi di file akun-awal.txt.
+   File itu ada di: C:\ProgramData\Uang Pengiriman\akun-awal.txt
+5. Ganti kata sandi setelah masuk.
+
+Database
+Database PostgreSQL ikut terpasang di dalam aplikasi. Pelanggan tidak memasang PostgreSQL sendiri.
+Data tersimpan di C:\ProgramData\Uang Pengiriman dan tidak ikut terhapus saat aplikasi di-uninstall.
+
+Membangun installer (di komputer penjual)
+Buka PowerShell di folder project, lalu jalankan:
+
+  powershell -ExecutionPolicy Bypass -File packaging\windows\build.ps1
+
+Hasilnya: packaging\windows\dist\UangPengiriman-Setup.exe
+Jangan ikutkan folder tools\license-keys ke komputer pelanggan.

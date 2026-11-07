@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <title>Dokumentasi Perhitungan BBM dan Uang Jalan</title>
+  <style>
+    @page { size: A4; margin: 1.8cm 1.7cm 2cm 1.7cm; }
+    body {
+      font-family: Calibri, Arial, sans-serif;
+      font-size: 11pt;
+      line-height: 1.45;
+      color: #1e293b;
+    }
+    h1 { font-size: 20pt; color: #0f4c81; margin: 0 0 6pt 0; }
+    h2 {
+      font-size: 14pt;
+      color: #0f4c81;
+      border-bottom: 2px solid #0f4c81;
+      padding-bottom: 4pt;
+      margin-top: 22pt;
+    }
+    h3 { font-size: 12pt; color: #1d4ed8; margin-top: 16pt; }
+    .subtitle { color: #475569; font-size: 12pt; margin: 0 0 4pt 0; }
+    .meta { color: #64748b; font-size: 10pt; margin-bottom: 16pt; }
+    .box {
+      background: #f1f5f9;
+      border-left: 4px solid #0f4c81;
+      padding: 8pt 10pt;
+      margin: 10pt 0;
+    }
+    .formula {
+      font-family: Consolas, "Courier New", monospace;
+      font-size: 10.5pt;
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      padding: 8pt 10pt;
+      margin: 8pt 0;
+    }
+    table {
+      border-collapse: collapse;
+      width: 100%;
+      margin: 8pt 0 12pt 0;
+      font-size: 10.5pt;
+    }
+    th {
+      background: #0f4c81;
+      color: #ffffff;
+      text-align: left;
+      padding: 6pt 8pt;
+    }
+    td {
+      border: 1px solid #cbd5e1;
+      padding: 5pt 8pt;
+      vertical-align: top;
+    }
+    tr:nth-child(even) td { background: #f8fafc; }
+    .num { text-align: right; white-space: nowrap; }
+    .hl td { background: #dbeafe !important; font-weight: bold; }
+    .ok td { background: #dcfce7 !important; font-weight: bold; }
+    .note { font-size: 10pt; color: #475569; }
+    ol, ul { margin: 6pt 0 10pt 18pt; }
+    li { margin-bottom: 3pt; }
+    .cover-line { height: 6pt; background: #0f4c81; margin: 0 0 14pt 0; }
+  </style>
+</head>
+<body>
+  <div class="cover-line"></div>
+  <h1>Dokumentasi Perhitungan BBM dan Uang Jalan</h1>
+  <p class="subtitle">Aplikasi Uang Pengiriman</p>
+  <p class="meta">Versi perhitungan sesuai kode aplikasi &middot; 19 Agustus 2026</p>
+
+  <p>
+    Dokumen ini menjelaskan <b>dari mana setiap angka di panel uang jalan berasal</b>,
+    rumus yang dipakai sistem, dan contoh hitungan lengkap untuk rute
+    <b>SAHABAT JAYA SUKSES ABADI, PT</b> + <b>LOISTA INDONESIA, PT</b>
+    dengan jenis kendaraan <b>FUSO 6 Roda</b>.
+  </p>
+
+  <h2>1. Ringkasan angka di layar</h2>
+  <table>
+    <tr><th>Label di layar</th><th>Nilai</th><th>Asal</th></tr>
+    <tr>
+      <td>BBM (km berurutan &times; 2)</td>
+      <td class="num">Rp 174.000</td>
+      <td>Dihitung dari jarak rute trip ini (38,4 km)</td>
+    </tr>
+    <tr>
+      <td>BBM master (uang jalan)</td>
+      <td class="num">Rp 156.000</td>
+      <td>Kolom BBM tarif master customer pemenang (Sahabat Jaya, FUSO 6 Roda)</td>
+    </tr>
+    <tr>
+      <td>Selisih BBM</td>
+      <td class="num">+Rp 18.000</td>
+      <td>174.000 &minus; 156.000</td>
+    </tr>
+    <tr>
+      <td>Nominal tertinggi</td>
+      <td class="num">Rp 217.000</td>
+      <td>Uang jalan master Sahabat Jaya (BBM + Tol + Uang Mel)</td>
+    </tr>
+    <tr class="ok">
+      <td>Uang jalan</td>
+      <td class="num">Rp 235.000</td>
+      <td>217.000 + 18.000</td>
+    </tr>
+    <tr>
+      <td>Biaya rute</td>
+      <td class="num">Rp 65.000</td>
+      <td>PJR + Forklift Bongkaran + Parkir Kawasan</td>
+    </tr>
+  </table>
+  <p class="note">
+    Rp 156.000 dan Rp 217.000 <b>bukan</b> hasil hitungan jarak 38,4 km trip ini.
+    Keduanya dibaca dari tarif master customer.
+  </p>
+
+  <h2>2. Rumus umum</h2>
+
+  <h3>2.1 Rumus BBM</h3>
+  <p>Dipakai untuk BBM master customer maupun BBM rute berurutan.</p>
+  <div class="formula">
+    liter pulang-pergi = (jarak km &divide; km per liter) &times; 2<br />
+    BBM mentah (Rp) = liter pulang-pergi &times; harga BBM per liter<br />
+    BBM (Rp) = dibulatkan ke <b>ribuan terdekat</b>
+  </div>
+  <ul>
+    <li>Faktor <b>&times; 2</b> = asumsi pulang-pergi.</li>
+    <li>Pembulatan: <code>round(nilai / 1000) &times; 1000</code> (bukan dibulatkan ke atas).</li>
+    <li>Contoh: 174.080 &rarr; Rp 174.000; 155.947 &rarr; Rp 156.000.</li>
+  </ul>
+
+  <h3>2.2 Uang jalan master customer</h3>
+  <p>Disimpan di tarif customer per jenis kendaraan (menu Customer).</p>
+  <div class="formula">
+    Uang jalan master = BBM + Tol + Uang Mel + Parkir + Lain-lain
+  </div>
+  <p>
+    Jika total komponen itu 0, sistem memakai nilai kolom <b>uang_jalan</b> yang tersimpan.
+    Jika kolom tersimpan lebih besar dari jumlah komponen, yang dipakai kolom tersimpan.
+  </p>
+
+  <h3>2.3 BBM master yang tampil di panel</h3>
+  <ol>
+    <li>Pilih customer dengan <b>uang jalan master tertinggi</b> (customer pemenang).</li>
+    <li>Ambil kolom <b>BBM</b> tarif jenis kendaraan yang sama.</li>
+    <li>Jika kolom BBM &gt; 0, pakai nilai itu (kasus ini: Rp 156.000).</li>
+    <li>Jika kolom BBM kosong/0, baru diestimasi dari jarak snapshot customer (gudang &rarr; customer) memakai rumus 2.1.</li>
+  </ol>
+  <p class="note">
+    Penyesuaian ini hanya jalan jika ada <b>minimal 2 customer</b> di rute dan BBM master pemenang &gt; 0.
+  </p>
+
+  <h3>2.4 BBM berurutan (trip)</h3>
+  <p>Jarak diukur berurutan: Gudang &rarr; Rute 1 &rarr; Rute 2 &rarr; ... (bukan jumlah jarak masing-masing customer dari gudang).</p>
+  <div class="formula">
+    BBM berurutan = rumus BBM (pasal 2.1) memakai total km berurutan
+  </div>
+
+  <h3>2.5 Selisih BBM dan uang jalan yang dibayar</h3>
+  <div class="formula">
+    Selisih BBM = BBM berurutan &minus; BBM master customer pemenang<br />
+    Uang jalan = Nominal tertinggi + Selisih BBM
+  </div>
+  <p>
+    Selisih bisa positif (BBM trip lebih mahal) atau negatif (BBM trip lebih hemat).
+    Yang disesuaikan hanya baris customer pemenang; customer lain tetap memakai tarif masternya.
+  </p>
+
+  <h3>2.6 Total akhir (jika ada tambahan / biaya rute)</h3>
+  <div class="formula">
+    Subtotal = Uang jalan + Tambahan uang jalan + Biaya rute<br />
+    Total = dibulatkan <b>ke atas</b> ke ribuan terdekat (ceil)
+  </div>
+
+  <h2>3. Data master untuk contoh ini</h2>
+  <h3>3.1 Jenis kendaraan dan harga BBM</h3>
+  <table>
+    <tr><th>Master</th><th>Nilai</th></tr>
+    <tr><td>Jenis kendaraan</td><td>FUSO 6 Roda</td></tr>
+    <tr><td>Konsumsi</td><td>3,00 km / liter</td></tr>
+    <tr><td>Master BBM</td><td>Solar/Biosolar</td></tr>
+    <tr><td>Harga BBM</td><td>Rp 6.800 / liter</td></tr>
+    <tr><td>Gudang</td><td>Gudang Utama — Pergudangan Pantai Indah Dadap</td></tr>
+  </table>
+
+  <h3>3.2 Tarif customer (FUSO 6 Roda)</h3>
+  <table>
+    <tr>
+      <th>Komponen</th>
+      <th>Sahabat Jaya Sukses Abadi, PT</th>
+      <th>Loista Indonesia, PT</th>
+    </tr>
+    <tr>
+      <td>BBM</td>
+      <td class="num">Rp 156.000</td>
+      <td class="num">Rp 112.000</td>
+    </tr>
+    <tr>
+      <td>Tol</td>
+      <td class="num">Rp 46.000</td>
+      <td class="num">Rp 46.000</td>
+    </tr>
+    <tr>
+      <td>Uang Mel</td>
+      <td class="num">Rp 15.000</td>
+      <td class="num">Rp 15.000</td>
+    </tr>
+    <tr>
+      <td>Parkir</td>
+      <td class="num">Rp 0</td>
+      <td class="num">Rp 0</td>
+    </tr>
+    <tr>
+      <td>Lain-lain</td>
+      <td class="num">Rp 0</td>
+      <td class="num">Rp 0</td>
+    </tr>
+    <tr class="hl">
+      <td>Uang jalan master</td>
+      <td class="num">Rp 217.000</td>
+      <td class="num">Rp 173.000</td>
+    </tr>
+  </table>
+  <p>
+    Customer pemenang = <b>Sahabat Jaya</b>, karena 217.000 &gt; 173.000.
+    Tol Sahabat Jaya berasal dari ruas master <b>JC Benda &rarr; Tanah Tinggi</b> (pulang-pergi Rp 46.000).
+    Uang Mel Rp 15.000 mengikuti master jenis FUSO 6 Roda.
+  </p>
+
+  <h2>4. Hitungan langkah demi langkah</h2>
+
+  <h3>4.1 Rp 156.000 — BBM master (uang jalan)</h3>
+  <p>
+    Nilai ini <b>dibaca dari kolom BBM tarif Sahabat Jaya / FUSO 6 Roda</b>
+    (menu Customer). Tidak dihitung ulang dari 38,4 km trip.
+  </p>
+  <p>Asal rumus saat tarif itu diisi (rumus 2.1):</p>
+  <div class="formula">
+    BBM = (jarak gudang &rarr; customer &divide; 3 km/L) &times; 2 &times; Rp 6.800<br />
+    lalu dibulatkan ke ribuan
+  </div>
+  <p>
+    Rekonstruksi jarak yang menghasilkan Rp 156.000:
+  </p>
+  <div class="formula">
+    jarak = 156.000 &times; 3 &divide; (2 &times; 6.800) = <b>34,41 km</b><br /><br />
+    liter PP = 34,41 &divide; 3 &times; 2 = 22,94 L<br />
+    22,94 &times; 6.800 = Rp 155.947<br />
+    dibulatkan ke ribuan = <b>Rp 156.000</b>
+  </div>
+  <div class="box">
+    <b>Penting:</b> jarak 34,41 km adalah jarak master customer Sahabat Jaya
+    (gudang &rarr; customer itu sendiri), <b>bukan</b> 23,8 km kaki gudang &rarr; rute 1
+    pada trip ini, dan <b>bukan</b> 38,4 km total berurutan.
+  </div>
+
+  <h3>4.2 Rp 217.000 — nominal tertinggi</h3>
+  <table>
+    <tr><th>Komponen Sahabat Jaya / FUSO 6 Roda</th><th>Nominal</th></tr>
+    <tr><td>BBM</td><td class="num">Rp 156.000</td></tr>
+    <tr><td>Tol (JC Benda &rarr; Tanah Tinggi, pulang-pergi)</td><td class="num">Rp 46.000</td></tr>
+    <tr><td>Uang Mel</td><td class="num">Rp 15.000</td></tr>
+    <tr><td>Parkir + lain-lain</td><td class="num">Rp 0</td></tr>
+    <tr class="hl">
+      <td>Uang jalan master</td>
+      <td class="num">Rp 217.000</td>
+    </tr>
+  </table>
+  <div class="formula">156.000 + 46.000 + 15.000 = <b>217.000</b></div>
+
+  <h3>4.3 Rp 174.000 — BBM km berurutan &times; 2</h3>
+  <table>
+    <tr><th>Segmen</th><th>Jarak</th></tr>
+    <tr><td>Gudang &rarr; Rute 1 (Sahabat Jaya)</td><td class="num">23,8 km</td></tr>
+    <tr><td>Rute 1 &rarr; Rute 2 (Loista)</td><td class="num">14,5 km</td></tr>
+    <tr class="hl"><td>Total jarak berurutan</td><td class="num">38,4 km</td></tr>
+  </table>
+  <div class="formula">
+    liter PP = 38,4 &divide; 3 &times; 2 = 25,60 L<br />
+    25,60 &times; 6.800 = Rp 174.080<br />
+    dibulatkan ke ribuan = <b>Rp 174.000</b>
+  </div>
+
+  <h3>4.4 +Rp 18.000 — selisih BBM</h3>
+  <div class="formula">
+    Selisih = 174.000 &minus; 156.000 = <b>+Rp 18.000</b>
+  </div>
+  <p>
+    Artinya BBM rute berurutan (dua customer dalam satu jalan) Rp 18.000 lebih mahal
+    daripada BBM master Sahabat Jaya saja. Selisih ini ditambahkan ke uang jalan pemenang.
+  </p>
+
+  <h3>4.5 Rp 235.000 — uang jalan</h3>
+  <div class="formula">
+    Uang jalan = 217.000 + 18.000 = <b>Rp 235.000</b>
+  </div>
+  <p class="note">
+    Catatan di layar: <i>Nominal tertinggi Rp 217.000 + selisih BBM Rp 18.000</i>.
+  </p>
+
+  <h3>4.6 Rp 65.000 — biaya rute</h3>
+  <table>
+    <tr><th>Pos</th><th>Nominal</th></tr>
+    <tr><td>PJR</td><td class="num">Rp 30.000</td></tr>
+    <tr><td>Forklift Bongkaran</td><td class="num">Rp 15.000</td></tr>
+    <tr><td>Parkir Kawasan</td><td class="num">Rp 20.000</td></tr>
+    <tr class="hl"><td>Total biaya rute</td><td class="num">Rp 65.000</td></tr>
+  </table>
+  <p class="note">Biaya rute terpisah dari uang jalan; diambil dari master biaya rute sesuai jenis kendaraan.</p>
+
+  <h2>5. Alur keputusan sistem</h2>
+  <ol>
+    <li>Hitung jarak berurutan gudang &rarr; semua customer di peta.</li>
+    <li>Hitung <b>BBM berurutan</b> dari jarak itu &times; km/liter &times; 2 &times; harga BBM.</li>
+    <li>Untuk setiap customer, ambil uang jalan master jenis kendaraan yang sama.</li>
+    <li>Pilih customer dengan uang jalan master <b>tertinggi</b>.</li>
+    <li>Ambil <b>BBM master</b> customer itu (kolom BBM tarif).</li>
+    <li>Selisih BBM = BBM berurutan &minus; BBM master.</li>
+    <li>Uang jalan dibayar = uang jalan master pemenang + selisih BBM.</li>
+    <li>Tambahkan biaya rute (PJR, forklift, parkir, dan seterusnya) jika ada.</li>
+    <li>Jika subtotal tidak genap ribuan, total dibulatkan ke atas ke ribuan.</li>
+  </ol>
+  <div class="box">
+    Jika customer hanya satu, atau BBM master pemenang = 0, penyesuaian selisih BBM
+    <b>tidak</b> diterapkan. Uang jalan memakai nominal tarif apa adanya.
+  </div>
+
+  <h2>6. Di mana melihat angkanya di aplikasi</h2>
+  <table>
+    <tr><th>Angka</th><th>Menu / lokasi</th></tr>
+    <tr>
+      <td>Rp 156.000 (BBM master)</td>
+      <td>Customer &rarr; SAHABAT JAYA SUKSES ABADI, PT &rarr; tarif FUSO 6 Roda &rarr; kolom BBM</td>
+    </tr>
+    <tr>
+      <td>Rp 46.000 (Tol)</td>
+      <td>Tarif customer yang sama &rarr; kolom Tol (ruas JC Benda &rarr; Tanah Tinggi)</td>
+    </tr>
+    <tr>
+      <td>Rp 15.000 (Uang Mel)</td>
+      <td>Master Uang Mel / jenis kendaraan FUSO 6 Roda</td>
+    </tr>
+    <tr>
+      <td>Rp 217.000</td>
+      <td>Jumlah BBM + Tol + Uang Mel di tarif customer itu, atau kolom uang jalan</td>
+    </tr>
+    <tr>
+      <td>Rp 6.800 / liter</td>
+      <td>Master BBM &rarr; Solar/Biosolar</td>
+    </tr>
+    <tr>
+      <td>3 km/liter</td>
+      <td>Jenis Kendaraan &rarr; FUSO 6 Roda</td>
+    </tr>
+    <tr>
+      <td>Rp 174.000</td>
+      <td>Dihitung otomatis dari peta rute (km berurutan), tidak tersimpan di master customer</td>
+    </tr>
+  </table>
+
+  <h2>7. Formula cepat (untuk cek manual)</h2>
+  <table>
+    <tr><th>Yang dicek</th><th>Hitungan</th><th>Hasil</th></tr>
+    <tr>
+      <td>BBM berurutan</td>
+      <td>(38,4 / 3) &times; 2 &times; 6.800 &rarr; bulat ribuan</td>
+      <td class="num">Rp 174.000</td>
+    </tr>
+    <tr>
+      <td>BBM master</td>
+      <td>Tarif Sahabat Jaya, FUSO 6 Roda, kolom BBM</td>
+      <td class="num">Rp 156.000</td>
+    </tr>
+    <tr>
+      <td>Selisih</td>
+      <td>174.000 &minus; 156.000</td>
+      <td class="num">+Rp 18.000</td>
+    </tr>
+    <tr>
+      <td>Uang jalan master</td>
+      <td>156.000 + 46.000 + 15.000</td>
+      <td class="num">Rp 217.000</td>
+    </tr>
+    <tr class="ok">
+      <td>Uang jalan dibayar</td>
+      <td>217.000 + 18.000</td>
+      <td class="num">Rp 235.000</td>
+    </tr>
+    <tr>
+      <td>Biaya rute</td>
+      <td>30.000 + 15.000 + 20.000</td>
+      <td class="num">Rp 65.000</td>
+    </tr>
+  </table>
+
+  <p class="meta" style="margin-top:24pt;">
+    Dokumen ini disusun dari rumus di aplikasi (perhitungan BBM, tarif customer, dan penyesuaian uang jalan)
+    plus data master contoh rute Sahabat Jaya + Loista, FUSO 6 Roda.
+  </p>
+</body>
+</html>

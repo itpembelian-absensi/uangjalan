@@ -1,0 +1,8 @@
+Folder ini menyimpan kunci privat vendor (vendor_ed25519.pem).
+
+File itu adalah satu-satunya alat untuk membuat lisensi pelanggan.
+Cadangkan di tempat aman. Jangan salin folder ini ke komputer pelanggan.
+Jangan commit file .pem ke git.
+
+Setiap lisensi dikunci ke Hardware ID yang dikirim pelanggan.
+Komputer lain tidak bisa memakai file yang sama.
