@@ -592,3 +592,52 @@ class SaleDetail(Base):
         Index("idx_sale_details_sale_id", "sale_id"),
     )
 
+
+class CourierProvider(Base):
+    __tablename__ = "courier_providers"
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    name: Mapped[str] = mapped_column(Text, unique=True, nullable=False)
+    code: Mapped[str] = mapped_column(String(8), unique=True, nullable=False)
+    is_active: Mapped[bool] = mapped_column(
+        Boolean, nullable=False, default=True, server_default="true"
+    )
+    created_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), server_default=func.now(), nullable=False
+    )
+
+
+class CourierOrder(Base):
+    """Pengiriman kurir. Ongkir dan tol diisi manual; tidak memakai tarif uang jalan."""
+
+    __tablename__ = "courier_orders"
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    order_no: Mapped[str] = mapped_column(String, unique=True, nullable=False)
+    date: Mapped[datetime.date] = mapped_column(Date, nullable=False)
+    provider_id: Mapped[int] = mapped_column(
+        ForeignKey("courier_providers.id", onupdate="CASCADE", ondelete="RESTRICT"), nullable=False
+    )
+    booked_by: Mapped[str] = mapped_column(String(20), nullable=False)
+    customer_id: Mapped[int] = mapped_column(
+        ForeignKey("customers.id", onupdate="CASCADE", ondelete="RESTRICT"), nullable=False
+    )
+    external_order_no: Mapped[str | None] = mapped_column(Text, nullable=True)
+    vehicle_plate: Mapped[str | None] = mapped_column(Text, nullable=True)
+    driver_name: Mapped[str | None] = mapped_column(Text, nullable=True)
+    ongkir: Mapped[float] = mapped_column(Numeric(14, 2), nullable=False, server_default="0")
+    toll: Mapped[float] = mapped_column(Numeric(14, 2), nullable=False, server_default="0")
+    remarks: Mapped[str | None] = mapped_column(Text, nullable=True)
+    created_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), server_default=func.now(), nullable=False
+    )
+
+    customer: Mapped[Customer] = relationship()
+    provider: Mapped[CourierProvider] = relationship()
+
+    __table_args__ = (
+        Index("idx_courier_orders_date", "date"),
+        Index("idx_courier_orders_provider", "provider_id"),
+        Index("idx_courier_orders_customer", "customer_id"),
+    )
+

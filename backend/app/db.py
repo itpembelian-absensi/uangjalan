@@ -1151,6 +1151,130 @@ def _ensure_schema_locked() -> None:
             )
         )
 
+        conn.execute(
+            text(
+                """
+                CREATE TABLE IF NOT EXISTS courier_providers (
+                  id BIGSERIAL PRIMARY KEY,
+                  name TEXT NOT NULL UNIQUE,
+                  code TEXT NOT NULL UNIQUE,
+                  is_active BOOLEAN NOT NULL DEFAULT TRUE,
+                  created_at TIMESTAMPTZ NOT NULL DEFAULT now()
+                )
+                """
+            )
+        )
+        conn.execute(
+            text(
+                """
+                INSERT INTO courier_providers (name, code)
+                SELECT v.name, v.code
+                FROM (VALUES ('Lalamove', 'LM'), ('Deliveree', 'DV')) AS v(name, code)
+                WHERE NOT EXISTS (SELECT 1 FROM courier_providers)
+                """
+            )
+        )
+        conn.execute(
+            text(
+                """
+                CREATE TABLE IF NOT EXISTS courier_orders (
+                  id BIGSERIAL PRIMARY KEY,
+                  order_no TEXT NOT NULL UNIQUE,
+                  date DATE NOT NULL,
+                  provider_id BIGINT NOT NULL REFERENCES courier_providers(id) ON UPDATE CASCADE ON DELETE RESTRICT,
+                  booked_by TEXT NOT NULL,
+                  customer_id BIGINT NOT NULL REFERENCES customers(id) ON UPDATE CASCADE ON DELETE RESTRICT,
+                  external_order_no TEXT,
+                  ongkir NUMERIC(14,2) NOT NULL DEFAULT 0,
+                  toll NUMERIC(14,2) NOT NULL DEFAULT 0,
+                  remarks TEXT,
+                  created_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+                  CONSTRAINT ck_courier_orders_booked_by CHECK (booked_by IN ('company', 'customer')),
+                  CONSTRAINT ck_courier_orders_amounts CHECK (ongkir >= 0 AND toll >= 0),
+                  CONSTRAINT ck_courier_orders_customer_booking CHECK (
+                    booked_by <> 'customer' OR (ongkir = 0 AND toll = 0)
+                  )
+                )
+                """
+            )
+        )
+        conn.execute(
+            text(
+                """
+                DO $$
+                BEGIN
+                  IF EXISTS (
+                    SELECT 1 FROM information_schema.columns
+                    WHERE table_schema = 'public'
+                      AND table_name = 'courier_orders'
+                      AND column_name = 'provider'
+                  ) THEN
+                    ALTER TABLE courier_orders
+                      ADD COLUMN IF NOT EXISTS provider_id BIGINT
+                      REFERENCES courier_providers(id) ON UPDATE CASCADE ON DELETE RESTRICT;
+                    UPDATE courier_orders AS o
+                    SET provider_id = p.id
+                    FROM courier_providers AS p
+                    WHERE o.provider_id IS NULL
+                      AND (
+                        lower(o.provider) = lower(p.name)
+                        OR lower(o.provider) = lower(p.code)
+                        OR (o.provider = 'lalamove' AND p.code = 'LM')
+                        OR (o.provider = 'deliveree' AND p.code = 'DV')
+                      );
+                    UPDATE courier_orders
+                    SET provider_id = (SELECT id FROM courier_providers WHERE code = 'LM' LIMIT 1)
+                    WHERE provider_id IS NULL;
+                    ALTER TABLE courier_orders DROP CONSTRAINT IF EXISTS ck_courier_orders_provider;
+                    DROP INDEX IF EXISTS uq_courier_orders_provider_external;
+                    DROP INDEX IF EXISTS idx_courier_orders_provider;
+                    ALTER TABLE courier_orders DROP COLUMN provider;
+                    ALTER TABLE courier_orders ALTER COLUMN provider_id SET NOT NULL;
+                  END IF;
+                END $$;
+                """
+            )
+        )
+        conn.execute(
+            text(
+                """
+                CREATE INDEX IF NOT EXISTS idx_courier_orders_date ON courier_orders (date)
+                """
+            )
+        )
+        conn.execute(
+            text(
+                """
+                CREATE INDEX IF NOT EXISTS idx_courier_orders_provider ON courier_orders (provider_id)
+                """
+            )
+        )
+        conn.execute(
+            text(
+                """
+                CREATE INDEX IF NOT EXISTS idx_courier_orders_customer ON courier_orders (customer_id)
+                """
+            )
+        )
+        conn.execute(
+            text(
+                """
+                CREATE UNIQUE INDEX IF NOT EXISTS uq_courier_orders_provider_external
+                ON courier_orders (provider_id, external_order_no)
+                WHERE external_order_no IS NOT NULL AND btrim(external_order_no) <> ''
+                """
+            )
+        )
+        conn.execute(
+            text(
+                """
+                ALTER TABLE courier_orders
+                ADD COLUMN IF NOT EXISTS vehicle_plate TEXT,
+                ADD COLUMN IF NOT EXISTS driver_name TEXT
+                """
+            )
+        )
+
         # Reset ALL sequences that may be out of sync after data import/restore
         conn.execute(
             text(

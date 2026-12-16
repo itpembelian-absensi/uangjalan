@@ -29,6 +29,8 @@ PATH_RESOURCE_MAP: list[tuple[str, str]] = [
     ("/api/reports", "reports"),
     ("/api/sales", "sales"),
     ("/api/delivery-routes", "delivery_routes"),
+    ("/api/courier-providers", "courier_providers"),
+    ("/api/courier-orders", "courier_orders"),
     ("/api/warehouse", "warehouse"),
     ("/api/routing", "delivery_routes"),
     ("/api/toll-golongan", "toll"),

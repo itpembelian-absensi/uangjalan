@@ -14,6 +14,10 @@ import VehicleBrands from './pages/VehicleBrands';
 import VehicleTypes from './pages/VehicleTypes';
 import Reports from './pages/Reports';
 import Sales from './pages/Sales';
+import CourierOrders from './pages/CourierOrders';
+import CourierOrderForm from './pages/CourierOrderForm';
+import CourierOrderReport from './pages/CourierOrderReport';
+import CourierProviders from './pages/CourierProviders';
 import DeliveryRoutesList from './pages/DeliveryRoutesList';
 import DeliveryRoutesReport from './pages/DeliveryRoutesReport';
 import DeliveryRouteForm from './pages/DeliveryRouteForm';
@@ -57,6 +61,11 @@ function App() {
                 <Route path="delivery-routes/new" element={<DeliveryRouteForm />} />
                 <Route path="delivery-routes/:routeId/edit" element={<DeliveryRouteForm />} />
                 <Route path="sales" element={<Sales />} />
+                <Route path="courier-orders" element={<CourierOrders />} />
+                <Route path="courier-orders/new" element={<CourierOrderForm />} />
+                <Route path="courier-orders/report" element={<CourierOrderReport />} />
+                <Route path="courier-orders/:orderId/edit" element={<CourierOrderForm />} />
+                <Route path="courier-providers" element={<CourierProviders />} />
                 <Route path="warehouse" element={<Warehouse />} />
                 <Route path="toll-sections" element={<TollSections />} />
                 <Route path="toll-sections/new" element={<TollSectionForm />} />

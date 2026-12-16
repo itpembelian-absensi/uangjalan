@@ -1,0 +1,252 @@
+import React, { useEffect, useMemo, useState } from 'react';
+import { Link, useNavigate } from 'react-router-dom';
+import { Edit2, FileBarChart, Plus, Trash2 } from 'lucide-react';
+import GlassCard from '../components/GlassCard';
+import CustomerSearchSelect from '../components/CustomerSearchSelect';
+import {
+  CrudActionsCell,
+  CrudActionsHeader,
+  useCrudWrite,
+} from '../components/CrudWriteAccess';
+import { apiFetch } from '../api';
+
+const BOOKED_BY = [
+  { id: 'company', label: 'Perusahaan' },
+  { id: 'customer', label: 'Customer' },
+];
+
+function localToday() {
+  const d = new Date();
+  const month = String(d.getMonth() + 1).padStart(2, '0');
+  const day = String(d.getDate()).padStart(2, '0');
+  return `${d.getFullYear()}-${month}-${day}`;
+}
+
+function monthStart(isoDate) {
+  return `${isoDate.slice(0, 7)}-01`;
+}
+
+function formatRp(value) {
+  const amount = Number(value) || 0;
+  return `Rp ${amount.toLocaleString('id-ID', {
+    minimumFractionDigits: 0,
+    maximumFractionDigits: 2,
+  })}`;
+}
+
+function bookedByLabel(id) {
+  return BOOKED_BY.find((item) => item.id === id)?.label || id;
+}
+
+const CourierOrders = () => {
+  const canWrite = useCrudWrite();
+  const navigate = useNavigate();
+  const today = useMemo(() => localToday(), []);
+  const [customers, setCustomers] = useState([]);
+  const [providers, setProviders] = useState([]);
+  const [orders, setOrders] = useState([]);
+  const [error, setError] = useState('');
+  const [fromDate, setFromDate] = useState(monthStart(today));
+  const [toDate, setToDate] = useState(today);
+  const [filterProvider, setFilterProvider] = useState('');
+  const [filterBookedBy, setFilterBookedBy] = useState('');
+  const [filterCustomer, setFilterCustomer] = useState('');
+
+  const query = useMemo(() => {
+    const params = new URLSearchParams();
+    if (fromDate) params.set('date_from', fromDate);
+    if (toDate) params.set('date_to', toDate);
+    if (filterProvider) params.set('provider_id', filterProvider);
+    if (filterBookedBy) params.set('booked_by', filterBookedBy);
+    if (filterCustomer) params.set('customer_id', filterCustomer);
+    return params.toString();
+  }, [fromDate, toDate, filterProvider, filterBookedBy, filterCustomer]);
+
+  const load = async () => {
+    try {
+      const orderRows = await apiFetch(`/api/courier-orders?${query}`);
+      setOrders(orderRows);
+      setError('');
+    } catch (err) {
+      setError(err.message);
+    }
+  };
+
+  useEffect(() => {
+    Promise.all([apiFetch('/api/customers'), apiFetch('/api/courier-providers')])
+      .then(([customerRows, providerRows]) => {
+        setCustomers(customerRows);
+        setProviders(providerRows);
+      })
+      .catch((err) => setError(err.message));
+  }, []);
+
+  useEffect(() => {
+    load();
+  }, [query]);
+
+  const handleDelete = async (order) => {
+    if (!window.confirm(`Hapus order ${order.order_no}?`)) return;
+    setError('');
+    try {
+      await apiFetch(`/api/courier-orders/${order.id}`, { method: 'DELETE' });
+      await load();
+    } catch (err) {
+      setError(err.message);
+    }
+  };
+
+  const totals = orders.reduce(
+    (acc, order) => {
+      acc.ongkir += Number(order.ongkir) || 0;
+      acc.toll += Number(order.toll) || 0;
+      acc.total += Number(order.total) || 0;
+      return acc;
+    },
+    { ongkir: 0, toll: 0, total: 0 },
+  );
+
+  return (
+    <div>
+      <div className="page-header">
+        <div>
+          <h1>Lalamove & Deliveree</h1>
+          <p>Catat pemakaian kurir dan biaya yang benar-benar keluar dari nota order.</p>
+        </div>
+        <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap' }}>
+          <Link to="/courier-orders/report" className="btn btn-secondary" style={{ textDecoration: 'none' }}>
+            <FileBarChart size={18} /> Laporan
+          </Link>
+          {canWrite && (
+            <Link to="/courier-orders/new" className="btn btn-primary" style={{ textDecoration: 'none' }}>
+              <Plus size={18} /> Input
+            </Link>
+          )}
+        </div>
+      </div>
+
+      {error && (
+        <div style={{ marginBottom: '1rem', padding: '0.75rem 1rem', borderRadius: '8px', background: '#fef2f2', color: '#991b1b', border: '1px solid #fecaca' }}>
+          {error}
+        </div>
+      )}
+
+      <GlassCard style={{ marginBottom: '1.25rem' }}>
+        <div style={{ display: 'flex', gap: '1rem', alignItems: 'flex-end', flexWrap: 'wrap' }}>
+          <div className="form-group" style={{ marginBottom: 0, flex: '1 1 160px' }}>
+            <label className="form-label">Dari tanggal</label>
+            <input type="date" className="form-input" value={fromDate} onChange={(e) => setFromDate(e.target.value)} />
+          </div>
+          <div className="form-group" style={{ marginBottom: 0, flex: '1 1 160px' }}>
+            <label className="form-label">Sampai tanggal</label>
+            <input type="date" className="form-input" value={toDate} onChange={(e) => setToDate(e.target.value)} />
+          </div>
+          <div className="form-group" style={{ marginBottom: 0, flex: '1 1 160px' }}>
+            <label className="form-label">Penyedia</label>
+            <select className="form-input" value={filterProvider} onChange={(e) => setFilterProvider(e.target.value)}>
+              <option value="">Semua</option>
+              {providers.map((item) => (
+                <option key={item.id} value={item.id}>{item.name}</option>
+              ))}
+            </select>
+          </div>
+          <div className="form-group" style={{ marginBottom: 0, flex: '1 1 160px' }}>
+            <label className="form-label">Pemesan</label>
+            <select className="form-input" value={filterBookedBy} onChange={(e) => setFilterBookedBy(e.target.value)}>
+              <option value="">Semua</option>
+              {BOOKED_BY.map((item) => (
+                <option key={item.id} value={item.id}>{item.label}</option>
+              ))}
+            </select>
+          </div>
+          <div className="form-group" style={{ marginBottom: 0, flex: '1 1 220px' }}>
+            <label className="form-label">Customer</label>
+            <CustomerSearchSelect
+              customers={customers}
+              value={filterCustomer}
+              onChange={setFilterCustomer}
+              placeholder="Semua customer"
+              compact
+            />
+          </div>
+        </div>
+      </GlassCard>
+
+      <div className="table-container glass-panel" style={{ padding: 0 }}>
+            <table className="glass-table">
+              <thead>
+                <tr>
+                  <th>No</th>
+                  <th>Tanggal</th>
+                  <th>Penyedia</th>
+                  <th>Pemesan</th>
+                  <th>Customer</th>
+                  <th>Nomor order</th>
+                  <th>Plat nomor</th>
+                  <th>Supir</th>
+                  <th style={{ textAlign: 'right' }}>Ongkir</th>
+                  <th style={{ textAlign: 'right' }}>Tol</th>
+                  <th style={{ textAlign: 'right' }}>Total</th>
+                  <CrudActionsHeader canWrite={canWrite} />
+                </tr>
+              </thead>
+              <tbody>
+                {orders.map((order) => (
+                  <tr key={order.id}>
+                    <td>{order.order_no}</td>
+                    <td>{order.date}</td>
+                    <td>{order.provider_name}</td>
+                    <td>{bookedByLabel(order.booked_by)}</td>
+                    <td>{order.customer_code ? `${order.customer_code} — ${order.customer_name}` : order.customer_name}</td>
+                    <td>{order.external_order_no || '—'}</td>
+                    <td>{order.vehicle_plate || '—'}</td>
+                    <td>{order.driver_name || '—'}</td>
+                    <td style={{ textAlign: 'right' }}>{formatRp(order.ongkir)}</td>
+                    <td style={{ textAlign: 'right' }}>{formatRp(order.toll)}</td>
+                    <td style={{ textAlign: 'right', fontWeight: 600 }}>{formatRp(order.total)}</td>
+                    <CrudActionsCell canWrite={canWrite}>
+                      <button
+                        type="button"
+                        className="btn btn-secondary"
+                        style={{ padding: '0.4rem 0.6rem', marginRight: '0.35rem' }}
+                        onClick={() => navigate(`/courier-orders/${order.id}/edit`)}
+                      >
+                        <Edit2 size={16} />
+                      </button>
+                      <button
+                        type="button"
+                        className="btn btn-danger"
+                        style={{ padding: '0.4rem 0.6rem' }}
+                        onClick={() => handleDelete(order)}
+                      >
+                        <Trash2 size={16} />
+                      </button>
+                    </CrudActionsCell>
+                  </tr>
+                ))}
+                {orders.length === 0 && (
+                  <tr>
+                    <td colSpan={canWrite ? 12 : 11} style={{ textAlign: 'center', opacity: 0.6, padding: '1.5rem' }}>
+                      Belum ada order
+                    </td>
+                  </tr>
+                )}
+              </tbody>
+              {orders.length > 0 && (
+                <tfoot>
+                  <tr style={{ background: 'var(--bg-secondary)', fontWeight: 700 }}>
+                    <td colSpan={8}>Total ({orders.length} order)</td>
+                    <td style={{ textAlign: 'right' }}>{formatRp(totals.ongkir)}</td>
+                    <td style={{ textAlign: 'right' }}>{formatRp(totals.toll)}</td>
+                    <td style={{ textAlign: 'right' }}>{formatRp(totals.total)}</td>
+                    {canWrite && <td />}
+                  </tr>
+                </tfoot>
+              )}
+            </table>
+      </div>
+    </div>
+  );
+};
+
+export default CourierOrders;

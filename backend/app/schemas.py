@@ -1059,3 +1059,80 @@ class TollDataExport(BaseModel):
     section_rates: list[TollDataExportSectionRate]
     gates: list[TollDataExportGate]
     gate_fares: list[TollDataExportGateFare]
+
+
+class CourierProviderCreate(BaseModel):
+    name: str = Field(min_length=1)
+    code: str | None = None
+    is_active: bool = True
+
+
+class CourierProviderOut(BaseModel):
+    id: int
+    name: str
+    code: str
+    is_active: bool = True
+
+    class Config:
+        from_attributes = True
+
+
+class CourierOrderCreate(BaseModel):
+    date: date
+    provider_id: int
+    booked_by: str = Field(pattern=r"^(company|customer)$")
+    customer_id: int
+    external_order_no: str | None = None
+    vehicle_plate: str | None = None
+    driver_name: str | None = None
+    ongkir: float = Field(ge=0, default=0)
+    toll: float = Field(ge=0, default=0)
+    remarks: str | None = None
+
+
+class CourierOrderOut(BaseModel):
+    id: int
+    order_no: str
+    date: date
+    provider_id: int
+    provider_name: str
+    booked_by: str
+    customer_id: int
+    customer_code: str | None = None
+    customer_name: str | None = None
+    external_order_no: str | None = None
+    vehicle_plate: str | None = None
+    driver_name: str | None = None
+    ongkir: float
+    toll: float
+    total: float
+    remarks: str | None = None
+    created_at: datetime
+
+
+class CourierUsageBucket(BaseModel):
+    order_count: int
+    company_count: int
+    customer_count: int
+    ongkir: float
+    toll: float
+    total: float
+
+
+class CourierProviderUsage(CourierUsageBucket):
+    provider_id: int
+    provider_name: str
+
+
+class CourierUsagePeriod(BaseModel):
+    key: str
+    label: str
+    providers: list[CourierProviderUsage]
+    all: CourierUsageBucket
+
+
+class CourierUsageOut(BaseModel):
+    group: str
+    providers: list[CourierProviderUsage]
+    all: CourierUsageBucket
+    periods: list[CourierUsagePeriod]

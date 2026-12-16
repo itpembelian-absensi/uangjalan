@@ -1,0 +1,57 @@
+"""Aturan nominal dan rekap Lalamove/Deliveree, tanpa database."""
+from datetime import date
+
+from app.courier_service import build_usage, normalize_courier_amounts
+
+
+def test_customer_booking_is_zero():
+    ongkir, toll = normalize_courier_amounts("customer", 150000, 25000)
+    assert ongkir == 0
+    assert toll == 0
+
+
+def test_company_amount_is_not_rounded_up():
+    ongkir, toll = normalize_courier_amounts("company", 137500, 22500)
+    assert ongkir == 137500
+    assert toll == 22500
+    assert ongkir + toll == 160000
+
+
+def test_usage_splits_provider_and_keeps_customer_orders_at_zero():
+    rows = [
+        {"date": date(2026, 12, 16), "provider_id": 1, "provider_name": "Lalamove", "booked_by": "company", "ongkir": 137500, "toll": 22500},
+        {"date": date(2026, 12, 16), "provider_id": 1, "provider_name": "Lalamove", "booked_by": "customer", "ongkir": 0, "toll": 0},
+        {"date": date(2026, 12, 10), "provider_id": 2, "provider_name": "Deliveree", "booked_by": "company", "ongkir": 90000, "toll": 0},
+    ]
+    daily = build_usage(rows, "day")
+    by_name = {item["provider_name"]: item for item in daily["providers"]}
+    assert daily["all"]["order_count"] == 3
+    assert daily["all"]["customer_count"] == 1
+    assert daily["all"]["ongkir"] == 227500
+    assert daily["all"]["toll"] == 22500
+    assert daily["all"]["total"] == 250000
+    assert by_name["Lalamove"]["order_count"] == 2
+    assert by_name["Lalamove"]["total"] == 160000
+    assert by_name["Deliveree"]["total"] == 90000
+
+    day = next(period for period in daily["periods"] if period["key"] == "2026-12-16")
+    lalamove = next(item for item in day["providers"] if item["provider_name"] == "Lalamove")
+    assert lalamove["customer_count"] == 1
+    assert lalamove["total"] == 160000
+
+    weekly = build_usage(rows, "week")
+    assert len(weekly["periods"]) == 2
+    assert weekly["periods"][0]["key"] == "2026-12-07"
+    assert weekly["periods"][1]["key"] == "2026-12-14"
+
+    monthly = build_usage(rows, "month")
+    assert len(monthly["periods"]) == 1
+    assert monthly["periods"][0]["label"] == "Des 2026"
+    assert monthly["periods"][0]["all"]["total"] == 250000
+
+
+if __name__ == "__main__":
+    test_customer_booking_is_zero()
+    test_company_amount_is_not_rounded_up()
+    test_usage_splits_provider_and_keeps_customer_orders_at_zero()
+    print("ok")

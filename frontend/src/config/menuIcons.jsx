@@ -14,6 +14,7 @@ import {
   Table2,
   KeyRound,
   Minus,
+  Package,
 } from 'lucide-react';
 
 export const MENU_ICONS = {
@@ -28,6 +29,7 @@ export const MENU_ICONS = {
   Fuel,
   MapPinned,
   FileBarChart,
+  Package,
   Shield,
   Table2,
   KeyRound,

@@ -9,6 +9,7 @@ from sqlalchemy.exc import IntegrityError, SQLAlchemyError
 from starlette.middleware.sessions import SessionMiddleware
 
 from app.api import router as api_router
+from app.courier_routes import router as courier_router
 from app.auth_routes import router as auth_router, users_router
 from app.core.config import settings
 from app.db import ensure_schema
@@ -32,6 +33,11 @@ def _friendly_db_message(exc: SQLAlchemyError) -> str:
             return (
                 "Customer tidak bisa dihapus karena masih dipakai di transaksi uang jalan. "
                 "Hapus transaksi tersebut terlebih dahulu."
+            )
+        if "courier_orders" in lower:
+            return (
+                "Customer tidak bisa dihapus karena masih dipakai di pengiriman Lalamove atau Deliveree. "
+                "Hapus order tersebut terlebih dahulu."
             )
         if "cash_disbursements" in lower:
             return (
@@ -90,6 +96,7 @@ def create_app() -> FastAPI:
     app.include_router(auth_router)
     app.include_router(users_router)
     app.include_router(api_router)
+    app.include_router(courier_router)
     app.include_router(ui_auth_router)
     app.include_router(ui_router)
 
