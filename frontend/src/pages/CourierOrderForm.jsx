@@ -11,7 +11,14 @@ const BOOKED_BY = [
   { id: 'customer', label: 'Customer' },
 ];
 
-const emptyStop = () => ({ customer_id: '', so_number: '' });
+const emptyLine = () => ({ item_name: '', quantity: '1' });
+
+const emptyStop = () => ({
+  customer_id: '',
+  so_number: '',
+  entity_code: '',
+  items: [emptyLine()],
+});
 
 const emptyForm = {
   date: '',
@@ -56,6 +63,13 @@ function toPayload(form) {
     stops: form.stops.map((stop) => ({
       customer_id: Number(stop.customer_id),
       so_number: stop.so_number.trim(),
+      entity_code: stop.entity_code.trim() || null,
+      items: (stop.items || [])
+        .filter((line) => line.item_name.trim())
+        .map((line) => ({
+          item_name: line.item_name.trim(),
+          quantity: Number(String(line.quantity).replace(',', '.')),
+        })),
     })),
     external_order_no: form.external_order_no.trim() || null,
     vehicle_plate: form.vehicle_plate.trim() || null,
@@ -72,10 +86,24 @@ function stopsFromOrder(order) {
     return rows.map((stop) => ({
       customer_id: String(stop.customer_id),
       so_number: stop.so_number || '',
+      entity_code: stop.entity_code || '',
+      items: stop.items?.length
+        ? [...stop.items]
+          .sort((a, b) => a.sort_order - b.sort_order)
+          .map((line) => ({
+            item_name: line.item_name || '',
+            quantity: String(line.quantity ?? ''),
+          }))
+        : [emptyLine()],
     }));
   }
   if (order.customer_id) {
-    return [{ customer_id: String(order.customer_id), so_number: '' }];
+    return [{
+      customer_id: String(order.customer_id),
+      so_number: '',
+      entity_code: '',
+      items: [emptyLine()],
+    }];
   }
   return [emptyStop()];
 }
@@ -106,6 +134,14 @@ function validateStops(stops) {
       return 'Customer dengan nomor SO yang sama tidak boleh duplikat pada pengiriman ini.';
     }
     seen.add(key);
+    const named = (stop.items || []).filter((line) => line.item_name.trim());
+    if (!named.length) return 'Setiap customer wajib memiliki minimal 1 barang.';
+    for (const line of named) {
+      const qty = Number(String(line.quantity).replace(',', '.'));
+      if (!Number.isFinite(qty) || qty <= 0) {
+        return `Quantity barang "${line.item_name.trim()}" harus lebih dari 0.`;
+      }
+    }
   }
   return '';
 }
@@ -176,6 +212,35 @@ const CourierOrderForm = () => {
   const removeStop = (index) => {
     const stops = form.stops.filter((_, itemIndex) => itemIndex !== index);
     setForm({ ...form, stops: stops.length ? stops : [emptyStop()] });
+  };
+
+  const updateStopLine = (stopIndex, lineIndex, patch) => {
+    const stops = form.stops.map((stop, index) => {
+      if (index !== stopIndex) return stop;
+      const items = (stop.items || [emptyLine()]).map((line, itemIndex) => (
+        itemIndex === lineIndex ? { ...line, ...patch } : line
+      ));
+      return { ...stop, items };
+    });
+    setForm({ ...form, stops });
+  };
+
+  const addStopLine = (stopIndex) => {
+    const stops = form.stops.map((stop, index) => (
+      index === stopIndex
+        ? { ...stop, items: [...(stop.items || [emptyLine()]), emptyLine()] }
+        : stop
+    ));
+    setForm({ ...form, stops });
+  };
+
+  const removeStopLine = (stopIndex, lineIndex) => {
+    const stops = form.stops.map((stop, index) => {
+      if (index !== stopIndex) return stop;
+      const items = (stop.items || []).filter((_, itemIndex) => itemIndex !== lineIndex);
+      return { ...stop, items: items.length ? items : [emptyLine()] };
+    });
+    setForm({ ...form, stops });
   };
 
   const moveStop = (index, direction) => {
@@ -363,13 +428,15 @@ const CourierOrderForm = () => {
                       <th style={{ width: '48px' }}>#</th>
                       <th>Customer</th>
                       <th>Nomor SO</th>
+                      <th>Kode Entity</th>
                       {canWrite && <th style={{ width: '120px' }}></th>}
                     </tr>
                   </thead>
                   <tbody>
                     {form.stops.map((stop, index) => (
-                      <tr key={index}>
-                        <td>{index + 1}</td>
+                      <React.Fragment key={index}>
+                      <tr className="route-stop-header-row">
+                        <td rowSpan={2} style={{ verticalAlign: 'top' }}>{index + 1}</td>
                         <td>
                           <CustomerSearchSelect
                             customers={customers}
@@ -394,6 +461,17 @@ const CourierOrderForm = () => {
                             value={stop.so_number}
                             disabled={!canWrite}
                             onChange={(e) => updateStop(index, { so_number: e.target.value })}
+                          />
+                        </td>
+                        <td>
+                          <input
+                            type="text"
+                            className="form-input"
+                            placeholder="Kode Entity"
+                            maxLength={64}
+                            value={stop.entity_code || ''}
+                            disabled={!canWrite}
+                            onChange={(e) => updateStop(index, { entity_code: e.target.value })}
                           />
                         </td>
                         {canWrite && (
@@ -434,6 +512,80 @@ const CourierOrderForm = () => {
                           </td>
                         )}
                       </tr>
+                      <tr className="route-stop-lines-row">
+                        <td colSpan={canWrite ? 4 : 3}>
+                          <div className="route-stop-lines">
+                            <div className="route-stop-lines-header">
+                              <span>Barang yang dikirim</span>
+                              {canWrite && (
+                                <button
+                                  type="button"
+                                  className="btn btn-secondary"
+                                  style={{ fontSize: '0.8rem', padding: '0.25rem 0.5rem' }}
+                                  onClick={() => addStopLine(index)}
+                                >
+                                  <Plus size={14} /> Barang
+                                </button>
+                              )}
+                            </div>
+                            <table className="route-stop-lines-table">
+                              <thead>
+                                <tr>
+                                  <th>Nama Barang</th>
+                                  <th style={{ width: '120px' }}>Qty</th>
+                                  {canWrite && <th style={{ width: '40px' }}></th>}
+                                </tr>
+                              </thead>
+                              <tbody>
+                                {(stop.items || [emptyLine()]).map((line, lineIndex) => (
+                                  <tr key={lineIndex}>
+                                    <td>
+                                      <input
+                                        type="text"
+                                        className="form-input"
+                                        placeholder="Nama barang"
+                                        style={{ padding: '0.35rem 0.5rem', width: '100%' }}
+                                        value={line.item_name || ''}
+                                        disabled={!canWrite}
+                                        onChange={(e) => updateStopLine(index, lineIndex, { item_name: e.target.value })}
+                                      />
+                                    </td>
+                                    <td>
+                                      <input
+                                        type="number"
+                                        className="form-input"
+                                        min="0.001"
+                                        step="any"
+                                        placeholder="Qty"
+                                        style={{ padding: '0.35rem 0.5rem', width: '100%' }}
+                                        value={line.quantity ?? ''}
+                                        disabled={!canWrite}
+                                        onChange={(e) => updateStopLine(index, lineIndex, { quantity: e.target.value })}
+                                      />
+                                    </td>
+                                    {canWrite && (
+                                      <td>
+                                        {(stop.items || []).length > 1 && (
+                                          <button
+                                            type="button"
+                                            className="btn btn-danger"
+                                            style={{ padding: '0.25rem' }}
+                                            onClick={() => removeStopLine(index, lineIndex)}
+                                            aria-label="Hapus barang"
+                                          >
+                                            <Trash2 size={14} />
+                                          </button>
+                                        )}
+                                      </td>
+                                    )}
+                                  </tr>
+                                ))}
+                              </tbody>
+                            </table>
+                          </div>
+                        </td>
+                      </tr>
+                      </React.Fragment>
                     ))}
                   </tbody>
                 </table>

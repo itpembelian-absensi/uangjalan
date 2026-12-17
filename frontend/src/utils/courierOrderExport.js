@@ -9,6 +9,8 @@ const HEADERS = [
   'Pemesan',
   'Customer',
   'Nomor SO',
+  'Kode Entity',
+  'Barang',
   'Nomor order',
   'Plat nomor',
   'Supir',
@@ -25,6 +27,8 @@ function orderStops(order) {
     customer_code: order.customer_code,
     customer_name: order.customer_name,
     so_number: '',
+    entity_code: '',
+    items: [],
   }];
 }
 
@@ -40,6 +44,19 @@ function customerText(order) {
 
 function soText(order) {
   return orderStops(order).map((stop) => stop.so_number || '—').join('\n');
+}
+
+function entityText(order) {
+  return orderStops(order).map((stop) => stop.entity_code || '—').join('\n');
+}
+
+function itemText(order) {
+  return orderStops(order)
+    .map((stop) => {
+      const lines = (stop.items || []).map((line) => `${line.item_name} x ${line.quantity}`);
+      return lines.length ? lines.join('\n') : '—';
+    })
+    .join('\n');
 }
 
 function formatRp(value) {
@@ -121,6 +138,8 @@ export function exportCourierOrdersPdf(orders, filters) {
       order.booked_by === 'customer' ? 'Customer' : 'Perusahaan',
       customerText(order),
       soText(order),
+      entityText(order),
+      itemText(order),
       order.external_order_no || '—',
       order.vehicle_plate || '—',
       order.driver_name || '—',
@@ -129,15 +148,15 @@ export function exportCourierOrdersPdf(orders, filters) {
       formatRp(order.total),
     ]),
     foot: [[
-      { content: `Total (${orders.length} order)`, colSpan: 9 },
+      { content: `Total (${orders.length} order)`, colSpan: 11 },
       formatRp(totals.ongkir),
       formatRp(totals.toll),
       formatRp(totals.total),
     ]],
     columnStyles: {
-      9: { halign: 'right' },
-      10: { halign: 'right' },
       11: { halign: 'right' },
+      12: { halign: 'right' },
+      13: { halign: 'right' },
     },
   });
 
@@ -159,6 +178,8 @@ export function exportCourierOrdersExcel(orders, filters) {
       order.booked_by === 'customer' ? 'Customer' : 'Perusahaan',
       customerText(order),
       soText(order),
+      entityText(order).replaceAll('—', ''),
+      itemText(order) === '—' ? '' : itemText(order),
       order.external_order_no || '',
       order.vehicle_plate || '',
       order.driver_name || '',
@@ -168,6 +189,8 @@ export function exportCourierOrdersExcel(orders, filters) {
     ]),
     [
       `Total (${orders.length} order)`,
+      '',
+      '',
       '',
       '',
       '',
@@ -190,6 +213,8 @@ export function exportCourierOrdersExcel(orders, filters) {
     { wch: 14 },
     { wch: 36 },
     { wch: 18 },
+    { wch: 16 },
+    { wch: 16 },
     { wch: 22 },
     { wch: 14 },
     { wch: 16 },
@@ -217,6 +242,8 @@ export function printCourierOrders(orders, filters) {
       <td>${order.booked_by === 'customer' ? 'Customer' : 'Perusahaan'}</td>
       <td class="wrap">${escapeHtml(customerText(order))}</td>
       <td class="wrap">${escapeHtml(soText(order))}</td>
+      <td class="wrap">${escapeHtml(entityText(order))}</td>
+      <td class="wrap">${escapeHtml(itemText(order))}</td>
       <td>${escapeHtml(order.external_order_no || '—')}</td>
       <td>${escapeHtml(order.vehicle_plate || '—')}</td>
       <td>${escapeHtml(order.driver_name || '—')}</td>
@@ -248,7 +275,7 @@ export function printCourierOrders(orders, filters) {
       <tbody>${body}</tbody>
       <tfoot>
         <tr>
-          <td colspan="9">Total (${orders.length} order)</td>
+          <td colspan="11">Total (${orders.length} order)</td>
           <td class="right">${escapeHtml(formatRp(totals.ongkir))}</td>
           <td class="right">${escapeHtml(formatRp(totals.toll))}</td>
           <td class="right">${escapeHtml(formatRp(totals.total))}</td>

@@ -18,12 +18,14 @@ from app.courier_service import (
     normalize_courier_amounts,
     normalize_provider_code,
     prepare_order_stops,
+    prepare_stop_lines,
     suggest_provider_code,
 )
 from app.db import get_db
-from app.models import CourierOrder, CourierOrderStop, CourierProvider
+from app.models import CourierOrder, CourierOrderStop, CourierOrderStopLine, CourierProvider
 from app.schemas import (
     CourierOrderCreate,
+    CourierOrderLineOut,
     CourierOrderOut,
     CourierOrderStopOut,
     CourierProviderCreate,
@@ -41,6 +43,7 @@ def _load_order(db: Session, order_id: int) -> CourierOrder | None:
             selectinload(CourierOrder.customer),
             selectinload(CourierOrder.provider),
             selectinload(CourierOrder.stops).selectinload(CourierOrderStop.customer),
+            selectinload(CourierOrder.stops).selectinload(CourierOrderStop.lines),
         )
         .where(CourierOrder.id == order_id)
     )
@@ -58,6 +61,16 @@ def _serialize_stops(obj: CourierOrder) -> list[CourierOrderStopOut]:
                 customer_code=customer.code if customer else None,
                 customer_name=customer.name if customer else None,
                 so_number=stop.so_number,
+                entity_code=stop.entity_code,
+                items=[
+                    CourierOrderLineOut(
+                        id=line.id,
+                        item_name=line.item_name,
+                        quantity=float(line.quantity or 0),
+                        sort_order=line.sort_order,
+                    )
+                    for line in sorted(stop.lines or [], key=lambda line: (line.sort_order, line.id))
+                ],
                 sort_order=stop.sort_order,
             )
         )
@@ -104,6 +117,7 @@ def _filtered_query(
         selectinload(CourierOrder.customer),
         selectinload(CourierOrder.provider),
         selectinload(CourierOrder.stops).selectinload(CourierOrderStop.customer),
+        selectinload(CourierOrder.stops).selectinload(CourierOrderStop.lines),
     )
     if date_from is not None:
         stmt = stmt.where(CourierOrder.date >= date_from)
@@ -123,21 +137,39 @@ def _filtered_query(
     return stmt.order_by(CourierOrder.date.desc(), CourierOrder.id.desc())
 
 
+def _stop_rows(payload: CourierOrderCreate) -> list[tuple]:
+    return [
+        (stop.customer_id, stop.so_number, stop.entity_code)
+        for stop in payload.stops
+    ]
+
+
 def _replace_stops(db: Session, obj: CourierOrder, payload: CourierOrderCreate) -> None:
-    prepared = prepare_order_stops([(stop.customer_id, stop.so_number) for stop in payload.stops])
-    for customer_id, _so_number in prepared:
+    prepared = prepare_order_stops(_stop_rows(payload))
+    for customer_id, _so_number, _entity_code in prepared:
         assert_customer_exists(db, customer_id)
     obj.customer_id = prepared[0][0]
     obj.stops.clear()
     db.flush()
-    for index, (customer_id, so_number) in enumerate(prepared):
-        obj.stops.append(
-            CourierOrderStop(
-                customer_id=customer_id,
-                so_number=so_number,
-                sort_order=index,
-            )
+    for index, (customer_id, so_number, entity_code) in enumerate(prepared):
+        lines = prepare_stop_lines(
+            [(item.item_name, item.quantity) for item in payload.stops[index].items]
         )
+        stop = CourierOrderStop(
+            customer_id=customer_id,
+            so_number=so_number,
+            entity_code=entity_code,
+            sort_order=index,
+        )
+        for line_index, (item_name, quantity) in enumerate(lines):
+            stop.lines.append(
+                CourierOrderStopLine(
+                    item_name=item_name,
+                    quantity=quantity,
+                    sort_order=line_index,
+                )
+            )
+        obj.stops.append(stop)
 
 
 def _apply_payload(obj: CourierOrder, payload: CourierOrderCreate) -> None:
@@ -245,9 +277,7 @@ def get_courier_order(order_id: int, db: Session = Depends(get_db)):
 )
 def create_courier_order(payload: CourierOrderCreate, db: Session = Depends(get_db)):
     provider = assert_provider_assignable(db, payload.provider_id)
-    first_customer = prepare_order_stops(
-        [(stop.customer_id, stop.so_number) for stop in payload.stops]
-    )[0][0]
+    first_customer = prepare_order_stops(_stop_rows(payload))[0][0]
     obj = CourierOrder(
         order_no=next_order_no(db, provider.code, payload.date),
         customer_id=first_customer,

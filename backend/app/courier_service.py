@@ -98,13 +98,23 @@ def next_order_no(db: Session, code: str, on_date: date) -> str:
     return f"{prefix}{counter:04d}"
 
 
-def prepare_order_stops(stops: list[tuple[int, str | None]]) -> list[tuple[int, str]]:
+def _bounded_code(value: str | None, label: str) -> str | None:
+    text = clean_optional_text(value)
+    if text and len(text) > 64:
+        raise HTTPException(status_code=400, detail=f"{label} maksimal 64 karakter.")
+    return text
+
+
+def prepare_order_stops(stops: list[tuple]) -> list[tuple[int, str, str | None]]:
     """Satu pengiriman boleh beberapa customer. Customer + nomor SO yang sama tidak boleh dobel."""
     if not stops:
         raise HTTPException(status_code=400, detail="Minimal satu customer pada pengiriman ini.")
     seen: set[tuple[int, str]] = set()
-    prepared: list[tuple[int, str]] = []
-    for customer_id, so_number in stops:
+    prepared: list[tuple[int, str, str | None]] = []
+    for row in stops:
+        customer_id = row[0]
+        so_number = row[1] if len(row) > 1 else None
+        entity_code = row[2] if len(row) > 2 else None
         so = (so_number or "").strip()
         if not so:
             raise HTTPException(status_code=400, detail="Nomor SO wajib diisi untuk setiap customer.")
@@ -115,8 +125,32 @@ def prepare_order_stops(stops: list[tuple[int, str | None]]) -> list[tuple[int, 
                 detail="Customer dengan nomor SO yang sama tidak boleh duplikat pada pengiriman ini.",
             )
         seen.add(key)
-        prepared.append((int(customer_id), so))
+        prepared.append((int(customer_id), so, _bounded_code(entity_code, "Kode entity")))
     return prepared
+
+
+def prepare_stop_lines(items: list[tuple[str | None, float | None]]) -> list[tuple[str, float]]:
+    lines: list[tuple[str, float]] = []
+    for name, quantity in items:
+        cleaned = (name or "").strip()
+        if not cleaned:
+            continue
+        try:
+            qty = float(quantity)
+        except (TypeError, ValueError):
+            qty = 0
+        if qty <= 0:
+            raise HTTPException(
+                status_code=400,
+                detail=f"Quantity barang '{cleaned}' harus lebih dari 0.",
+            )
+        lines.append((cleaned, round(qty, 3)))
+    if not lines:
+        raise HTTPException(
+            status_code=400,
+            detail="Setiap customer wajib memiliki minimal 1 barang.",
+        )
+    return lines
 
 
 def assert_customer_exists(db: Session, customer_id: int) -> Customer:

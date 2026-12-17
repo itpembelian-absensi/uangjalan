@@ -1077,9 +1077,23 @@ class CourierProviderOut(BaseModel):
         from_attributes = True
 
 
+class CourierOrderLineItem(BaseModel):
+    item_name: str = ""
+    quantity: float = 0
+
+
+class CourierOrderLineOut(BaseModel):
+    id: int
+    item_name: str
+    quantity: float
+    sort_order: int
+
+
 class CourierOrderStopItem(BaseModel):
     customer_id: int
     so_number: str = ""
+    entity_code: str | None = None
+    items: list[CourierOrderLineItem] = Field(default_factory=list)
 
 
 class CourierOrderStopOut(BaseModel):
@@ -1088,6 +1102,8 @@ class CourierOrderStopOut(BaseModel):
     customer_code: str | None = None
     customer_name: str | None = None
     so_number: str | None = None
+    entity_code: str | None = None
+    items: list[CourierOrderLineOut] = Field(default_factory=list)
     sort_order: int
 
 

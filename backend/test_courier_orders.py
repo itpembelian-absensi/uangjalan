@@ -3,7 +3,12 @@ from datetime import date
 
 from fastapi import HTTPException
 
-from app.courier_service import build_usage, normalize_courier_amounts, prepare_order_stops
+from app.courier_service import (
+    build_usage,
+    normalize_courier_amounts,
+    prepare_order_stops,
+    prepare_stop_lines,
+)
 
 
 def test_customer_booking_is_zero():
@@ -53,8 +58,21 @@ def test_usage_splits_provider_and_keeps_customer_orders_at_zero():
 
 
 def test_one_shipment_accepts_several_customers_with_so():
-    stops = prepare_order_stops([(7, " SO-1 "), (8, "SO-2"), (7, "so-3")])
-    assert stops == [(7, "SO-1"), (8, "SO-2"), (7, "so-3")]
+    stops = prepare_order_stops([
+        (7, " SO-1 ", " ent-1 "),
+        (8, "SO-2"),
+        (7, "so-3", None),
+    ])
+    assert stops == [
+        (7, "SO-1", "ent-1"),
+        (8, "SO-2", None),
+        (7, "so-3", None),
+    ]
+
+
+def test_customer_can_have_several_items():
+    lines = prepare_stop_lines([("  Semen ", 2), ("", 1), ("Paku", 1.5)])
+    assert lines == [("Semen", 2.0), ("Paku", 1.5)]
 
 
 def test_duplicate_customer_and_so_is_rejected():
@@ -80,6 +98,7 @@ if __name__ == "__main__":
     test_company_amount_is_not_rounded_up()
     test_usage_splits_provider_and_keeps_customer_orders_at_zero()
     test_one_shipment_accepts_several_customers_with_so()
+    test_customer_can_have_several_items()
     test_duplicate_customer_and_so_is_rejected()
     test_missing_so_is_rejected()
     print("ok")

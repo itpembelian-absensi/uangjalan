@@ -660,6 +660,7 @@ class CourierOrderStop(Base):
         ForeignKey("customers.id", onupdate="CASCADE", ondelete="RESTRICT"), nullable=False
     )
     so_number: Mapped[str | None] = mapped_column(Text, nullable=True)
+    entity_code: Mapped[str | None] = mapped_column(String(64), nullable=True)
     sort_order: Mapped[int] = mapped_column(Integer, nullable=False, server_default="0")
     created_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True), server_default=func.now(), nullable=False
@@ -667,6 +668,11 @@ class CourierOrderStop(Base):
 
     order: Mapped[CourierOrder] = relationship(back_populates="stops")
     customer: Mapped[Customer] = relationship()
+    lines: Mapped[list["CourierOrderStopLine"]] = relationship(
+        back_populates="stop",
+        cascade="all, delete-orphan",
+        order_by="CourierOrderStopLine.sort_order",
+    )
 
     __table_args__ = (
         Index("idx_courier_order_stops_order", "order_id"),
@@ -679,4 +685,23 @@ class CourierOrderStop(Base):
             unique=True,
         ),
     )
+
+
+class CourierOrderStopLine(Base):
+    __tablename__ = "courier_order_stop_lines"
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    stop_id: Mapped[int] = mapped_column(
+        ForeignKey("courier_order_stops.id", ondelete="CASCADE"), nullable=False
+    )
+    item_name: Mapped[str] = mapped_column(String, nullable=False)
+    quantity: Mapped[float] = mapped_column(Numeric(12, 3), nullable=False)
+    sort_order: Mapped[int] = mapped_column(Integer, nullable=False, server_default="0")
+    created_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), server_default=func.now(), nullable=False
+    )
+
+    stop: Mapped[CourierOrderStop] = relationship(back_populates="lines")
+
+    __table_args__ = (Index("idx_courier_order_stop_lines_stop", "stop_id"),)
 

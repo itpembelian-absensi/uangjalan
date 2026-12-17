@@ -53,7 +53,14 @@ function orderStops(order) {
     customer_code: order.customer_code,
     customer_name: order.customer_name,
     so_number: '',
+    entity_code: '',
+    items: [],
   }];
+}
+
+function stopItemsLabel(stop) {
+  const lines = (stop.items || []).map((line) => `${line.item_name} x ${line.quantity}`);
+  return lines.length ? lines.join('\n') : '—';
 }
 
 const CourierOrders = () => {
@@ -232,6 +239,8 @@ const CourierOrders = () => {
                   <th>Pemesan</th>
                   <th>Customer</th>
                   <th>Nomor SO</th>
+                  <th>Kode Entity</th>
+                  <th>Barang</th>
                   <th>Nomor order</th>
                   <th>Plat nomor</th>
                   <th>Supir</th>
@@ -258,6 +267,18 @@ const CourierOrders = () => {
                     <td>
                       {orderStops(order).map((stop, index) => (
                         <div key={`so-${stop.id ?? 'row'}-${index}`}>{stop.so_number || '—'}</div>
+                      ))}
+                    </td>
+                    <td>
+                      {orderStops(order).map((stop, index) => (
+                        <div key={`entity-${stop.id ?? 'row'}-${index}`}>{stop.entity_code || '—'}</div>
+                      ))}
+                    </td>
+                    <td>
+                      {orderStops(order).map((stop, index) => (
+                        <div key={`item-${stop.id ?? 'row'}-${index}`} style={{ whiteSpace: 'pre-line' }}>
+                          {stopItemsLabel(stop)}
+                        </div>
                       ))}
                     </td>
                     <td>{order.external_order_no || '—'}</td>
@@ -288,7 +309,7 @@ const CourierOrders = () => {
                 ))}
                 {orders.length === 0 && (
                   <tr>
-                    <td colSpan={canWrite ? 13 : 12} style={{ textAlign: 'center', opacity: 0.6, padding: '1.5rem' }}>
+                    <td colSpan={canWrite ? 15 : 14} style={{ textAlign: 'center', opacity: 0.6, padding: '1.5rem' }}>
                       Belum ada order
                     </td>
                   </tr>
@@ -297,7 +318,7 @@ const CourierOrders = () => {
               {orders.length > 0 && (
                 <tfoot>
                   <tr style={{ background: 'var(--bg-secondary)', fontWeight: 700 }}>
-                    <td colSpan={9}>Total ({orders.length} order)</td>
+                    <td colSpan={11}>Total ({orders.length} order)</td>
                     <td style={{ textAlign: 'right' }}>{formatRp(totals.ongkir)}</td>
                     <td style={{ textAlign: 'right' }}>{formatRp(totals.toll)}</td>
                     <td style={{ textAlign: 'right' }}>{formatRp(totals.total)}</td>
