@@ -98,6 +98,27 @@ def next_order_no(db: Session, code: str, on_date: date) -> str:
     return f"{prefix}{counter:04d}"
 
 
+def prepare_order_stops(stops: list[tuple[int, str | None]]) -> list[tuple[int, str]]:
+    """Satu pengiriman boleh beberapa customer. Customer + nomor SO yang sama tidak boleh dobel."""
+    if not stops:
+        raise HTTPException(status_code=400, detail="Minimal satu customer pada pengiriman ini.")
+    seen: set[tuple[int, str]] = set()
+    prepared: list[tuple[int, str]] = []
+    for customer_id, so_number in stops:
+        so = (so_number or "").strip()
+        if not so:
+            raise HTTPException(status_code=400, detail="Nomor SO wajib diisi untuk setiap customer.")
+        key = (int(customer_id), so.casefold())
+        if key in seen:
+            raise HTTPException(
+                status_code=400,
+                detail="Customer dengan nomor SO yang sama tidak boleh duplikat pada pengiriman ini.",
+            )
+        seen.add(key)
+        prepared.append((int(customer_id), so))
+    return prepared
+
+
 def assert_customer_exists(db: Session, customer_id: int) -> Customer:
     customer = db.get(Customer, customer_id)
     if not customer:

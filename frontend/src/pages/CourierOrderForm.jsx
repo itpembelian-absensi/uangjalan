@@ -1,6 +1,6 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
-import { ArrowLeft } from 'lucide-react';
+import { ArrowLeft, ChevronDown, ChevronUp, Plus, Trash2 } from 'lucide-react';
 import GlassCard from '../components/GlassCard';
 import CustomerSearchSelect from '../components/CustomerSearchSelect';
 import { apiFetch } from '../api';
@@ -11,11 +11,13 @@ const BOOKED_BY = [
   { id: 'customer', label: 'Customer' },
 ];
 
+const emptyStop = () => ({ customer_id: '', so_number: '' });
+
 const emptyForm = {
   date: '',
   provider_id: '',
   booked_by: 'company',
-  customer_id: '',
+  stops: [emptyStop()],
   external_order_no: '',
   vehicle_plate: '',
   driver_name: '',
@@ -51,7 +53,10 @@ function toPayload(form) {
     date: form.date,
     provider_id: Number(form.provider_id),
     booked_by: form.booked_by,
-    customer_id: Number(form.customer_id),
+    stops: form.stops.map((stop) => ({
+      customer_id: Number(stop.customer_id),
+      so_number: stop.so_number.trim(),
+    })),
     external_order_no: form.external_order_no.trim() || null,
     vehicle_plate: form.vehicle_plate.trim() || null,
     driver_name: form.driver_name.trim() || null,
@@ -61,12 +66,26 @@ function toPayload(form) {
   };
 }
 
+function stopsFromOrder(order) {
+  const rows = [...(order.stops || [])].sort((a, b) => a.sort_order - b.sort_order);
+  if (rows.length) {
+    return rows.map((stop) => ({
+      customer_id: String(stop.customer_id),
+      so_number: stop.so_number || '',
+    }));
+  }
+  if (order.customer_id) {
+    return [{ customer_id: String(order.customer_id), so_number: '' }];
+  }
+  return [emptyStop()];
+}
+
 function formFromOrder(order) {
   return {
     date: order.date,
     provider_id: String(order.provider_id),
     booked_by: order.booked_by,
-    customer_id: String(order.customer_id),
+    stops: stopsFromOrder(order),
     external_order_no: order.external_order_no || '',
     vehicle_plate: order.vehicle_plate || '',
     driver_name: order.driver_name || '',
@@ -74,6 +93,21 @@ function formFromOrder(order) {
     toll: order.booked_by === 'customer' ? '' : String(order.toll ?? 0),
     remarks: order.remarks || '',
   };
+}
+
+function validateStops(stops) {
+  const seen = new Set();
+  for (const stop of stops) {
+    if (!stop.customer_id) return 'Pilih customer tujuan.';
+    const so = stop.so_number.trim();
+    if (!so) return 'Nomor SO wajib diisi untuk setiap customer.';
+    const key = `${stop.customer_id}|${so.toLowerCase()}`;
+    if (seen.has(key)) {
+      return 'Customer dengan nomor SO yang sama tidak boleh duplikat pada pengiriman ini.';
+    }
+    seen.add(key);
+  }
+  return '';
 }
 
 const CourierOrderForm = () => {
@@ -88,6 +122,7 @@ const CourierOrderForm = () => {
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(isEdit);
   const [saving, setSaving] = useState(false);
+  const soInputRefs = useRef([]);
 
   useEffect(() => {
     let cancelled = false;
@@ -129,14 +164,37 @@ const CourierOrderForm = () => {
     (item) => item.is_active !== false || String(item.id) === String(form.provider_id),
   );
 
+  const updateStop = (index, patch) => {
+    const stops = form.stops.map((stop, itemIndex) => (
+      itemIndex === index ? { ...stop, ...patch } : stop
+    ));
+    setForm({ ...form, stops });
+  };
+
+  const addStop = () => setForm({ ...form, stops: [...form.stops, emptyStop()] });
+
+  const removeStop = (index) => {
+    const stops = form.stops.filter((_, itemIndex) => itemIndex !== index);
+    setForm({ ...form, stops: stops.length ? stops : [emptyStop()] });
+  };
+
+  const moveStop = (index, direction) => {
+    const next = index + direction;
+    if (next < 0 || next >= form.stops.length) return;
+    const stops = [...form.stops];
+    [stops[index], stops[next]] = [stops[next], stops[index]];
+    setForm({ ...form, stops });
+  };
+
   const handleSubmit = async (e) => {
     e.preventDefault();
     if (!form.provider_id) {
       setError('Pilih penyedia. Tambahkan dulu di Master Penyedia jika daftarnya kosong.');
       return;
     }
-    if (!form.customer_id) {
-      setError('Pilih customer tujuan.');
+    const stopError = validateStops(form.stops);
+    if (stopError) {
+      setError(stopError);
       return;
     }
     setSaving(true);
@@ -160,7 +218,7 @@ const CourierOrderForm = () => {
       <div className="page-header">
         <div>
           <h1>{isEdit ? 'Ubah order kurir' : 'Input order kurir'}</h1>
-          <p>Ongkir sesuai nominal order. Tol diisi dari nota. Tidak ada biaya lain.</p>
+          <p>Satu pengiriman bisa untuk beberapa customer. Setiap customer punya nomor SO. Ongkir dan tol tetap dari nota, tanpa biaya lain.</p>
         </div>
         <Link to="/courier-orders" className="btn btn-secondary" style={{ textDecoration: 'none' }}>
           <ArrowLeft size={18} /> Kembali
@@ -221,15 +279,6 @@ const CourierOrderForm = () => {
                     <option key={item.id} value={item.id}>{item.label}</option>
                   ))}
                 </select>
-              </div>
-              <div className="form-group">
-                <label className="form-label">Customer</label>
-                <CustomerSearchSelect
-                  customers={customers}
-                  value={form.customer_id}
-                  onChange={(customerId) => setForm({ ...form, customer_id: customerId })}
-                  placeholder="Pilih customer tujuan"
-                />
               </div>
               <div className="form-group">
                 <label className="form-label">Nomor order</label>
@@ -297,7 +346,101 @@ const CourierOrderForm = () => {
                 />
               </div>
             </div>
-            <p style={{ fontSize: '0.9rem', color: 'var(--text-secondary)', marginTop: '0.25rem' }}>
+
+            <div style={{ marginTop: '0.5rem' }}>
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.75rem' }}>
+                <h4 style={{ margin: 0, fontSize: '0.95rem' }}>Customer tujuan</h4>
+                {canWrite && (
+                  <button type="button" className="btn btn-secondary" onClick={addStop} style={{ fontSize: '0.85rem' }}>
+                    <Plus size={16} /> Customer
+                  </button>
+                )}
+              </div>
+              <div className="table-container" style={{ padding: 0 }}>
+                <table className="glass-table" style={{ fontSize: '0.9rem' }}>
+                  <thead>
+                    <tr>
+                      <th style={{ width: '48px' }}>#</th>
+                      <th>Customer</th>
+                      <th>Nomor SO</th>
+                      {canWrite && <th style={{ width: '120px' }}></th>}
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {form.stops.map((stop, index) => (
+                      <tr key={index}>
+                        <td>{index + 1}</td>
+                        <td>
+                          <CustomerSearchSelect
+                            customers={customers}
+                            value={stop.customer_id}
+                            onChange={(customerId) => updateStop(index, { customer_id: customerId })}
+                            onAfterSelect={() => soInputRefs.current[index]?.focus()}
+                            disabled={!canWrite || customers.length === 0}
+                            placeholder="Pilih customer"
+                            codeOnly
+                            showNameBelow
+                            compact
+                          />
+                        </td>
+                        <td>
+                          <input
+                            ref={(element) => {
+                              soInputRefs.current[index] = element;
+                            }}
+                            type="text"
+                            className="form-input"
+                            placeholder="Nomor SO"
+                            value={stop.so_number}
+                            disabled={!canWrite}
+                            onChange={(e) => updateStop(index, { so_number: e.target.value })}
+                          />
+                        </td>
+                        {canWrite && (
+                          <td>
+                            <div style={{ display: 'flex', gap: '0.25rem' }}>
+                              <button
+                                type="button"
+                                className="btn btn-secondary"
+                                style={{ padding: '0.25rem' }}
+                                disabled={index === 0}
+                                onClick={() => moveStop(index, -1)}
+                                aria-label="Naikkan urutan"
+                              >
+                                <ChevronUp size={16} />
+                              </button>
+                              <button
+                                type="button"
+                                className="btn btn-secondary"
+                                style={{ padding: '0.25rem' }}
+                                disabled={index === form.stops.length - 1}
+                                onClick={() => moveStop(index, 1)}
+                                aria-label="Turunkan urutan"
+                              >
+                                <ChevronDown size={16} />
+                              </button>
+                              {form.stops.length > 1 && (
+                                <button
+                                  type="button"
+                                  className="btn btn-danger"
+                                  style={{ padding: '0.25rem' }}
+                                  onClick={() => removeStop(index)}
+                                  aria-label="Hapus customer"
+                                >
+                                  <Trash2 size={14} />
+                                </button>
+                              )}
+                            </div>
+                          </td>
+                        )}
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <p style={{ fontSize: '0.9rem', color: 'var(--text-secondary)', marginTop: '1rem' }}>
               {customerBooks
                 ? 'Customer yang memesan: ongkir dan tol tetap 0, tidak masuk biaya perusahaan.'
                 : `Total biaya perusahaan ${formatRp(total)}. Hanya ongkir order dan tol nota, tanpa biaya lain.`}

@@ -1,7 +1,9 @@
 """Aturan nominal dan rekap Lalamove/Deliveree, tanpa database."""
 from datetime import date
 
-from app.courier_service import build_usage, normalize_courier_amounts
+from fastapi import HTTPException
+
+from app.courier_service import build_usage, normalize_courier_amounts, prepare_order_stops
 
 
 def test_customer_booking_is_zero():
@@ -50,8 +52,34 @@ def test_usage_splits_provider_and_keeps_customer_orders_at_zero():
     assert monthly["periods"][0]["all"]["total"] == 250000
 
 
+def test_one_shipment_accepts_several_customers_with_so():
+    stops = prepare_order_stops([(7, " SO-1 "), (8, "SO-2"), (7, "so-3")])
+    assert stops == [(7, "SO-1"), (8, "SO-2"), (7, "so-3")]
+
+
+def test_duplicate_customer_and_so_is_rejected():
+    try:
+        prepare_order_stops([(7, "SO-1"), (7, "so-1")])
+    except HTTPException as exc:
+        assert exc.status_code == 400
+        return
+    raise AssertionError("duplikat harus ditolak")
+
+
+def test_missing_so_is_rejected():
+    try:
+        prepare_order_stops([(7, "  ")])
+    except HTTPException as exc:
+        assert exc.status_code == 400
+        return
+    raise AssertionError("nomor SO kosong harus ditolak")
+
+
 if __name__ == "__main__":
     test_customer_booking_is_zero()
     test_company_amount_is_not_rounded_up()
     test_usage_splits_provider_and_keeps_customer_orders_at_zero()
+    test_one_shipment_accepts_several_customers_with_so()
+    test_duplicate_customer_and_so_is_rejected()
+    test_missing_so_is_rejected()
     print("ok")

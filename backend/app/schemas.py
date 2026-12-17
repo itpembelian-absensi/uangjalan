@@ -1077,11 +1077,25 @@ class CourierProviderOut(BaseModel):
         from_attributes = True
 
 
+class CourierOrderStopItem(BaseModel):
+    customer_id: int
+    so_number: str = ""
+
+
+class CourierOrderStopOut(BaseModel):
+    id: int
+    customer_id: int
+    customer_code: str | None = None
+    customer_name: str | None = None
+    so_number: str | None = None
+    sort_order: int
+
+
 class CourierOrderCreate(BaseModel):
     date: date
     provider_id: int
     booked_by: str = Field(pattern=r"^(company|customer)$")
-    customer_id: int
+    stops: list[CourierOrderStopItem] = Field(min_length=1)
     external_order_no: str | None = None
     vehicle_plate: str | None = None
     driver_name: str | None = None
@@ -1100,6 +1114,7 @@ class CourierOrderOut(BaseModel):
     customer_id: int
     customer_code: str | None = None
     customer_name: str | None = None
+    stops: list[CourierOrderStopOut] = Field(default_factory=list)
     external_order_no: str | None = None
     vehicle_plate: str | None = None
     driver_name: str | None = None

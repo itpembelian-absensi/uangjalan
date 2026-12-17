@@ -17,7 +17,7 @@ if (!fs.existsSync(python)) {
 
 const child = spawn(
   python,
-  ["-m", "uvicorn", "app.main:app", "--reload", "--host", "127.0.0.1", "--port", "8003"],
+  ["-m", "uvicorn", "app.main:app", "--reload", "--host", "127.0.0.1", "--port", "8004"],
   { cwd: backendDir, stdio: "inherit", shell: false, windowsHide: true }
 );
 

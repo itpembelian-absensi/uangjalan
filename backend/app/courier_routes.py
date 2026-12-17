@@ -3,7 +3,7 @@ from __future__ import annotations
 from datetime import date
 
 from fastapi import APIRouter, Depends, HTTPException, Query
-from sqlalchemy import func, select
+from sqlalchemy import func, or_, select
 from sqlalchemy.exc import SQLAlchemyError
 from sqlalchemy.orm import Session, selectinload
 
@@ -17,13 +17,15 @@ from app.courier_service import (
     next_order_no,
     normalize_courier_amounts,
     normalize_provider_code,
+    prepare_order_stops,
     suggest_provider_code,
 )
 from app.db import get_db
-from app.models import CourierOrder, CourierProvider
+from app.models import CourierOrder, CourierOrderStop, CourierProvider
 from app.schemas import (
     CourierOrderCreate,
     CourierOrderOut,
+    CourierOrderStopOut,
     CourierProviderCreate,
     CourierProviderOut,
     CourierUsageOut,
@@ -35,14 +37,38 @@ router = APIRouter(prefix="/api", dependencies=[Depends(require_api_access)])
 def _load_order(db: Session, order_id: int) -> CourierOrder | None:
     return db.scalar(
         select(CourierOrder)
-        .options(selectinload(CourierOrder.customer), selectinload(CourierOrder.provider))
+        .options(
+            selectinload(CourierOrder.customer),
+            selectinload(CourierOrder.provider),
+            selectinload(CourierOrder.stops).selectinload(CourierOrderStop.customer),
+        )
         .where(CourierOrder.id == order_id)
     )
+
+
+def _serialize_stops(obj: CourierOrder) -> list[CourierOrderStopOut]:
+    stops = sorted(obj.stops or [], key=lambda stop: (stop.sort_order, stop.id))
+    rows: list[CourierOrderStopOut] = []
+    for stop in stops:
+        customer = stop.customer
+        rows.append(
+            CourierOrderStopOut(
+                id=stop.id,
+                customer_id=stop.customer_id,
+                customer_code=customer.code if customer else None,
+                customer_name=customer.name if customer else None,
+                so_number=stop.so_number,
+                sort_order=stop.sort_order,
+            )
+        )
+    return rows
 
 
 def _serialize(obj: CourierOrder) -> CourierOrderOut:
     customer = obj.customer
     provider = obj.provider
+    stops = _serialize_stops(obj)
+    first = stops[0] if stops else None
     ongkir = float(obj.ongkir or 0)
     toll = float(obj.toll or 0)
     return CourierOrderOut(
@@ -52,9 +78,10 @@ def _serialize(obj: CourierOrder) -> CourierOrderOut:
         provider_id=obj.provider_id,
         provider_name=provider.name if provider else "",
         booked_by=obj.booked_by,
-        customer_id=obj.customer_id,
-        customer_code=customer.code if customer else None,
-        customer_name=customer.name if customer else None,
+        customer_id=first.customer_id if first else obj.customer_id,
+        customer_code=(first.customer_code if first else None) or (customer.code if customer else None),
+        customer_name=(first.customer_name if first else None) or (customer.name if customer else None),
+        stops=stops,
         external_order_no=obj.external_order_no,
         vehicle_plate=obj.vehicle_plate,
         driver_name=obj.driver_name,
@@ -74,7 +101,9 @@ def _filtered_query(
     customer_id: int | None,
 ):
     stmt = select(CourierOrder).options(
-        selectinload(CourierOrder.customer), selectinload(CourierOrder.provider)
+        selectinload(CourierOrder.customer),
+        selectinload(CourierOrder.provider),
+        selectinload(CourierOrder.stops).selectinload(CourierOrderStop.customer),
     )
     if date_from is not None:
         stmt = stmt.where(CourierOrder.date >= date_from)
@@ -85,8 +114,30 @@ def _filtered_query(
     if booked_by:
         stmt = stmt.where(CourierOrder.booked_by == booked_by)
     if customer_id is not None:
-        stmt = stmt.where(CourierOrder.customer_id == customer_id)
+        stmt = stmt.where(
+            or_(
+                CourierOrder.customer_id == customer_id,
+                CourierOrder.stops.any(CourierOrderStop.customer_id == customer_id),
+            )
+        )
     return stmt.order_by(CourierOrder.date.desc(), CourierOrder.id.desc())
+
+
+def _replace_stops(db: Session, obj: CourierOrder, payload: CourierOrderCreate) -> None:
+    prepared = prepare_order_stops([(stop.customer_id, stop.so_number) for stop in payload.stops])
+    for customer_id, _so_number in prepared:
+        assert_customer_exists(db, customer_id)
+    obj.customer_id = prepared[0][0]
+    obj.stops.clear()
+    db.flush()
+    for index, (customer_id, so_number) in enumerate(prepared):
+        obj.stops.append(
+            CourierOrderStop(
+                customer_id=customer_id,
+                so_number=so_number,
+                sort_order=index,
+            )
+        )
 
 
 def _apply_payload(obj: CourierOrder, payload: CourierOrderCreate) -> None:
@@ -94,7 +145,6 @@ def _apply_payload(obj: CourierOrder, payload: CourierOrderCreate) -> None:
     obj.date = payload.date
     obj.provider_id = payload.provider_id
     obj.booked_by = payload.booked_by
-    obj.customer_id = payload.customer_id
     obj.external_order_no = clean_optional_text(payload.external_order_no)
     plate = clean_optional_text(payload.vehicle_plate)
     obj.vehicle_plate = plate.upper() if plate else None
@@ -112,6 +162,11 @@ def _commit(db: Session, provider_name: str) -> None:
         message = str(exc).lower()
         if "uq_courier_orders_provider_external" in message or "external_order_no" in message:
             raise HTTPException(status_code=409, detail=duplicate_external_message(provider_name)) from exc
+        if "uq_courier_order_stops_customer_so" in message:
+            raise HTTPException(
+                status_code=400,
+                detail="Customer dengan nomor SO yang sama tidak boleh duplikat pada pengiriman ini.",
+            ) from exc
         if "ck_courier_orders_customer_booking" in message:
             raise HTTPException(
                 status_code=400,
@@ -189,11 +244,17 @@ def get_courier_order(order_id: int, db: Session = Depends(get_db)):
     dependencies=[Depends(require_permission("courier_orders:write"))],
 )
 def create_courier_order(payload: CourierOrderCreate, db: Session = Depends(get_db)):
-    assert_customer_exists(db, payload.customer_id)
     provider = assert_provider_assignable(db, payload.provider_id)
-    obj = CourierOrder(order_no=next_order_no(db, provider.code, payload.date))
+    first_customer = prepare_order_stops(
+        [(stop.customer_id, stop.so_number) for stop in payload.stops]
+    )[0][0]
+    obj = CourierOrder(
+        order_no=next_order_no(db, provider.code, payload.date),
+        customer_id=first_customer,
+    )
     _apply_payload(obj, payload)
     db.add(obj)
+    _replace_stops(db, obj, payload)
     _commit(db, provider.name)
     saved = _load_order(db, obj.id)
     return _serialize(saved)
@@ -208,11 +269,11 @@ def update_courier_order(order_id: int, payload: CourierOrderCreate, db: Session
     obj = _load_order(db, order_id)
     if not obj:
         raise HTTPException(status_code=404, detail="Order kurir tidak ditemukan")
-    assert_customer_exists(db, payload.customer_id)
     provider = assert_provider_assignable(
         db, payload.provider_id, current_provider_id=obj.provider_id
     )
     _apply_payload(obj, payload)
+    _replace_stops(db, obj, payload)
     _commit(db, provider.name)
     return _serialize(_load_order(db, order_id))
 

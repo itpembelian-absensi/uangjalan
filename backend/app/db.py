@@ -1274,6 +1274,56 @@ def _ensure_schema_locked() -> None:
                 """
             )
         )
+        conn.execute(
+            text(
+                """
+                CREATE TABLE IF NOT EXISTS courier_order_stops (
+                  id BIGSERIAL PRIMARY KEY,
+                  order_id BIGINT NOT NULL REFERENCES courier_orders(id) ON DELETE CASCADE,
+                  customer_id BIGINT NOT NULL REFERENCES customers(id) ON UPDATE CASCADE ON DELETE RESTRICT,
+                  so_number TEXT,
+                  sort_order INTEGER NOT NULL DEFAULT 0,
+                  created_at TIMESTAMPTZ NOT NULL DEFAULT now()
+                )
+                """
+            )
+        )
+        conn.execute(
+            text(
+                """
+                CREATE INDEX IF NOT EXISTS idx_courier_order_stops_order
+                ON courier_order_stops (order_id)
+                """
+            )
+        )
+        conn.execute(
+            text(
+                """
+                CREATE INDEX IF NOT EXISTS idx_courier_order_stops_customer
+                ON courier_order_stops (customer_id)
+                """
+            )
+        )
+        conn.execute(
+            text(
+                """
+                CREATE UNIQUE INDEX IF NOT EXISTS uq_courier_order_stops_customer_so
+                ON courier_order_stops (order_id, customer_id, COALESCE(so_number, ''))
+                """
+            )
+        )
+        conn.execute(
+            text(
+                """
+                INSERT INTO courier_order_stops (order_id, customer_id, so_number, sort_order)
+                SELECT o.id, o.customer_id, NULL, 0
+                FROM courier_orders AS o
+                WHERE NOT EXISTS (
+                  SELECT 1 FROM courier_order_stops AS s WHERE s.order_id = o.id
+                )
+                """
+            )
+        )
 
         # Reset ALL sequences that may be out of sync after data import/restore
         conn.execute(

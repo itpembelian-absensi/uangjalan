@@ -634,10 +634,49 @@ class CourierOrder(Base):
 
     customer: Mapped[Customer] = relationship()
     provider: Mapped[CourierProvider] = relationship()
+    stops: Mapped[list["CourierOrderStop"]] = relationship(
+        back_populates="order",
+        cascade="all, delete-orphan",
+        order_by="CourierOrderStop.sort_order",
+    )
 
     __table_args__ = (
         Index("idx_courier_orders_date", "date"),
         Index("idx_courier_orders_provider", "provider_id"),
         Index("idx_courier_orders_customer", "customer_id"),
+    )
+
+
+class CourierOrderStop(Base):
+    """Customer tujuan pada satu pengiriman kurir. Satu order boleh punya lebih dari satu."""
+
+    __tablename__ = "courier_order_stops"
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    order_id: Mapped[int] = mapped_column(
+        ForeignKey("courier_orders.id", ondelete="CASCADE"), nullable=False
+    )
+    customer_id: Mapped[int] = mapped_column(
+        ForeignKey("customers.id", onupdate="CASCADE", ondelete="RESTRICT"), nullable=False
+    )
+    so_number: Mapped[str | None] = mapped_column(Text, nullable=True)
+    sort_order: Mapped[int] = mapped_column(Integer, nullable=False, server_default="0")
+    created_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), server_default=func.now(), nullable=False
+    )
+
+    order: Mapped[CourierOrder] = relationship(back_populates="stops")
+    customer: Mapped[Customer] = relationship()
+
+    __table_args__ = (
+        Index("idx_courier_order_stops_order", "order_id"),
+        Index("idx_courier_order_stops_customer", "customer_id"),
+        Index(
+            "uq_courier_order_stops_customer_so",
+            "order_id",
+            "customer_id",
+            text("COALESCE(so_number, '')"),
+            unique=True,
+        ),
     )
 

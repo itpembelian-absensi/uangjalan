@@ -1,8 +1,13 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { Edit2, FileBarChart, Plus, Trash2 } from 'lucide-react';
+import { Download, Edit2, FileBarChart, FileText, Plus, Printer, Trash2 } from 'lucide-react';
 import GlassCard from '../components/GlassCard';
-import CustomerSearchSelect from '../components/CustomerSearchSelect';
+import CustomerSearchSelect, { customerLabel } from '../components/CustomerSearchSelect';
+import {
+  exportCourierOrdersExcel,
+  exportCourierOrdersPdf,
+  printCourierOrders,
+} from '../utils/courierOrderExport';
 import {
   CrudActionsCell,
   CrudActionsHeader,
@@ -36,6 +41,19 @@ function formatRp(value) {
 
 function bookedByLabel(id) {
   return BOOKED_BY.find((item) => item.id === id)?.label || id;
+}
+
+function orderStops(order) {
+  if (order.stops?.length) {
+    return [...order.stops].sort((a, b) => a.sort_order - b.sort_order);
+  }
+  return [{
+    id: 'legacy',
+    customer_id: order.customer_id,
+    customer_code: order.customer_code,
+    customer_name: order.customer_name,
+    so_number: '',
+  }];
 }
 
 const CourierOrders = () => {
@@ -96,6 +114,24 @@ const CourierOrders = () => {
     }
   };
 
+  const exportFilters = {
+    fromDate,
+    toDate,
+    providerName: providers.find((item) => String(item.id) === String(filterProvider))?.name || 'Semua',
+    bookedByLabel: BOOKED_BY.find((item) => item.id === filterBookedBy)?.label || 'Semua',
+    customerLabel: filterCustomer
+      ? customerLabel(customers.find((item) => String(item.id) === String(filterCustomer)))
+      : '',
+  };
+
+  const runExport = (action) => {
+    if (!orders.length) {
+      window.alert('Tidak ada order pada filter ini untuk diekspor.');
+      return;
+    }
+    action(orders, exportFilters);
+  };
+
   const totals = orders.reduce(
     (acc, order) => {
       acc.ongkir += Number(order.ongkir) || 0;
@@ -114,6 +150,20 @@ const CourierOrders = () => {
           <p>Catat pemakaian kurir dan biaya yang benar-benar keluar dari nota order.</p>
         </div>
         <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap' }}>
+          <button type="button" className="btn btn-secondary" onClick={() => runExport(printCourierOrders)}>
+            <Printer size={18} /> Print
+          </button>
+          <button
+            type="button"
+            className="btn btn-secondary"
+            onClick={() => runExport(exportCourierOrdersPdf)}
+            style={{ background: '#dc2626', color: 'white', border: 'none' }}
+          >
+            <FileText size={18} /> PDF
+          </button>
+          <button type="button" className="btn btn-secondary" onClick={() => runExport(exportCourierOrdersExcel)}>
+            <Download size={18} /> Excel
+          </button>
           <Link to="/courier-orders/report" className="btn btn-secondary" style={{ textDecoration: 'none' }}>
             <FileBarChart size={18} /> Laporan
           </Link>
@@ -181,6 +231,7 @@ const CourierOrders = () => {
                   <th>Penyedia</th>
                   <th>Pemesan</th>
                   <th>Customer</th>
+                  <th>Nomor SO</th>
                   <th>Nomor order</th>
                   <th>Plat nomor</th>
                   <th>Supir</th>
@@ -197,7 +248,18 @@ const CourierOrders = () => {
                     <td>{order.date}</td>
                     <td>{order.provider_name}</td>
                     <td>{bookedByLabel(order.booked_by)}</td>
-                    <td>{order.customer_code ? `${order.customer_code} — ${order.customer_name}` : order.customer_name}</td>
+                    <td>
+                      {orderStops(order).map((stop, index) => (
+                        <div key={`${stop.id ?? 'row'}-${index}`}>
+                          {stop.customer_code ? `${stop.customer_code} — ${stop.customer_name}` : stop.customer_name || '—'}
+                        </div>
+                      ))}
+                    </td>
+                    <td>
+                      {orderStops(order).map((stop, index) => (
+                        <div key={`so-${stop.id ?? 'row'}-${index}`}>{stop.so_number || '—'}</div>
+                      ))}
+                    </td>
                     <td>{order.external_order_no || '—'}</td>
                     <td>{order.vehicle_plate || '—'}</td>
                     <td>{order.driver_name || '—'}</td>
@@ -226,7 +288,7 @@ const CourierOrders = () => {
                 ))}
                 {orders.length === 0 && (
                   <tr>
-                    <td colSpan={canWrite ? 12 : 11} style={{ textAlign: 'center', opacity: 0.6, padding: '1.5rem' }}>
+                    <td colSpan={canWrite ? 13 : 12} style={{ textAlign: 'center', opacity: 0.6, padding: '1.5rem' }}>
                       Belum ada order
                     </td>
                   </tr>
@@ -235,7 +297,7 @@ const CourierOrders = () => {
               {orders.length > 0 && (
                 <tfoot>
                   <tr style={{ background: 'var(--bg-secondary)', fontWeight: 700 }}>
-                    <td colSpan={8}>Total ({orders.length} order)</td>
+                    <td colSpan={9}>Total ({orders.length} order)</td>
                     <td style={{ textAlign: 'right' }}>{formatRp(totals.ongkir)}</td>
                     <td style={{ textAlign: 'right' }}>{formatRp(totals.toll)}</td>
                     <td style={{ textAlign: 'right' }}>{formatRp(totals.total)}</td>
