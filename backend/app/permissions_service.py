@@ -59,8 +59,8 @@ DEFAULT_MENUS: list[MenuDef] = [
         "courier_orders:write",
     ),
     MenuDef("laporan", "Laporan", "/reports", "Analitik", "BarChart3", 29, "reports:read", "reports:write"),
-    MenuDef("reports", "Lap Uang Jalan", "/reports", "Analitik", "Minus", 30, "reports:read", "reports:write"),
-    MenuDef("courier_lalamove_report", "Lap Lalamove/Deliveree", "/reports/lalamove", "Analitik", "Minus", 31, "courier_orders:read"),
+    MenuDef("reports", "Lap Uang Jalan", "/reports", "Analitik", "Sub:Wallet", 30, "reports:read", "reports:write"),
+    MenuDef("courier_lalamove_report", "Lap Lalamove/Deliveree", "/reports/lalamove", "Analitik", "Sub:Package", 31, "courier_orders:read"),
     MenuDef("customers", "Customers", "/customers", "Master Data", "Users", 31, "customers:read", "customers:write"),
     MenuDef(
         "customer_finance_lock",

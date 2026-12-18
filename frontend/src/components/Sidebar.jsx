@@ -28,7 +28,16 @@ function saveCollapsedSet(key, set) {
   }
 }
 
-/** Sub-menu (icon Minus) digabung ke item induk sebelumnya dalam section yang sama. */
+function isChildIcon(icon) {
+  return icon === 'Minus' || String(icon || '').startsWith('Sub:');
+}
+
+function displayIcon(icon) {
+  const name = String(icon || '');
+  return name.startsWith('Sub:') ? name.slice(4) : name;
+}
+
+/** Sub-menu (icon Minus atau Sub:NamaIkon) digabung ke item induk sebelumnya dalam section yang sama. */
 function buildMenuGroups(items) {
   const groups = [];
   let parent = null;
@@ -46,7 +55,7 @@ function buildMenuGroups(items) {
   };
 
   for (const item of items) {
-    if (item.icon === 'Minus') {
+    if (isChildIcon(item.icon)) {
       if (parent) children.push(item);
       else groups.push({ type: 'link', item });
     } else {
@@ -222,10 +231,10 @@ const Sidebar = ({ onToggleHide, onMobileClose, isMobile = false }) => {
         className={`nav-link ${sub ? 'nav-link-sub' : ''} ${active ? 'active' : ''}`}
         onClick={handleNavClick}
       >
-        {sub && item.icon === 'Minus' ? (
+        {sub && displayIcon(item.icon) === 'Minus' ? (
           <span className="nav-link-icon-spacer" aria-hidden="true" />
         ) : (
-          <MenuIcon name={item.icon} size={20} />
+          <MenuIcon name={displayIcon(item.icon)} size={20} />
         )}
         <span className="nav-link-label">
           {item.label}
