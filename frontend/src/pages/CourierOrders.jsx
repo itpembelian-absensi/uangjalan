@@ -43,6 +43,16 @@ function bookedByLabel(id) {
   return BOOKED_BY.find((item) => item.id === id)?.label || id;
 }
 
+const FINANCE_STATUS = {
+  pending: { label: 'Menunggu', className: 'badge-finance-pending' },
+  approved: { label: 'Disetujui', className: 'badge-finance-paid' },
+  rejected: { label: 'Ditolak', className: 'badge-finance-rejected' },
+};
+
+function financeBadge(status) {
+  return FINANCE_STATUS[status] || FINANCE_STATUS.pending;
+}
+
 function orderStops(order) {
   if (order.stops?.length) {
     return [...order.stops].sort((a, b) => a.sort_order - b.sort_order);
@@ -58,11 +68,6 @@ function orderStops(order) {
   }];
 }
 
-function stopItemsLabel(stop) {
-  const lines = (stop.items || []).map((line) => `${line.item_name} x ${line.quantity}`);
-  return lines.length ? lines.join('\n') : '—';
-}
-
 const CourierOrders = () => {
   const canWrite = useCrudWrite();
   const navigate = useNavigate();
@@ -75,6 +80,7 @@ const CourierOrders = () => {
   const [toDate, setToDate] = useState(today);
   const [filterProvider, setFilterProvider] = useState('');
   const [filterBookedBy, setFilterBookedBy] = useState('');
+  const [filterFinance, setFilterFinance] = useState('');
   const [filterCustomer, setFilterCustomer] = useState('');
 
   const query = useMemo(() => {
@@ -83,9 +89,10 @@ const CourierOrders = () => {
     if (toDate) params.set('date_to', toDate);
     if (filterProvider) params.set('provider_id', filterProvider);
     if (filterBookedBy) params.set('booked_by', filterBookedBy);
+    if (filterFinance) params.set('finance_status', filterFinance);
     if (filterCustomer) params.set('customer_id', filterCustomer);
     return params.toString();
-  }, [fromDate, toDate, filterProvider, filterBookedBy, filterCustomer]);
+  }, [fromDate, toDate, filterProvider, filterBookedBy, filterFinance, filterCustomer]);
 
   const load = async () => {
     try {
@@ -126,6 +133,7 @@ const CourierOrders = () => {
     toDate,
     providerName: providers.find((item) => String(item.id) === String(filterProvider))?.name || 'Semua',
     bookedByLabel: BOOKED_BY.find((item) => item.id === filterBookedBy)?.label || 'Semua',
+    financeLabel: FINANCE_STATUS[filterFinance]?.label || 'Semua',
     customerLabel: filterCustomer
       ? customerLabel(customers.find((item) => String(item.id) === String(filterCustomer)))
       : '',
@@ -139,22 +147,14 @@ const CourierOrders = () => {
     action(orders, exportFilters);
   };
 
-  const totals = orders.reduce(
-    (acc, order) => {
-      acc.ongkir += Number(order.ongkir) || 0;
-      acc.toll += Number(order.toll) || 0;
-      acc.total += Number(order.total) || 0;
-      return acc;
-    },
-    { ongkir: 0, toll: 0, total: 0 },
-  );
+  const totalBiaya = orders.reduce((sum, order) => sum + (Number(order.total) || 0), 0);
 
   return (
     <div>
       <div className="page-header">
         <div>
           <h1>Lalamove & Deliveree</h1>
-          <p>Catat pemakaian kurir dan biaya yang benar-benar keluar dari nota order.</p>
+          <p>Catat order kurir dari sales, lampirkan foto bukti, lalu finance menyetujui biayanya.</p>
         </div>
         <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap' }}>
           <button type="button" className="btn btn-secondary" onClick={() => runExport(printCourierOrders)}>
@@ -216,6 +216,15 @@ const CourierOrders = () => {
               ))}
             </select>
           </div>
+          <div className="form-group" style={{ marginBottom: 0, flex: '1 1 160px' }}>
+            <label className="form-label">Approval</label>
+            <select className="form-input" value={filterFinance} onChange={(e) => setFilterFinance(e.target.value)}>
+              <option value="">Semua</option>
+              <option value="pending">Menunggu</option>
+              <option value="approved">Disetujui</option>
+              <option value="rejected">Ditolak</option>
+            </select>
+          </div>
           <div className="form-group" style={{ marginBottom: 0, flex: '1 1 220px' }}>
             <label className="form-label">Customer</label>
             <CustomerSearchSelect
@@ -239,14 +248,11 @@ const CourierOrders = () => {
                   <th>Pemesan</th>
                   <th>Customer</th>
                   <th>Nomor SO</th>
-                  <th>Kode Entity</th>
-                  <th>Barang</th>
                   <th>Nomor order</th>
                   <th>Plat nomor</th>
                   <th>Supir</th>
-                  <th style={{ textAlign: 'right' }}>Ongkir</th>
-                  <th style={{ textAlign: 'right' }}>Tol</th>
                   <th style={{ textAlign: 'right' }}>Total</th>
+                  <th>Approval</th>
                   <CrudActionsHeader canWrite={canWrite} />
                 </tr>
               </thead>
@@ -269,24 +275,15 @@ const CourierOrders = () => {
                         <div key={`so-${stop.id ?? 'row'}-${index}`}>{stop.so_number || '—'}</div>
                       ))}
                     </td>
-                    <td>
-                      {orderStops(order).map((stop, index) => (
-                        <div key={`entity-${stop.id ?? 'row'}-${index}`}>{stop.entity_code || '—'}</div>
-                      ))}
-                    </td>
-                    <td>
-                      {orderStops(order).map((stop, index) => (
-                        <div key={`item-${stop.id ?? 'row'}-${index}`} style={{ whiteSpace: 'pre-line' }}>
-                          {stopItemsLabel(stop)}
-                        </div>
-                      ))}
-                    </td>
                     <td>{order.external_order_no || '—'}</td>
                     <td>{order.vehicle_plate || '—'}</td>
                     <td>{order.driver_name || '—'}</td>
-                    <td style={{ textAlign: 'right' }}>{formatRp(order.ongkir)}</td>
-                    <td style={{ textAlign: 'right' }}>{formatRp(order.toll)}</td>
-                    <td style={{ textAlign: 'right', fontWeight: 600 }}>{formatRp(order.total)}</td>
+                    <td style={{ textAlign: 'right', fontWeight: 600, whiteSpace: 'nowrap' }}>{formatRp(order.total)}</td>
+                    <td>
+                      <span className={financeBadge(order.finance_status).className}>
+                        {financeBadge(order.finance_status).label}
+                      </span>
+                    </td>
                     <CrudActionsCell canWrite={canWrite}>
                       <button
                         type="button"
@@ -309,7 +306,7 @@ const CourierOrders = () => {
                 ))}
                 {orders.length === 0 && (
                   <tr>
-                    <td colSpan={canWrite ? 15 : 14} style={{ textAlign: 'center', opacity: 0.6, padding: '1.5rem' }}>
+                    <td colSpan={canWrite ? 12 : 11} style={{ textAlign: 'center', opacity: 0.6, padding: '1.5rem' }}>
                       Belum ada order
                     </td>
                   </tr>
@@ -318,10 +315,9 @@ const CourierOrders = () => {
               {orders.length > 0 && (
                 <tfoot>
                   <tr style={{ background: 'var(--bg-secondary)', fontWeight: 700 }}>
-                    <td colSpan={11}>Total ({orders.length} order)</td>
-                    <td style={{ textAlign: 'right' }}>{formatRp(totals.ongkir)}</td>
-                    <td style={{ textAlign: 'right' }}>{formatRp(totals.toll)}</td>
-                    <td style={{ textAlign: 'right' }}>{formatRp(totals.total)}</td>
+                    <td colSpan={9}>Total ({orders.length} order)</td>
+                    <td style={{ textAlign: 'right', whiteSpace: 'nowrap' }}>{formatRp(totalBiaya)}</td>
+                    <td />
                     {canWrite && <td />}
                   </tr>
                 </tfoot>

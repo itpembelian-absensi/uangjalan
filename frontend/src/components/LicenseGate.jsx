@@ -62,7 +62,7 @@ export default function LicenseGate({ children }) {
     );
   }
 
-  if (!status?.ok) {
+  if (!status?.ok && status?.enforced !== false) {
     return (
       <LicenseContext.Provider value={value}>
         <LicenseActivate status={status} onActivated={setStatus} />

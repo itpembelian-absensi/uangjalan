@@ -1120,6 +1120,21 @@ class CourierOrderCreate(BaseModel):
     remarks: str | None = None
 
 
+class CourierOrderPhotoOut(BaseModel):
+    id: int
+    category: str
+    category_label: str
+    caption: str | None = None
+    original_name: str
+    content_type: str
+    size_bytes: int
+    created_at: datetime
+
+
+class CourierFinanceDecision(BaseModel):
+    note: str | None = None
+
+
 class CourierOrderOut(BaseModel):
     id: int
     order_no: str
@@ -1138,6 +1153,12 @@ class CourierOrderOut(BaseModel):
     toll: float
     total: float
     remarks: str | None = None
+    finance_status: str = "pending"
+    finance_note: str | None = None
+    finance_reviewed_at: datetime | None = None
+    finance_reviewed_by_name: str | None = None
+    photos: list[CourierOrderPhotoOut] = Field(default_factory=list)
+    photo_count: int = 0
     created_at: datetime
 
 

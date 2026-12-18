@@ -17,7 +17,15 @@ const HEADERS = [
   'Ongkir',
   'Tol',
   'Total',
+  'Approval',
+  'Jumlah foto',
 ];
+
+function financeText(order) {
+  if (order.finance_status === 'approved') return 'Disetujui';
+  if (order.finance_status === 'rejected') return 'Ditolak';
+  return 'Menunggu';
+}
 
 function orderStops(order) {
   if (order.stops?.length) {
@@ -85,6 +93,7 @@ function filterLine(filters) {
     `Penyedia: ${filters.providerName || 'Semua'}`,
     `Pemesan: ${filters.bookedByLabel || 'Semua'}`,
   ];
+  if (filters.financeLabel) parts.push(`Approval: ${filters.financeLabel}`);
   if (filters.customerLabel) parts.push(`Customer: ${filters.customerLabel}`);
   return parts.join(' | ');
 }
@@ -146,12 +155,16 @@ export function exportCourierOrdersPdf(orders, filters) {
       formatRp(order.ongkir),
       formatRp(order.toll),
       formatRp(order.total),
+      financeText(order),
+      String(order.photo_count || 0),
     ]),
     foot: [[
       { content: `Total (${orders.length} order)`, colSpan: 11 },
       formatRp(totals.ongkir),
       formatRp(totals.toll),
       formatRp(totals.total),
+      '',
+      '',
     ]],
     columnStyles: {
       11: { halign: 'right' },
@@ -186,6 +199,8 @@ export function exportCourierOrdersExcel(orders, filters) {
       Number(order.ongkir) || 0,
       Number(order.toll) || 0,
       Number(order.total) || 0,
+      financeText(order),
+      order.photo_count || 0,
     ]),
     [
       `Total (${orders.length} order)`,
@@ -202,6 +217,8 @@ export function exportCourierOrdersExcel(orders, filters) {
       totals.ongkir,
       totals.toll,
       totals.total,
+      '',
+      '',
     ],
   ];
 
@@ -221,6 +238,8 @@ export function exportCourierOrdersExcel(orders, filters) {
     { wch: 14 },
     { wch: 14 },
     { wch: 14 },
+    { wch: 14 },
+    { wch: 12 },
   ];
   const workbook = XLSX.utils.book_new();
   XLSX.utils.book_append_sheet(workbook, sheet, 'Pengiriman Kurir');
@@ -250,6 +269,8 @@ export function printCourierOrders(orders, filters) {
       <td class="right">${escapeHtml(formatRp(order.ongkir))}</td>
       <td class="right">${escapeHtml(formatRp(order.toll))}</td>
       <td class="right">${escapeHtml(formatRp(order.total))}</td>
+      <td>${escapeHtml(financeText(order))}</td>
+      <td class="right">${escapeHtml(order.photo_count || 0)}</td>
     </tr>
   `).join('');
 
@@ -279,6 +300,8 @@ export function printCourierOrders(orders, filters) {
           <td class="right">${escapeHtml(formatRp(totals.ongkir))}</td>
           <td class="right">${escapeHtml(formatRp(totals.toll))}</td>
           <td class="right">${escapeHtml(formatRp(totals.total))}</td>
+          <td></td>
+          <td></td>
         </tr>
       </tfoot>
     </table>

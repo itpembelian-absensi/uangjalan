@@ -154,6 +154,17 @@ p {
   border: 1px solid #bbf7d0;
 }
 
+.badge-finance-rejected {
+  display: inline-block;
+  padding: 0.15rem 0.45rem;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: #991b1b;
+  background: #fee2e2;
+  border: 1px solid #fecaca;
+}
+
 .badge-finance-pending {
   display: inline-block;
   padding: 0.15rem 0.45rem;

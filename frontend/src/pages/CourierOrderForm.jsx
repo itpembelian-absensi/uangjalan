@@ -1,10 +1,25 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { Link, useNavigate, useParams } from 'react-router-dom';
+import { Link, useLocation, useNavigate, useParams } from 'react-router-dom';
 import { ArrowLeft, ChevronDown, ChevronUp, Plus, Trash2 } from 'lucide-react';
 import GlassCard from '../components/GlassCard';
 import CustomerSearchSelect from '../components/CustomerSearchSelect';
+import CourierOrderProofs, { uploadCourierPhotos } from '../components/CourierOrderProofs';
 import { apiFetch } from '../api';
+import { useAuth } from '../auth/AuthContext';
 import { useCrudWrite } from '../components/CrudWriteAccess';
+
+const FINANCE_STATUS = {
+  pending: { label: 'Menunggu finance', className: 'badge-finance-pending' },
+  approved: { label: 'Disetujui finance', className: 'badge-finance-paid' },
+  rejected: { label: 'Ditolak finance', className: 'badge-finance-rejected' },
+};
+
+function formatWhen(value) {
+  if (!value) return '';
+  const date = new Date(value);
+  if (Number.isNaN(date.getTime())) return '';
+  return date.toLocaleString('id-ID');
+}
 
 const BOOKED_BY = [
   { id: 'company', label: 'Perusahaan' },
@@ -146,19 +161,106 @@ function validateStops(stops) {
   return '';
 }
 
+function FinancePanel({
+  isEdit,
+  status,
+  meta,
+  locked,
+  canApprove,
+  note,
+  onNote,
+  deciding,
+  onDecide,
+}) {
+  const badge = FINANCE_STATUS[status] || FINANCE_STATUS.pending;
+  const reviewed = meta?.finance_reviewed_at
+    ? `${formatWhen(meta.finance_reviewed_at)}${meta.finance_reviewed_by_name ? ` oleh ${meta.finance_reviewed_by_name}` : ''}`
+    : '';
+  return (
+    <div style={{ marginBottom: '1rem', padding: '0.85rem 1rem', borderRadius: '10px', border: '1px solid #e2e8f0', background: '#f8fafc' }}>
+      <span className={badge.className}>{badge.label}</span>
+      {reviewed && status !== 'pending' && (
+        <div style={{ marginTop: '0.35rem', fontSize: '0.85rem', color: 'var(--text-secondary)' }}>{reviewed}</div>
+      )}
+      {meta?.finance_note && (
+        <p style={{ margin: '0.6rem 0 0', fontSize: '0.9rem' }}>Catatan finance: {meta.finance_note}</p>
+      )}
+      {locked && (
+        <p style={{ margin: '0.6rem 0 0', fontSize: '0.85rem', color: 'var(--text-secondary)' }}>
+          Order sudah disetujui. Hubungi finance jika perlu koreksi.
+        </p>
+      )}
+      {status === 'rejected' && !canApprove && (
+        <p style={{ margin: '0.6rem 0 0', fontSize: '0.85rem', color: 'var(--text-secondary)' }}>
+          Perbaiki data atau foto, lalu simpan untuk mengajukan ulang ke finance.
+        </p>
+      )}
+      {!isEdit && (
+        <p style={{ margin: '0.6rem 0 0', fontSize: '0.85rem', color: 'var(--text-secondary)' }}>
+          Setelah disimpan, order menunggu persetujuan finance. Lampirkan foto bukti.
+        </p>
+      )}
+      {isEdit && canApprove && status !== 'approved' && (
+        <div style={{ marginTop: '0.75rem' }}>
+          <label className="form-label">Catatan finance</label>
+          <textarea
+            className="form-input"
+            rows={2}
+            value={note}
+            onChange={(e) => onNote(e.target.value)}
+            placeholder="Opsional saat menyetujui. Wajib diisi saat menolak."
+          />
+          <div style={{ display: 'flex', gap: '0.5rem', justifyContent: 'flex-end', marginTop: '0.5rem' }}>
+            <button type="button" className="btn btn-danger" disabled={deciding} onClick={() => onDecide('reject')}>
+              Tolak
+            </button>
+            <button type="button" className="btn btn-primary" disabled={deciding} onClick={() => onDecide('approve')}>
+              {deciding ? 'Memproses...' : 'Setujui'}
+            </button>
+          </div>
+        </div>
+      )}
+      {isEdit && canApprove && status === 'approved' && (
+        <div style={{ marginTop: '0.75rem', display: 'flex', justifyContent: 'flex-end' }}>
+          <button
+            type="button"
+            className="btn btn-secondary btn-finance-unapprove"
+            disabled={deciding}
+            onClick={() => onDecide('reopen')}
+          >
+            Batalkan persetujuan
+          </button>
+        </div>
+      )}
+    </div>
+  );
+}
+
 const CourierOrderForm = () => {
   const { orderId } = useParams();
   const navigate = useNavigate();
+  const location = useLocation();
+  const { user } = useAuth();
   const canWrite = useCrudWrite();
+  const canApprove = user?.role === 'finance' || user?.role === 'admin';
   const isEdit = Boolean(orderId);
   const today = useMemo(() => localToday(), []);
   const [customers, setCustomers] = useState([]);
   const [providers, setProviders] = useState([]);
   const [form, setForm] = useState({ ...emptyForm, date: today });
+  const [orderMeta, setOrderMeta] = useState(null);
+  const [photos, setPhotos] = useState([]);
+  const [pendingPhotos, setPendingPhotos] = useState([]);
+  const [financeNote, setFinanceNote] = useState('');
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(isEdit);
   const [saving, setSaving] = useState(false);
+  const [uploading, setUploading] = useState(false);
+  const [deciding, setDeciding] = useState(false);
   const soInputRefs = useRef([]);
+  const financeStatus = orderMeta?.finance_status || 'pending';
+  const locked = financeStatus === 'approved' && !canApprove;
+  const editable = canWrite && !locked;
 
   useEffect(() => {
     let cancelled = false;
@@ -173,6 +275,8 @@ const CourierOrderForm = () => {
         setProviders(providerRows);
         if (order) {
           setForm(formFromOrder(order));
+          setOrderMeta(order);
+          setPhotos(order.photos || []);
         } else {
           const firstActive = providerRows.find((item) => item.is_active !== false);
           setForm((current) => ({
@@ -193,6 +297,30 @@ const CourierOrderForm = () => {
       cancelled = true;
     };
   }, [isEdit, orderId, today]);
+
+  useEffect(() => {
+    if (location.state?.error) setError(location.state.error);
+  }, [location.state]);
+
+  const pendingRef = useRef(pendingPhotos);
+  pendingRef.current = pendingPhotos;
+  useEffect(() => () => {
+    pendingRef.current.forEach((item) => URL.revokeObjectURL(item.preview));
+  }, []);
+
+  const applyOrder = (order) => {
+    setOrderMeta(order);
+    setPhotos(order.photos || []);
+  };
+
+  const uploadPending = async (targetId) => {
+    if (!pendingPhotos.length) return null;
+    const latest = await uploadCourierPhotos(targetId, pendingPhotos);
+    pendingPhotos.forEach((item) => URL.revokeObjectURL(item.preview));
+    setPendingPhotos([]);
+    if (latest) applyOrder(latest);
+    return latest;
+  };
 
   const customerBooks = form.booked_by === 'customer';
   const total = customerBooks ? 0 : parseAmount(form.ongkir) + parseAmount(form.toll);
@@ -253,6 +381,7 @@ const CourierOrderForm = () => {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    if (!editable) return;
     if (!form.provider_id) {
       setError('Pilih penyedia. Tambahkan dulu di Master Penyedia jika daftarnya kosong.');
       return;
@@ -265,11 +394,21 @@ const CourierOrderForm = () => {
     setSaving(true);
     setError('');
     try {
-      await apiFetch(isEdit ? `/api/courier-orders/${orderId}` : '/api/courier-orders', {
+      const saved = await apiFetch(isEdit ? `/api/courier-orders/${orderId}` : '/api/courier-orders', {
         method: isEdit ? 'PUT' : 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(toPayload(form)),
       });
+      if (pendingPhotos.length) {
+        try {
+          await uploadCourierPhotos(saved.id, pendingPhotos);
+        } catch (err) {
+          navigate(`/courier-orders/${saved.id}/edit`, {
+            state: { error: `Order tersimpan, tetapi foto gagal diunggah: ${err.message}` },
+          });
+          return;
+        }
+      }
       navigate('/courier-orders');
     } catch (err) {
       setError(err.message);
@@ -278,12 +417,70 @@ const CourierOrderForm = () => {
     }
   };
 
+  const handleUploadNow = async () => {
+    if (!orderId || !pendingPhotos.length) return;
+    setUploading(true);
+    setError('');
+    try {
+      await uploadPending(orderId);
+    } catch (err) {
+      setError(err.message);
+    } finally {
+      setUploading(false);
+    }
+  };
+
+  const handleDeletePhoto = async (photo) => {
+    if (!orderId) return;
+    if (!window.confirm('Hapus foto bukti ini?')) return;
+    setError('');
+    try {
+      const updated = await apiFetch(`/api/courier-orders/${orderId}/photos/${photo.id}`, { method: 'DELETE' });
+      applyOrder(updated);
+    } catch (err) {
+      setError(err.message);
+    }
+  };
+
+  const decide = async (action) => {
+    if (!orderId) return;
+    if (action === 'reject' && financeNote.trim().length < 3) {
+      setError('Isi alasan penolakan, minimal 3 karakter.');
+      return;
+    }
+    setDeciding(true);
+    setError('');
+    try {
+      let currentPhotos = photos;
+      if (pendingPhotos.length) {
+        const latest = await uploadPending(orderId);
+        currentPhotos = latest?.photos || [];
+      }
+      if (action === 'approve' && currentPhotos.length === 0) {
+        setError('Unggah minimal satu foto bukti sebelum disetujui.');
+        return;
+      }
+      const updated = await apiFetch(`/api/courier-orders/${orderId}/finance-${action}`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ note: financeNote.trim() || null }),
+      });
+      applyOrder(updated);
+      setForm(formFromOrder(updated));
+      setFinanceNote('');
+    } catch (err) {
+      setError(err.message);
+    } finally {
+      setDeciding(false);
+    }
+  };
+
   return (
     <div>
       <div className="page-header">
         <div>
           <h1>{isEdit ? 'Ubah order kurir' : 'Input order kurir'}</h1>
-          <p>Satu pengiriman bisa untuk beberapa customer. Setiap customer punya nomor SO. Ongkir dan tol tetap dari nota, tanpa biaya lain.</p>
+          <p>Satu pengiriman bisa untuk beberapa customer. Lampirkan foto bukti, lalu finance menyetujui biaya yang diajukan sales.</p>
         </div>
         <Link to="/courier-orders" className="btn btn-secondary" style={{ textDecoration: 'none' }}>
           <ArrowLeft size={18} /> Kembali
@@ -301,6 +498,17 @@ const CourierOrderForm = () => {
           <p style={{ margin: 0, color: 'var(--text-secondary)' }}>Memuat data...</p>
         ) : (
           <form onSubmit={handleSubmit}>
+            <FinancePanel
+              isEdit={isEdit}
+              status={financeStatus}
+              meta={orderMeta}
+              locked={locked}
+              canApprove={canApprove}
+              note={financeNote}
+              onNote={setFinanceNote}
+              deciding={deciding}
+              onDecide={decide}
+            />
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: '0 1.25rem' }}>
               <div className="form-group">
                 <label className="form-label">Tanggal</label>
@@ -309,6 +517,7 @@ const CourierOrderForm = () => {
                   className="form-input"
                   value={form.date}
                   onChange={(e) => setForm({ ...form, date: e.target.value })}
+                  disabled={!editable}
                   required
                 />
               </div>
@@ -318,6 +527,7 @@ const CourierOrderForm = () => {
                   className="form-input"
                   value={form.provider_id}
                   onChange={(e) => setForm({ ...form, provider_id: e.target.value })}
+                  disabled={!editable}
                   required
                 >
                   <option value="">Pilih penyedia</option>
@@ -333,6 +543,7 @@ const CourierOrderForm = () => {
                 <select
                   className="form-input"
                   value={form.booked_by}
+                  disabled={!editable}
                   onChange={(e) => setForm({
                     ...form,
                     booked_by: e.target.value,
@@ -352,6 +563,7 @@ const CourierOrderForm = () => {
                   className="form-input"
                   placeholder="Nomor di aplikasi penyedia"
                   value={form.external_order_no}
+                  disabled={!editable}
                   onChange={(e) => setForm({ ...form, external_order_no: e.target.value })}
                 />
               </div>
@@ -362,6 +574,7 @@ const CourierOrderForm = () => {
                   className="form-input"
                   placeholder="B 1234 ABC"
                   value={form.vehicle_plate}
+                  disabled={!editable}
                   onChange={(e) => setForm({ ...form, vehicle_plate: e.target.value.toUpperCase() })}
                 />
               </div>
@@ -372,6 +585,7 @@ const CourierOrderForm = () => {
                   className="form-input"
                   placeholder="Nama supir dari nota"
                   value={form.driver_name}
+                  disabled={!editable}
                   onChange={(e) => setForm({ ...form, driver_name: e.target.value })}
                 />
               </div>
@@ -384,7 +598,7 @@ const CourierOrderForm = () => {
                   className="form-input"
                   placeholder="0"
                   value={customerBooks ? '' : form.ongkir}
-                  disabled={customerBooks}
+                  disabled={!editable || customerBooks}
                   onChange={(e) => setForm({ ...form, ongkir: e.target.value })}
                 />
               </div>
@@ -397,7 +611,7 @@ const CourierOrderForm = () => {
                   className="form-input"
                   placeholder="0"
                   value={customerBooks ? '' : form.toll}
-                  disabled={customerBooks}
+                  disabled={!editable || customerBooks}
                   onChange={(e) => setForm({ ...form, toll: e.target.value })}
                 />
               </div>
@@ -407,6 +621,7 @@ const CourierOrderForm = () => {
                   type="text"
                   className="form-input"
                   value={form.remarks}
+                  disabled={!editable}
                   onChange={(e) => setForm({ ...form, remarks: e.target.value })}
                 />
               </div>
@@ -415,7 +630,7 @@ const CourierOrderForm = () => {
             <div style={{ marginTop: '0.5rem' }}>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.75rem' }}>
                 <h4 style={{ margin: 0, fontSize: '0.95rem' }}>Customer tujuan</h4>
-                {canWrite && (
+                {editable && (
                   <button type="button" className="btn btn-secondary" onClick={addStop} style={{ fontSize: '0.85rem' }}>
                     <Plus size={16} /> Customer
                   </button>
@@ -429,7 +644,7 @@ const CourierOrderForm = () => {
                       <th>Customer</th>
                       <th>Nomor SO</th>
                       <th>Kode Entity</th>
-                      {canWrite && <th style={{ width: '120px' }}></th>}
+                      {editable && <th style={{ width: '120px' }}></th>}
                     </tr>
                   </thead>
                   <tbody>
@@ -443,7 +658,7 @@ const CourierOrderForm = () => {
                             value={stop.customer_id}
                             onChange={(customerId) => updateStop(index, { customer_id: customerId })}
                             onAfterSelect={() => soInputRefs.current[index]?.focus()}
-                            disabled={!canWrite || customers.length === 0}
+                            disabled={!editable || customers.length === 0}
                             placeholder="Pilih customer"
                             codeOnly
                             showNameBelow
@@ -459,7 +674,7 @@ const CourierOrderForm = () => {
                             className="form-input"
                             placeholder="Nomor SO"
                             value={stop.so_number}
-                            disabled={!canWrite}
+                            disabled={!editable}
                             onChange={(e) => updateStop(index, { so_number: e.target.value })}
                           />
                         </td>
@@ -470,11 +685,11 @@ const CourierOrderForm = () => {
                             placeholder="Kode Entity"
                             maxLength={64}
                             value={stop.entity_code || ''}
-                            disabled={!canWrite}
+                            disabled={!editable}
                             onChange={(e) => updateStop(index, { entity_code: e.target.value })}
                           />
                         </td>
-                        {canWrite && (
+                        {editable && (
                           <td>
                             <div style={{ display: 'flex', gap: '0.25rem' }}>
                               <button
@@ -513,11 +728,11 @@ const CourierOrderForm = () => {
                         )}
                       </tr>
                       <tr className="route-stop-lines-row">
-                        <td colSpan={canWrite ? 4 : 3}>
+                        <td colSpan={editable ? 4 : 3}>
                           <div className="route-stop-lines">
                             <div className="route-stop-lines-header">
                               <span>Barang yang dikirim</span>
-                              {canWrite && (
+                              {editable && (
                                 <button
                                   type="button"
                                   className="btn btn-secondary"
@@ -533,7 +748,7 @@ const CourierOrderForm = () => {
                                 <tr>
                                   <th>Nama Barang</th>
                                   <th style={{ width: '120px' }}>Qty</th>
-                                  {canWrite && <th style={{ width: '40px' }}></th>}
+                                  {editable && <th style={{ width: '40px' }}></th>}
                                 </tr>
                               </thead>
                               <tbody>
@@ -546,7 +761,7 @@ const CourierOrderForm = () => {
                                         placeholder="Nama barang"
                                         style={{ padding: '0.35rem 0.5rem', width: '100%' }}
                                         value={line.item_name || ''}
-                                        disabled={!canWrite}
+                                        disabled={!editable}
                                         onChange={(e) => updateStopLine(index, lineIndex, { item_name: e.target.value })}
                                       />
                                     </td>
@@ -559,11 +774,11 @@ const CourierOrderForm = () => {
                                         placeholder="Qty"
                                         style={{ padding: '0.35rem 0.5rem', width: '100%' }}
                                         value={line.quantity ?? ''}
-                                        disabled={!canWrite}
+                                        disabled={!editable}
                                         onChange={(e) => updateStopLine(index, lineIndex, { quantity: e.target.value })}
                                       />
                                     </td>
-                                    {canWrite && (
+                                    {editable && (
                                       <td>
                                         {(stop.items || []).length > 1 && (
                                           <button
@@ -592,6 +807,25 @@ const CourierOrderForm = () => {
               </div>
             </div>
 
+            <CourierOrderProofs
+              orderId={orderId}
+              photos={photos}
+              pending={pendingPhotos}
+              editable={editable}
+              uploading={uploading}
+              showUploadNow={isEdit}
+              onAdd={(items) => setPendingPhotos((current) => [...current, ...items])}
+              onRemovePending={(key) => {
+                setPendingPhotos((current) => {
+                  const target = current.find((item) => item.key === key);
+                  if (target) URL.revokeObjectURL(target.preview);
+                  return current.filter((item) => item.key !== key);
+                });
+              }}
+              onDeleteSaved={handleDeletePhoto}
+              onUploadNow={handleUploadNow}
+            />
+
             <p style={{ fontSize: '0.9rem', color: 'var(--text-secondary)', marginTop: '1rem' }}>
               {customerBooks
                 ? 'Customer yang memesan: ongkir dan tol tetap 0, tidak masuk biaya perusahaan.'
@@ -601,7 +835,7 @@ const CourierOrderForm = () => {
               <Link to="/courier-orders" className="btn btn-secondary" style={{ textDecoration: 'none' }}>
                 Batal
               </Link>
-              {canWrite && (
+              {editable && (
                 <button type="submit" className="btn btn-primary" disabled={saving}>
                   {saving ? 'Menyimpan...' : isEdit ? 'Simpan perubahan' : 'Simpan order'}
                 </button>

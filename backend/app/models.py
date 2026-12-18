@@ -628,22 +628,39 @@ class CourierOrder(Base):
     ongkir: Mapped[float] = mapped_column(Numeric(14, 2), nullable=False, server_default="0")
     toll: Mapped[float] = mapped_column(Numeric(14, 2), nullable=False, server_default="0")
     remarks: Mapped[str | None] = mapped_column(Text, nullable=True)
+    finance_status: Mapped[str] = mapped_column(
+        String(20), nullable=False, server_default="pending"
+    )
+    finance_note: Mapped[str | None] = mapped_column(Text, nullable=True)
+    finance_reviewed_at: Mapped[datetime | None] = mapped_column(
+        DateTime(timezone=True), nullable=True
+    )
+    finance_reviewed_by: Mapped[int | None] = mapped_column(
+        ForeignKey("users.id", ondelete="SET NULL"), nullable=True
+    )
     created_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True), server_default=func.now(), nullable=False
     )
 
     customer: Mapped[Customer] = relationship()
     provider: Mapped[CourierProvider] = relationship()
+    finance_reviewer: Mapped["User | None"] = relationship(foreign_keys=[finance_reviewed_by])
     stops: Mapped[list["CourierOrderStop"]] = relationship(
         back_populates="order",
         cascade="all, delete-orphan",
         order_by="CourierOrderStop.sort_order",
+    )
+    photos: Mapped[list["CourierOrderPhoto"]] = relationship(
+        back_populates="order",
+        cascade="all, delete-orphan",
+        order_by="CourierOrderPhoto.created_at",
     )
 
     __table_args__ = (
         Index("idx_courier_orders_date", "date"),
         Index("idx_courier_orders_provider", "provider_id"),
         Index("idx_courier_orders_customer", "customer_id"),
+        Index("idx_courier_orders_finance_status", "finance_status"),
     )
 
 
@@ -704,4 +721,31 @@ class CourierOrderStopLine(Base):
     stop: Mapped[CourierOrderStop] = relationship(back_populates="lines")
 
     __table_args__ = (Index("idx_courier_order_stop_lines_stop", "stop_id"),)
+
+
+class CourierOrderPhoto(Base):
+    """Foto bukti pada order kurir: nota order, bayar, barang, atau dokumen lain."""
+
+    __tablename__ = "courier_order_photos"
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    order_id: Mapped[int] = mapped_column(
+        ForeignKey("courier_orders.id", ondelete="CASCADE"), nullable=False
+    )
+    category: Mapped[str] = mapped_column(String(32), nullable=False, server_default="lain_lain")
+    caption: Mapped[str | None] = mapped_column(Text, nullable=True)
+    original_name: Mapped[str] = mapped_column(Text, nullable=False)
+    stored_name: Mapped[str] = mapped_column(Text, nullable=False)
+    content_type: Mapped[str] = mapped_column(String(64), nullable=False)
+    size_bytes: Mapped[int] = mapped_column(Integer, nullable=False)
+    uploaded_by: Mapped[int | None] = mapped_column(
+        ForeignKey("users.id", ondelete="SET NULL"), nullable=True
+    )
+    created_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), server_default=func.now(), nullable=False
+    )
+
+    order: Mapped[CourierOrder] = relationship(back_populates="photos")
+
+    __table_args__ = (Index("idx_courier_order_photos_order", "order_id"),)
 

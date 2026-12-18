@@ -1,13 +1,26 @@
 from __future__ import annotations
 
-from datetime import date
+from datetime import date, datetime, timezone
 
-from fastapi import APIRouter, Depends, HTTPException, Query
+from fastapi import APIRouter, Depends, File, Form, HTTPException, Query, UploadFile
+from fastapi.responses import FileResponse
 from sqlalchemy import func, or_, select
 from sqlalchemy.exc import SQLAlchemyError
 from sqlalchemy.orm import Session, selectinload
 
 from app.auth import require_api_access, require_permission
+from app.courier_proofs import (
+    MAX_PHOTOS,
+    PHOTO_LABELS,
+    ProofError,
+    clean_caption,
+    delete_photo_file,
+    proof_path,
+    remove_order_proofs,
+    status_after_edit,
+    store_image,
+    validate_category,
+)
 from app.courier_service import (
     assert_customer_exists,
     assert_provider_assignable,
@@ -22,11 +35,21 @@ from app.courier_service import (
     suggest_provider_code,
 )
 from app.db import get_db
-from app.models import CourierOrder, CourierOrderStop, CourierOrderStopLine, CourierProvider
+from app.models import (
+    CourierOrder,
+    CourierOrderPhoto,
+    CourierOrderStop,
+    CourierOrderStopLine,
+    CourierProvider,
+    User,
+)
+from app.roles import Role
 from app.schemas import (
+    CourierFinanceDecision,
     CourierOrderCreate,
     CourierOrderLineOut,
     CourierOrderOut,
+    CourierOrderPhotoOut,
     CourierOrderStopOut,
     CourierProviderCreate,
     CourierProviderOut,
@@ -36,16 +59,25 @@ from app.schemas import (
 router = APIRouter(prefix="/api", dependencies=[Depends(require_api_access)])
 
 
+_FINANCE_ROLES = {Role.ADMIN.value, Role.FINANCE.value}
+
+_ORDER_LOAD = (
+    selectinload(CourierOrder.customer),
+    selectinload(CourierOrder.provider),
+    selectinload(CourierOrder.finance_reviewer),
+    selectinload(CourierOrder.photos),
+    selectinload(CourierOrder.stops).selectinload(CourierOrderStop.customer),
+    selectinload(CourierOrder.stops).selectinload(CourierOrderStop.lines),
+)
+
+
+def _is_finance(user: User) -> bool:
+    return user.role in _FINANCE_ROLES
+
+
 def _load_order(db: Session, order_id: int) -> CourierOrder | None:
     return db.scalar(
-        select(CourierOrder)
-        .options(
-            selectinload(CourierOrder.customer),
-            selectinload(CourierOrder.provider),
-            selectinload(CourierOrder.stops).selectinload(CourierOrderStop.customer),
-            selectinload(CourierOrder.stops).selectinload(CourierOrderStop.lines),
-        )
-        .where(CourierOrder.id == order_id)
+        select(CourierOrder).options(*_ORDER_LOAD).where(CourierOrder.id == order_id)
     )
 
 
@@ -77,10 +109,29 @@ def _serialize_stops(obj: CourierOrder) -> list[CourierOrderStopOut]:
     return rows
 
 
+def _serialize_photos(obj: CourierOrder) -> list[CourierOrderPhotoOut]:
+    photos = sorted(obj.photos or [], key=lambda photo: (photo.created_at, photo.id))
+    return [
+        CourierOrderPhotoOut(
+            id=photo.id,
+            category=photo.category,
+            category_label=PHOTO_LABELS.get(photo.category, photo.category),
+            caption=photo.caption,
+            original_name=photo.original_name,
+            content_type=photo.content_type,
+            size_bytes=photo.size_bytes,
+            created_at=photo.created_at,
+        )
+        for photo in photos
+    ]
+
+
 def _serialize(obj: CourierOrder) -> CourierOrderOut:
     customer = obj.customer
     provider = obj.provider
+    reviewer = obj.finance_reviewer
     stops = _serialize_stops(obj)
+    photos = _serialize_photos(obj)
     first = stops[0] if stops else None
     ongkir = float(obj.ongkir or 0)
     toll = float(obj.toll or 0)
@@ -102,6 +153,12 @@ def _serialize(obj: CourierOrder) -> CourierOrderOut:
         toll=toll,
         total=round(ongkir + toll, 2),
         remarks=obj.remarks,
+        finance_status=obj.finance_status or "pending",
+        finance_note=obj.finance_note,
+        finance_reviewed_at=obj.finance_reviewed_at,
+        finance_reviewed_by_name=reviewer.full_name if reviewer else None,
+        photos=photos,
+        photo_count=len(photos),
         created_at=obj.created_at,
     )
 
@@ -112,13 +169,9 @@ def _filtered_query(
     provider_id: int | None,
     booked_by: str | None,
     customer_id: int | None,
+    finance_status: str | None,
 ):
-    stmt = select(CourierOrder).options(
-        selectinload(CourierOrder.customer),
-        selectinload(CourierOrder.provider),
-        selectinload(CourierOrder.stops).selectinload(CourierOrderStop.customer),
-        selectinload(CourierOrder.stops).selectinload(CourierOrderStop.lines),
-    )
+    stmt = select(CourierOrder).options(*_ORDER_LOAD)
     if date_from is not None:
         stmt = stmt.where(CourierOrder.date >= date_from)
     if date_to is not None:
@@ -127,6 +180,8 @@ def _filtered_query(
         stmt = stmt.where(CourierOrder.provider_id == provider_id)
     if booked_by:
         stmt = stmt.where(CourierOrder.booked_by == booked_by)
+    if finance_status:
+        stmt = stmt.where(CourierOrder.finance_status == finance_status)
     if customer_id is not None:
         stmt = stmt.where(
             or_(
@@ -135,6 +190,38 @@ def _filtered_query(
             )
         )
     return stmt.order_by(CourierOrder.date.desc(), CourierOrder.id.desc())
+
+
+def _assert_sales_can_change(obj: CourierOrder, user: User) -> None:
+    if obj.finance_status == "approved" and not _is_finance(user):
+        raise HTTPException(
+            status_code=403,
+            detail="Order sudah disetujui finance dan tidak bisa diubah. Minta finance membatalkan persetujuan jika perlu koreksi.",
+        )
+
+
+def _require_finance(user: User) -> None:
+    if not _is_finance(user):
+        raise HTTPException(
+            status_code=403,
+            detail="Hanya Finance atau Admin yang dapat meninjau order kurir.",
+        )
+
+
+def _clean_finance_note(note: str | None, *, required: bool) -> str | None:
+    text = (note or "").strip()
+    if required and len(text) < 3:
+        raise HTTPException(status_code=400, detail="Isi alasan penolakan, minimal 3 karakter.")
+    if len(text) > 500:
+        raise HTTPException(status_code=400, detail="Catatan finance maksimal 500 karakter.")
+    return text or None
+
+
+def _mark_reviewed(obj: CourierOrder, user: User, status: str, note: str | None) -> None:
+    obj.finance_status = status
+    obj.finance_note = note
+    obj.finance_reviewed_at = datetime.now(timezone.utc)
+    obj.finance_reviewed_by = user.id
 
 
 def _stop_rows(payload: CourierOrderCreate) -> list[tuple]:
@@ -217,11 +304,12 @@ def list_courier_orders(
     date_to: date | None = None,
     provider_id: int | None = None,
     booked_by: str | None = Query(default=None, pattern=r"^(company|customer)$"),
+    finance_status: str | None = Query(default=None, pattern=r"^(pending|approved|rejected)$"),
     customer_id: int | None = None,
     db: Session = Depends(get_db),
 ):
     rows = db.scalars(
-        _filtered_query(date_from, date_to, provider_id, booked_by, customer_id)
+        _filtered_query(date_from, date_to, provider_id, booked_by, customer_id, finance_status)
     ).all()
     return [_serialize(row) for row in rows]
 
@@ -237,11 +325,12 @@ def courier_order_summary(
     date_to: date | None = None,
     provider_id: int | None = None,
     booked_by: str | None = Query(default=None, pattern=r"^(company|customer)$"),
+    finance_status: str | None = Query(default=None, pattern=r"^(pending|approved|rejected)$"),
     customer_id: int | None = None,
     db: Session = Depends(get_db),
 ):
     rows = db.scalars(
-        _filtered_query(date_from, date_to, provider_id, booked_by, customer_id)
+        _filtered_query(date_from, date_to, provider_id, booked_by, customer_id, finance_status)
     ).all()
     payload = [
         {
@@ -281,6 +370,7 @@ def create_courier_order(payload: CourierOrderCreate, db: Session = Depends(get_
     obj = CourierOrder(
         order_no=next_order_no(db, provider.code, payload.date),
         customer_id=first_customer,
+        finance_status="pending",
     )
     _apply_payload(obj, payload)
     db.add(obj)
@@ -295,15 +385,27 @@ def create_courier_order(payload: CourierOrderCreate, db: Session = Depends(get_
     response_model=CourierOrderOut,
     dependencies=[Depends(require_permission("courier_orders:write"))],
 )
-def update_courier_order(order_id: int, payload: CourierOrderCreate, db: Session = Depends(get_db)):
+def update_courier_order(
+    order_id: int,
+    payload: CourierOrderCreate,
+    user: User = Depends(require_permission("courier_orders:write")),
+    db: Session = Depends(get_db),
+):
     obj = _load_order(db, order_id)
     if not obj:
         raise HTTPException(status_code=404, detail="Order kurir tidak ditemukan")
+    _assert_sales_can_change(obj, user)
     provider = assert_provider_assignable(
         db, payload.provider_id, current_provider_id=obj.provider_id
     )
+    previous = obj.finance_status
     _apply_payload(obj, payload)
     _replace_stops(db, obj, payload)
+    nxt = status_after_edit(previous, actor_is_finance=_is_finance(user))
+    if nxt != previous:
+        obj.finance_status = nxt
+        obj.finance_reviewed_at = None
+        obj.finance_reviewed_by = None
     _commit(db, provider.name)
     return _serialize(_load_order(db, order_id))
 
@@ -313,12 +415,212 @@ def update_courier_order(order_id: int, payload: CourierOrderCreate, db: Session
     status_code=204,
     dependencies=[Depends(require_permission("courier_orders:write"))],
 )
-def delete_courier_order(order_id: int, db: Session = Depends(get_db)):
-    obj = db.get(CourierOrder, order_id)
+def delete_courier_order(
+    order_id: int,
+    user: User = Depends(require_permission("courier_orders:write")),
+    db: Session = Depends(get_db),
+):
+    obj = _load_order(db, order_id)
     if not obj:
         raise HTTPException(status_code=404, detail="Order kurir tidak ditemukan")
+    _assert_sales_can_change(obj, user)
+    stored = [(photo.order_id, photo.stored_name) for photo in obj.photos]
     db.delete(obj)
     db.commit()
+    for photo_order_id, stored_name in stored:
+        delete_photo_file(photo_order_id, stored_name)
+    remove_order_proofs(order_id)
+
+
+@router.post(
+    "/courier-orders/{order_id}/photos",
+    response_model=CourierOrderOut,
+    dependencies=[Depends(require_permission("courier_orders:write"))],
+)
+async def upload_courier_photos(
+    order_id: int,
+    files: list[UploadFile] = File(...),
+    category: str = Form("lain_lain"),
+    caption: str | None = Form(None),
+    user: User = Depends(require_permission("courier_orders:write")),
+    db: Session = Depends(get_db),
+):
+    obj = _load_order(db, order_id)
+    if not obj:
+        raise HTTPException(status_code=404, detail="Order kurir tidak ditemukan")
+    _assert_sales_can_change(obj, user)
+    if not files:
+        raise HTTPException(status_code=400, detail="Pilih minimal satu foto.")
+    try:
+        kind = validate_category(category)
+        note = clean_caption(caption)
+    except ProofError as exc:
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
+    if len(obj.photos) + len(files) > MAX_PHOTOS:
+        raise HTTPException(
+            status_code=400,
+            detail=f"Satu order paling banyak {MAX_PHOTOS} foto.",
+        )
+    stored: list[tuple[str, CourierOrderPhoto]] = []
+    try:
+        for upload in files:
+            data = await upload.read()
+            try:
+                stored_name, content_type, size_bytes, original_name = store_image(
+                    order_id, data, upload.filename
+                )
+            except ProofError as exc:
+                raise HTTPException(status_code=400, detail=str(exc)) from exc
+            photo = CourierOrderPhoto(
+                category=kind,
+                caption=note,
+                original_name=original_name,
+                stored_name=stored_name,
+                content_type=content_type,
+                size_bytes=size_bytes,
+                uploaded_by=user.id,
+            )
+            obj.photos.append(photo)
+            stored.append((stored_name, photo))
+        db.commit()
+    except HTTPException:
+        db.rollback()
+        for stored_name, _photo in stored:
+            delete_photo_file(order_id, stored_name)
+        raise
+    except SQLAlchemyError as exc:
+        db.rollback()
+        for stored_name, _photo in stored:
+            delete_photo_file(order_id, stored_name)
+        raise HTTPException(status_code=400, detail="Foto gagal disimpan.") from exc
+    return _serialize(_load_order(db, order_id))
+
+
+@router.get(
+    "/courier-orders/{order_id}/photos/{photo_id}",
+    dependencies=[Depends(require_permission("courier_orders:read"))],
+)
+def get_courier_photo(order_id: int, photo_id: int, db: Session = Depends(get_db)):
+    photo = db.scalar(
+        select(CourierOrderPhoto).where(
+            CourierOrderPhoto.id == photo_id,
+            CourierOrderPhoto.order_id == order_id,
+        )
+    )
+    if not photo:
+        raise HTTPException(status_code=404, detail="Foto tidak ditemukan")
+    try:
+        path = proof_path(order_id, photo.stored_name)
+    except ProofError as exc:
+        raise HTTPException(status_code=404, detail="Foto tidak ditemukan") from exc
+    if not path.is_file():
+        raise HTTPException(status_code=404, detail="Berkas foto tidak ditemukan")
+    return FileResponse(path, media_type=photo.content_type)
+
+
+@router.delete(
+    "/courier-orders/{order_id}/photos/{photo_id}",
+    response_model=CourierOrderOut,
+    dependencies=[Depends(require_permission("courier_orders:write"))],
+)
+def delete_courier_photo(
+    order_id: int,
+    photo_id: int,
+    user: User = Depends(require_permission("courier_orders:write")),
+    db: Session = Depends(get_db),
+):
+    obj = _load_order(db, order_id)
+    if not obj:
+        raise HTTPException(status_code=404, detail="Order kurir tidak ditemukan")
+    _assert_sales_can_change(obj, user)
+    photo = next((item for item in obj.photos if item.id == photo_id), None)
+    if not photo:
+        raise HTTPException(status_code=404, detail="Foto tidak ditemukan")
+    stored_name = photo.stored_name
+    db.delete(photo)
+    db.commit()
+    delete_photo_file(order_id, stored_name)
+    return _serialize(_load_order(db, order_id))
+
+
+@router.post(
+    "/courier-orders/{order_id}/finance-approve",
+    response_model=CourierOrderOut,
+    dependencies=[Depends(require_permission("courier_orders:write"))],
+)
+def finance_approve_courier_order(
+    order_id: int,
+    payload: CourierFinanceDecision | None = None,
+    user: User = Depends(require_permission("courier_orders:write")),
+    db: Session = Depends(get_db),
+):
+    _require_finance(user)
+    obj = _load_order(db, order_id)
+    if not obj:
+        raise HTTPException(status_code=404, detail="Order kurir tidak ditemukan")
+    if obj.finance_status == "approved":
+        raise HTTPException(status_code=400, detail="Order sudah disetujui.")
+    if not obj.photos:
+        raise HTTPException(
+            status_code=400,
+            detail="Unggah minimal satu foto bukti sebelum disetujui.",
+        )
+    note = _clean_finance_note(payload.note if payload else None, required=False)
+    _mark_reviewed(obj, user, "approved", note)
+    db.commit()
+    return _serialize(_load_order(db, order_id))
+
+
+@router.post(
+    "/courier-orders/{order_id}/finance-reject",
+    response_model=CourierOrderOut,
+    dependencies=[Depends(require_permission("courier_orders:write"))],
+)
+def finance_reject_courier_order(
+    order_id: int,
+    payload: CourierFinanceDecision,
+    user: User = Depends(require_permission("courier_orders:write")),
+    db: Session = Depends(get_db),
+):
+    _require_finance(user)
+    obj = _load_order(db, order_id)
+    if not obj:
+        raise HTTPException(status_code=404, detail="Order kurir tidak ditemukan")
+    if obj.finance_status == "approved":
+        raise HTTPException(
+            status_code=400,
+            detail="Batalkan persetujuan dulu sebelum menolak order.",
+        )
+    note = _clean_finance_note(payload.note, required=True)
+    _mark_reviewed(obj, user, "rejected", note)
+    db.commit()
+    return _serialize(_load_order(db, order_id))
+
+
+@router.post(
+    "/courier-orders/{order_id}/finance-reopen",
+    response_model=CourierOrderOut,
+    dependencies=[Depends(require_permission("courier_orders:write"))],
+)
+def finance_reopen_courier_order(
+    order_id: int,
+    payload: CourierFinanceDecision | None = None,
+    user: User = Depends(require_permission("courier_orders:write")),
+    db: Session = Depends(get_db),
+):
+    _require_finance(user)
+    obj = _load_order(db, order_id)
+    if not obj:
+        raise HTTPException(status_code=404, detail="Order kurir tidak ditemukan")
+    if obj.finance_status != "approved":
+        raise HTTPException(status_code=400, detail="Order belum disetujui.")
+    note = _clean_finance_note(payload.note if payload else None, required=False)
+    obj.finance_status = "pending"
+    obj.finance_note = note
+    obj.finance_reviewed_at = None
+    obj.finance_reviewed_by = None
+    db.commit()
+    return _serialize(_load_order(db, order_id))
 
 
 def _provider_fields(

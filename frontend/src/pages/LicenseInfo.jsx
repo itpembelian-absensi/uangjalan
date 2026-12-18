@@ -44,9 +44,11 @@ function CopyableValue({ value, mono = false }) {
 export default function LicenseInfo() {
   const license = useLicense();
   const active = Boolean(license?.ok);
-  const validity = license?.perpetual || !license?.expires_at
-    ? 'Tanpa batas waktu'
-    : formatDate(license.expires_at);
+  const validity = !active
+    ? '—'
+    : license?.perpetual || !license?.expires_at
+      ? 'Tanpa batas waktu'
+      : formatDate(license.expires_at);
 
   return (
     <div className="page-container">

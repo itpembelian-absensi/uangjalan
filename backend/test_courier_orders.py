@@ -3,6 +3,7 @@ from datetime import date
 
 from fastapi import HTTPException
 
+from app.courier_proofs import detect_image_type, status_after_edit, validate_category, ProofError
 from app.courier_service import (
     build_usage,
     normalize_courier_amounts,
@@ -84,6 +85,41 @@ def test_duplicate_customer_and_so_is_rejected():
     raise AssertionError("duplikat harus ditolak")
 
 
+def test_sales_cannot_change_approved_order():
+    from types import SimpleNamespace
+    from app.courier_routes import _assert_sales_can_change
+
+    order = SimpleNamespace(finance_status="approved")
+    try:
+        _assert_sales_can_change(order, SimpleNamespace(role="marketing"))
+    except HTTPException as exc:
+        assert exc.status_code == 403
+    else:
+        raise AssertionError("sales tidak boleh mengubah order yang sudah disetujui")
+    _assert_sales_can_change(order, SimpleNamespace(role="finance"))
+    _assert_sales_can_change(SimpleNamespace(finance_status="pending"), SimpleNamespace(role="marketing"))
+
+
+def test_sales_edit_sends_rejected_order_back_to_finance():
+    assert status_after_edit("rejected", actor_is_finance=False) == "pending"
+    assert status_after_edit("rejected", actor_is_finance=True) == "rejected"
+    assert status_after_edit("approved", actor_is_finance=False) == "approved"
+    assert status_after_edit("pending", actor_is_finance=False) == "pending"
+
+
+def test_photo_type_accepts_common_images_only():
+    assert detect_image_type(b"\xff\xd8\xff\x00") == "image/jpeg"
+    assert detect_image_type(b"\x89PNG\r\n\x1a\n") == "image/png"
+    assert detect_image_type(b"GIF89a") == "image/gif"
+    assert detect_image_type(b"RIFF\x00\x00\x00\x00WEBP") == "image/webp"
+    assert detect_image_type(b"nota order") is None
+    try:
+        validate_category("nota")
+    except ProofError:
+        return
+    raise AssertionError("jenis bukti tidak dikenal harus ditolak")
+
+
 def test_missing_so_is_rejected():
     try:
         prepare_order_stops([(7, "  ")])
@@ -101,4 +137,7 @@ if __name__ == "__main__":
     test_customer_can_have_several_items()
     test_duplicate_customer_and_so_is_rejected()
     test_missing_so_is_rejected()
+    test_sales_cannot_change_approved_order()
+    test_sales_edit_sends_rejected_order_back_to_finance()
+    test_photo_type_accepts_common_images_only()
     print("ok")

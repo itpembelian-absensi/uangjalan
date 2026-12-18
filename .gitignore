@@ -21,6 +21,7 @@ tools/license-keys/*.pem
 tools/license-keys/activations.json
 tools/license-keys/issued/
 tools/license-keys/issued-licenses.json
+backend/data/courier_proofs/
 backend/data/license.lic
 backend/data/.license_state.json
 backend/data/.license_bind.json

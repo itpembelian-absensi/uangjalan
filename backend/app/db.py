@@ -1355,6 +1355,109 @@ def _ensure_schema_locked() -> None:
                 """
             )
         )
+        conn.execute(
+            text(
+                """
+                ALTER TABLE courier_orders
+                  ADD COLUMN IF NOT EXISTS finance_status TEXT,
+                  ADD COLUMN IF NOT EXISTS finance_note TEXT,
+                  ADD COLUMN IF NOT EXISTS finance_reviewed_at TIMESTAMPTZ,
+                  ADD COLUMN IF NOT EXISTS finance_reviewed_by BIGINT
+                """
+            )
+        )
+        conn.execute(
+            text(
+                """
+                DO $$
+                BEGIN
+                  IF NOT EXISTS (
+                    SELECT 1 FROM pg_constraint
+                    WHERE conname = 'fk_courier_orders_finance_reviewed_by'
+                  ) THEN
+                    ALTER TABLE courier_orders
+                      ADD CONSTRAINT fk_courier_orders_finance_reviewed_by
+                      FOREIGN KEY (finance_reviewed_by) REFERENCES users(id) ON DELETE SET NULL;
+                  END IF;
+                END $$;
+                """
+            )
+        )
+        conn.execute(
+            text(
+                """
+                UPDATE courier_orders
+                SET finance_status = 'pending'
+                WHERE finance_status IS NULL
+                """
+            )
+        )
+        conn.execute(
+            text(
+                """
+                ALTER TABLE courier_orders
+                  ALTER COLUMN finance_status SET DEFAULT 'pending',
+                  ALTER COLUMN finance_status SET NOT NULL
+                """
+            )
+        )
+        conn.execute(
+            text(
+                """
+                DO $$
+                BEGIN
+                  IF NOT EXISTS (
+                    SELECT 1 FROM pg_constraint
+                    WHERE conname = 'ck_courier_orders_finance_status'
+                  ) THEN
+                    ALTER TABLE courier_orders
+                      ADD CONSTRAINT ck_courier_orders_finance_status
+                      CHECK (finance_status IN ('pending', 'approved', 'rejected'));
+                  END IF;
+                END $$;
+                """
+            )
+        )
+        conn.execute(
+            text(
+                """
+                CREATE INDEX IF NOT EXISTS idx_courier_orders_finance_status
+                ON courier_orders (finance_status)
+                """
+            )
+        )
+        conn.execute(
+            text(
+                """
+                CREATE TABLE IF NOT EXISTS courier_order_photos (
+                  id BIGSERIAL PRIMARY KEY,
+                  order_id BIGINT NOT NULL REFERENCES courier_orders(id) ON DELETE CASCADE,
+                  category TEXT NOT NULL DEFAULT 'lain_lain',
+                  caption TEXT,
+                  original_name TEXT NOT NULL,
+                  stored_name TEXT NOT NULL,
+                  content_type TEXT NOT NULL,
+                  size_bytes INTEGER NOT NULL,
+                  uploaded_by BIGINT REFERENCES users(id) ON DELETE SET NULL,
+                  created_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+                  CONSTRAINT ck_courier_order_photos_category CHECK (
+                    category IN ('bukti_order', 'bukti_bayar', 'foto_barang', 'lain_lain')
+                  )
+                )
+                """
+            )
+        )
+        conn.execute(
+            text(
+                """
+                CREATE INDEX IF NOT EXISTS idx_courier_order_photos_order
+                ON courier_order_photos (order_id)
+                """
+            )
+        )
+        conn.execute(text("DROP TABLE IF EXISTS entity_codes"))
+        conn.execute(text("DELETE FROM role_menu_access WHERE menu_id = 'entity_codes'"))
+        conn.execute(text("DELETE FROM app_menus WHERE id = 'entity_codes'"))
 
         # Reset ALL sequences that may be out of sync after data import/restore
         conn.execute(
