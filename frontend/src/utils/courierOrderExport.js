@@ -116,13 +116,63 @@ function fileStamp(filters) {
   return `${from}_${to}`;
 }
 
+function reportTitle(filters) {
+  return filters.title || 'Laporan Pengiriman Kurir';
+}
+
+function filePrefix(filters) {
+  return filters.filePrefix || 'laporan-kurir';
+}
+
+function drawSeriesChart(pdf, series, y) {
+  if (!series?.length) return y;
+  const pageWidth = pdf.internal.pageSize.getWidth();
+  pdf.setFontSize(11);
+  pdf.setTextColor(0);
+  pdf.text('Grafik total biaya', 8, y);
+  const chartTop = y + 3;
+  const chartHeight = 38;
+  const max = Math.max(...series.map((item) => Number(item.total) || 0), 1);
+  const gap = 2;
+  const usable = pageWidth - 16;
+  const barW = Math.min(16, Math.max(4, (usable - gap * series.length) / series.length));
+  series.forEach((item, index) => {
+    const value = Number(item.total) || 0;
+    const h = Math.max(value > 0 ? 1.2 : 0, (value / max) * chartHeight);
+    const x = 8 + index * (barW + gap);
+    pdf.setFillColor(30, 58, 138);
+    pdf.rect(x, chartTop + chartHeight - h, barW, Math.max(h, 0), 'F');
+  });
+  pdf.setFontSize(6.5);
+  pdf.setTextColor(80);
+  const labelY = chartTop + chartHeight + 4;
+  series.forEach((item, index) => {
+    const x = 8 + index * (barW + gap);
+    const label = String(item.shortLabel || item.label || '');
+    pdf.text(label.slice(0, 8), x, labelY, { maxWidth: barW + gap });
+  });
+  pdf.setTextColor(0);
+  return labelY + 8;
+}
+
+function chartHtml(series) {
+  if (!series?.length) return '';
+  const max = Math.max(...series.map((item) => Number(item.total) || 0), 1);
+  const bars = series.map((item) => {
+    const value = Number(item.total) || 0;
+    const height = Math.round((value / max) * 90);
+    return `<div class="bar"><div class="fill" style="height:${height}px"></div><span>${escapeHtml(item.shortLabel || item.label)}</span></div>`;
+  }).join('');
+  return `<h2>Grafik total biaya</h2><div class="chart">${bars}</div>`;
+}
+
 export function exportCourierOrdersPdf(orders, filters) {
   const pdf = new jsPDF({ orientation: 'landscape', unit: 'mm', format: 'a4' });
   const pageWidth = pdf.internal.pageSize.getWidth();
   const totals = totalsOf(orders);
 
   pdf.setFontSize(16);
-  pdf.text('Laporan Pengiriman Kurir', pageWidth / 2, 12, { align: 'center' });
+  pdf.text(reportTitle(filters), pageWidth / 2, 12, { align: 'center' });
   pdf.setFontSize(9);
   pdf.setTextColor(80);
   pdf.text(
@@ -132,9 +182,10 @@ export function exportCourierOrdersPdf(orders, filters) {
     { align: 'center' },
   );
   pdf.setTextColor(0);
+  const tableStart = drawSeriesChart(pdf, filters.series, 24);
 
   autoTable(pdf, {
-    startY: 22,
+    startY: tableStart,
     margin: { left: 8, right: 8 },
     styles: { fontSize: 7, cellPadding: 1.4, valign: 'top', overflow: 'linebreak' },
     headStyles: { fillColor: [30, 58, 138], textColor: 255, fontStyle: 'bold' },
@@ -173,13 +224,13 @@ export function exportCourierOrdersPdf(orders, filters) {
     },
   });
 
-  pdf.save(`laporan-kurir-${fileStamp(filters)}.pdf`);
+  pdf.save(`${filePrefix(filters)}-${fileStamp(filters)}.pdf`);
 }
 
 export function exportCourierOrdersExcel(orders, filters) {
   const totals = totalsOf(orders);
   const rows = [
-    ['Laporan Pengiriman Kurir'],
+    [reportTitle(filters)],
     [filterLine(filters)],
     [`Dicetak: ${new Date().toLocaleString('id-ID')}`],
     [],
@@ -243,7 +294,15 @@ export function exportCourierOrdersExcel(orders, filters) {
   ];
   const workbook = XLSX.utils.book_new();
   XLSX.utils.book_append_sheet(workbook, sheet, 'Pengiriman Kurir');
-  XLSX.writeFile(workbook, `laporan-kurir-${fileStamp(filters)}.xlsx`);
+  if (filters.series?.length) {
+    const chartSheet = XLSX.utils.aoa_to_sheet([
+      ['Periode', 'Total'],
+      ...filters.series.map((item) => [item.label, Number(item.total) || 0]),
+    ]);
+    chartSheet['!cols'] = [{ wch: 28 }, { wch: 16 }];
+    XLSX.utils.book_append_sheet(workbook, chartSheet, 'Grafik');
+  }
+  XLSX.writeFile(workbook, `${filePrefix(filters)}-${fileStamp(filters)}.xlsx`);
 }
 
 export function printCourierOrders(orders, filters) {
@@ -275,7 +334,7 @@ export function printCourierOrders(orders, filters) {
   `).join('');
 
   printWindow.document.write(`<!DOCTYPE html><html><head>
-    <title>Laporan Pengiriman Kurir</title>
+    <title>${escapeHtml(reportTitle(filters))}</title>
     <style>
       body { font-family: Arial, sans-serif; padding: 16px; color: #111; }
       h1 { text-align: center; font-size: 18px; margin: 0 0 4px; }
@@ -286,11 +345,17 @@ export function printCourierOrders(orders, filters) {
       .right { text-align: right; white-space: nowrap; }
       .wrap { white-space: pre-line; }
       tfoot td { background: #f1f5f9; font-weight: 700; }
+      h2 { font-size: 14px; margin: 16px 0 8px; }
+      .chart { display: flex; align-items: flex-end; gap: 6px; height: 120px; margin-bottom: 16px; }
+      .bar { display: flex; flex-direction: column; justify-content: flex-end; align-items: center; min-width: 28px; height: 100%; }
+      .fill { width: 18px; background: #1e3a8a; }
+      .bar span { font-size: 9px; margin-top: 4px; text-align: center; }
       @media print { body { padding: 0; } }
     </style>
   </head><body>
-    <h1>Laporan Pengiriman Kurir</h1>
+    <h1>${escapeHtml(reportTitle(filters))}</h1>
     <p class="meta">${escapeHtml(filterLine(filters))} | Dicetak: ${escapeHtml(new Date().toLocaleString('id-ID'))}</p>
+    ${chartHtml(filters.series)}
     <table>
       <thead><tr>${HEADERS.map((header) => `<th>${header}</th>`).join('')}</tr></thead>
       <tbody>${body}</tbody>

@@ -524,6 +524,123 @@ p {
   font-weight: 500;
 }
 
+.nav-link-label {
+  flex: 1;
+  min-width: 0;
+}
+
+.nav-alert-badge {
+  margin-left: auto;
+  min-width: 1.25rem;
+  height: 1.25rem;
+  padding: 0 0.35rem;
+  border-radius: 999px;
+  background: #fbbf24;
+  color: #78350f;
+  font-size: 0.72rem;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+  flex-shrink: 0;
+}
+
+.courier-approval-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-bottom: 1rem;
+  padding: 0.85rem 1rem;
+  border-radius: 10px;
+  background: #fffbeb;
+  color: #92400e;
+  border: 1px solid #fde68a;
+}
+
+.courier-approval-banner strong {
+  font-weight: 700;
+}
+
+.courier-chart {
+  display: flex;
+  align-items: flex-end;
+  gap: 0.65rem;
+  min-height: 220px;
+  overflow-x: auto;
+  padding-bottom: 0.25rem;
+}
+
+.courier-chart-col {
+  flex: 1 0 42px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 42px;
+  height: 210px;
+}
+
+.courier-chart-value {
+  font-size: 0.72rem;
+  color: var(--text-secondary);
+  min-height: 1rem;
+  margin-bottom: 0.25rem;
+}
+
+.courier-chart-track {
+  flex: 1;
+  width: 22px;
+  display: flex;
+  align-items: flex-end;
+  background: rgba(30, 58, 138, 0.08);
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.courier-chart-bar {
+  width: 100%;
+  background: #1e3a8a;
+  border-radius: 6px 6px 0 0;
+}
+
+.courier-chart-label {
+  margin-top: 0.35rem;
+  font-size: 0.72rem;
+  text-align: center;
+  color: var(--text-secondary);
+}
+
+.courier-approval-chart {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.courier-approval-track {
+  height: 10px;
+  border-radius: 999px;
+  background: rgba(30, 58, 138, 0.08);
+  overflow: hidden;
+}
+
+.courier-approval-fill {
+  height: 100%;
+  border-radius: 999px;
+  min-width: 0;
+}
+
+.courier-approval-fill-pending { background: #d97706; }
+.courier-approval-fill-approved { background: #15803d; }
+.courier-approval-fill-rejected { background: #b91c1c; }
+
+@media (max-width: 800px) {
+  .courier-report-charts {
+    grid-template-columns: 1fr !important;
+  }
+}
+
 .nav-link:hover, .nav-link.active {
   background: var(--sidebar-hover);
   color: #ffffff;
@@ -590,54 +707,87 @@ p {
   gap: 0.15rem;
 }
 
-.nav-group-row {
-  display: flex;
-  align-items: stretch;
-  gap: 0.15rem;
-}
-
-.nav-group-row-active .nav-link-group:not(.active) {
-  color: #e0f2fe;
-}
-
-.nav-group-toggle {
+.nav-group-header {
   display: flex;
   align-items: center;
-  justify-content: center;
-  width: 2rem;
-  flex-shrink: 0;
-  padding: 0;
+  gap: 0.75rem;
+  width: 100%;
+  padding: 0.75rem 0.75rem 0.75rem 1rem;
   border: none;
-  border-radius: 8px 0 0 8px;
+  border-radius: 8px;
   background: transparent;
-  color: #93c5fd;
+  color: #bfdbfe;
+  font: inherit;
+  font-weight: 500;
+  text-align: left;
   cursor: pointer;
   transition: var(--transition);
 }
 
-.nav-group-toggle:hover {
+.nav-group-header:hover,
+.nav-group-header.active {
   background: var(--sidebar-hover);
-  color: #fff;
+  color: #ffffff;
 }
 
-.nav-link-group {
+.nav-group-header.active {
+  background: var(--sidebar-active);
+  font-weight: 600;
+  box-shadow: inset 3px 0 0 #60a5fa;
+}
+
+.nav-group-title {
   flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
   min-width: 0;
+  padding: 0.75rem 0.15rem 0.75rem 1rem;
+  color: inherit;
+  font-weight: inherit;
+  text-decoration: none;
+}
+
+.nav-group-header:has(.nav-group-title) {
+  gap: 0;
+  padding: 0;
+}
+
+.nav-group-chevron {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.25rem;
+  align-self: stretch;
+  border: none;
   border-radius: 0 8px 8px 0;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+
+.nav-group-header svg {
+  flex-shrink: 0;
 }
 
 .sidebar-submenu {
   display: flex;
   flex-direction: column;
-  gap: 0.15rem;
-  margin-left: 1.25rem;
-  padding-left: 0.5rem;
-  border-left: 1px solid rgba(255, 255, 255, 0.15);
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+}
+
+.nav-link-icon-spacer {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
 }
 
 .nav-link-sub {
-  padding: 0.55rem 0.85rem;
-  font-size: 0.9rem;
+  padding: 0.75rem 1rem;
+  font-size: inherit;
+  font-weight: 500;
 }
 
 .customer-lookup-field {

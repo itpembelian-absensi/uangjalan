@@ -1135,6 +1135,10 @@ class CourierFinanceDecision(BaseModel):
     note: str | None = None
 
 
+class CourierApprovalAlert(BaseModel):
+    pending: int
+
+
 class CourierOrderOut(BaseModel):
     id: int
     order_no: str

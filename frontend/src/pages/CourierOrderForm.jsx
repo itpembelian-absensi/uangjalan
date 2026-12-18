@@ -468,6 +468,7 @@ const CourierOrderForm = () => {
       applyOrder(updated);
       setForm(formFromOrder(updated));
       setFinanceNote('');
+      window.dispatchEvent(new Event('courier-approval-changed'));
     } catch (err) {
       setError(err.message);
     } finally {

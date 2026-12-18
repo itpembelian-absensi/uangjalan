@@ -1,5 +1,5 @@
 import React from 'react';
-import { BrowserRouter, Routes, Route } from 'react-router-dom';
+import { BrowserRouter, Navigate, Routes, Route } from 'react-router-dom';
 import { AuthProvider } from './auth/AuthContext';
 import { AppSettingsProvider } from './context/AppSettingsContext';
 import ProtectedLayout from './components/ProtectedLayout';
@@ -16,7 +16,7 @@ import Reports from './pages/Reports';
 import Sales from './pages/Sales';
 import CourierOrders from './pages/CourierOrders';
 import CourierOrderForm from './pages/CourierOrderForm';
-import CourierOrderReport from './pages/CourierOrderReport';
+import CourierLalamoveReport from './pages/CourierLalamoveReport';
 import CourierProviders from './pages/CourierProviders';
 import DeliveryRoutesList from './pages/DeliveryRoutesList';
 import DeliveryRoutesReport from './pages/DeliveryRoutesReport';
@@ -63,7 +63,8 @@ function App() {
                 <Route path="sales" element={<Sales />} />
                 <Route path="courier-orders" element={<CourierOrders />} />
                 <Route path="courier-orders/new" element={<CourierOrderForm />} />
-                <Route path="courier-orders/report" element={<CourierOrderReport />} />
+                <Route path="courier-orders/report" element={<Navigate to="/reports/lalamove" replace />} />
+                <Route path="reports/lalamove" element={<CourierLalamoveReport />} />
                 <Route path="courier-orders/:orderId/edit" element={<CourierOrderForm />} />
                 <Route path="courier-providers" element={<CourierProviders />} />
                 <Route path="warehouse" element={<Warehouse />} />

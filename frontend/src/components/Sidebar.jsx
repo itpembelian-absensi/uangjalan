@@ -4,6 +4,7 @@ import { ChevronDown, ChevronRight, Database, LogOut, PanelLeftClose } from 'luc
 import { useAuth } from '../auth/AuthContext';
 import { useAppSettings } from '../context/AppSettingsContext';
 import { MenuIcon } from '../config/menuIcons.jsx';
+import { apiFetch } from '../api';
 
 const STORAGE_SECTIONS = 'sidebar-collapsed-sections';
 const STORAGE_GROUPS = 'sidebar-collapsed-groups';
@@ -93,6 +94,7 @@ const Sidebar = ({ onToggleHide, onMobileClose, isMobile = false }) => {
   const [collapsedSections, setCollapsedSections] = useState(() => loadCollapsedSet(STORAGE_SECTIONS));
   const [collapsedGroups, setCollapsedGroups] = useState(() => loadCollapsedSet(STORAGE_GROUPS));
   const [dbToolsAvailable, setDbToolsAvailable] = useState(false);
+  const [pendingCourier, setPendingCourier] = useState(0);
 
   useEffect(() => {
     fetch('/api/db-tools/status', { credentials: 'include' })
@@ -106,6 +108,32 @@ const Sidebar = ({ onToggleHide, onMobileClose, isMobile = false }) => {
   };
 
   const menus = user?.menus ?? [];
+  const canSeeCourier = menus.some((item) => item.path === '/courier-orders');
+
+  useEffect(() => {
+    if (!canSeeCourier) {
+      setPendingCourier(0);
+      return undefined;
+    }
+    let cancelled = false;
+    const load = () => {
+      apiFetch('/api/courier-orders/approval-alert')
+        .then((data) => {
+          if (!cancelled) setPendingCourier(Number(data?.pending) || 0);
+        })
+        .catch(() => {});
+    };
+    load();
+    window.addEventListener('focus', load);
+    window.addEventListener('courier-approval-changed', load);
+    const timer = window.setInterval(load, 60000);
+    return () => {
+      cancelled = true;
+      window.removeEventListener('focus', load);
+      window.removeEventListener('courier-approval-changed', load);
+      window.clearInterval(timer);
+    };
+  }, [canSeeCourier, pathname]);
   const menuPaths = useMemo(() => menus.map((m) => m.path), [menus]);
   const sections = useMemo(() => {
     const acc = {};
@@ -194,10 +222,19 @@ const Sidebar = ({ onToggleHide, onMobileClose, isMobile = false }) => {
         className={`nav-link ${sub ? 'nav-link-sub' : ''} ${active ? 'active' : ''}`}
         onClick={handleNavClick}
       >
-        <MenuIcon name={item.icon} size={sub ? 16 : 20} />
-        <span style={item.icon === 'Minus' ? { fontSize: '0.9rem' } : undefined}>
+        {sub && item.icon === 'Minus' ? (
+          <span className="nav-link-icon-spacer" aria-hidden="true" />
+        ) : (
+          <MenuIcon name={item.icon} size={20} />
+        )}
+        <span className="nav-link-label">
           {item.label}
         </span>
+        {item.path === '/courier-orders' && pendingCourier > 0 && (
+          <span className="nav-alert-badge" title={`${pendingCourier} order belum disetujui finance`}>
+            {pendingCourier > 99 ? '99+' : pendingCourier}
+          </span>
+        )}
       </Link>
     );
   };
@@ -210,29 +247,42 @@ const Sidebar = ({ onToggleHide, onMobileClose, isMobile = false }) => {
     const { item, children } = group;
     const isOpen = !collapsedGroups.has(item.id);
     const childActive = children.some((c) => isNavItemActive(c.path, pathname, menuPaths));
-    const parentActive = isNavItemActive(item.path, pathname, menuPaths);
+    const parentOwnsPage = !children.some((child) => child.path === item.path);
+    const parentActive = parentOwnsPage && isNavItemActive(item.path, pathname, menuPaths);
+    const headerClass = `nav-group-header ${parentActive ? 'active' : ''} ${childActive ? 'has-active-child' : ''}`;
+    const chevron = isOpen ? <ChevronDown size={16} /> : <ChevronRight size={16} />;
 
     return (
       <div key={item.id} className="nav-group">
-        <div className={`nav-group-row ${childActive ? 'nav-group-row-active' : ''}`}>
+        {parentOwnsPage ? (
+          <div className={headerClass}>
+            <Link to={item.path} className="nav-group-title" onClick={handleNavClick}>
+              <MenuIcon name={item.icon} size={20} />
+              <span className="nav-link-label">{item.label}</span>
+            </Link>
+            <button
+              type="button"
+              className="nav-group-chevron"
+              onClick={() => toggleGroup(item.id)}
+              aria-expanded={isOpen}
+              aria-label={isOpen ? 'Sembunyikan sub menu' : 'Tampilkan sub menu'}
+            >
+              {chevron}
+            </button>
+          </div>
+        ) : (
           <button
             type="button"
-            className="nav-group-toggle"
+            className={headerClass}
             onClick={() => toggleGroup(item.id)}
             aria-expanded={isOpen}
             aria-label={isOpen ? 'Sembunyikan sub menu' : 'Tampilkan sub menu'}
           >
-            {isOpen ? <ChevronDown size={16} /> : <ChevronRight size={16} />}
-          </button>
-          <Link
-            to={item.path}
-            className={`nav-link nav-link-group ${parentActive ? 'active' : ''}`}
-            onClick={handleNavClick}
-          >
             <MenuIcon name={item.icon} size={20} />
-            <span>{item.label}</span>
-          </Link>
-        </div>
+            <span className="nav-link-label">{item.label}</span>
+            {chevron}
+          </button>
+        )}
         {isOpen && (
           <div className="sidebar-submenu">
             {children.map((child) => renderNavLink(child, { sub: true }))}
@@ -286,6 +336,7 @@ const Sidebar = ({ onToggleHide, onMobileClose, isMobile = false }) => {
         {sections.map(([section, items]) => {
           const groups = buildMenuGroups(items);
           const sectionOpen = section === 'Utama' || !collapsedSections.has(section);
+          const sectionPending = items.some((item) => item.path === '/courier-orders') ? pendingCourier : 0;
 
           return (
             <React.Fragment key={section}>
@@ -297,7 +348,14 @@ const Sidebar = ({ onToggleHide, onMobileClose, isMobile = false }) => {
                   aria-expanded={sectionOpen}
                 >
                   <span>{section}</span>
-                  {sectionOpen ? <ChevronDown size={14} /> : <ChevronRight size={14} />}
+                  <span style={{ display: 'inline-flex', alignItems: 'center', gap: '0.35rem' }}>
+                    {!sectionOpen && sectionPending > 0 && (
+                      <span className="nav-alert-badge" title={`${sectionPending} order belum disetujui finance`}>
+                        {sectionPending > 99 ? '99+' : sectionPending}
+                      </span>
+                    )}
+                    {sectionOpen ? <ChevronDown size={14} /> : <ChevronRight size={14} />}
+                  </span>
                 </button>
               )}
               {sectionOpen &&

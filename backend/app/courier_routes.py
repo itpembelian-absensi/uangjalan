@@ -45,6 +45,7 @@ from app.models import (
 )
 from app.roles import Role
 from app.schemas import (
+    CourierApprovalAlert,
     CourierFinanceDecision,
     CourierOrderCreate,
     CourierOrderLineOut,
@@ -312,6 +313,20 @@ def list_courier_orders(
         _filtered_query(date_from, date_to, provider_id, booked_by, customer_id, finance_status)
     ).all()
     return [_serialize(row) for row in rows]
+
+
+@router.get(
+    "/courier-orders/approval-alert",
+    response_model=CourierApprovalAlert,
+    dependencies=[Depends(require_permission("courier_orders:read"))],
+)
+def courier_approval_alert(db: Session = Depends(get_db)):
+    pending = db.scalar(
+        select(func.count())
+        .select_from(CourierOrder)
+        .where(CourierOrder.finance_status == "pending")
+    )
+    return CourierApprovalAlert(pending=int(pending or 0))
 
 
 @router.get(

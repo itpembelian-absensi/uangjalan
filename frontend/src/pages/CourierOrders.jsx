@@ -82,6 +82,7 @@ const CourierOrders = () => {
   const [filterBookedBy, setFilterBookedBy] = useState('');
   const [filterFinance, setFilterFinance] = useState('');
   const [filterCustomer, setFilterCustomer] = useState('');
+  const [pendingTotal, setPendingTotal] = useState(0);
 
   const query = useMemo(() => {
     const params = new URLSearchParams();
@@ -117,11 +118,29 @@ const CourierOrders = () => {
     load();
   }, [query]);
 
+  useEffect(() => {
+    let cancelled = false;
+    const loadPending = () => {
+      apiFetch('/api/courier-orders/approval-alert')
+        .then((data) => {
+          if (!cancelled) setPendingTotal(Number(data?.pending) || 0);
+        })
+        .catch(() => {});
+    };
+    loadPending();
+    window.addEventListener('courier-approval-changed', loadPending);
+    return () => {
+      cancelled = true;
+      window.removeEventListener('courier-approval-changed', loadPending);
+    };
+  }, []);
+
   const handleDelete = async (order) => {
     if (!window.confirm(`Hapus order ${order.order_no}?`)) return;
     setError('');
     try {
       await apiFetch(`/api/courier-orders/${order.id}`, { method: 'DELETE' });
+      window.dispatchEvent(new Event('courier-approval-changed'));
       await load();
     } catch (err) {
       setError(err.message);
@@ -148,6 +167,21 @@ const CourierOrders = () => {
   };
 
   const totalBiaya = orders.reduce((sum, order) => sum + (Number(order.total) || 0), 0);
+  const showingAllPending = filterFinance === 'pending'
+    && !fromDate
+    && !toDate
+    && !filterProvider
+    && !filterBookedBy
+    && !filterCustomer;
+
+  const showPendingOrders = () => {
+    setFromDate('');
+    setToDate('');
+    setFilterProvider('');
+    setFilterBookedBy('');
+    setFilterFinance('pending');
+    setFilterCustomer('');
+  };
 
   return (
     <div>
@@ -171,7 +205,7 @@ const CourierOrders = () => {
           <button type="button" className="btn btn-secondary" onClick={() => runExport(exportCourierOrdersExcel)}>
             <Download size={18} /> Excel
           </button>
-          <Link to="/courier-orders/report" className="btn btn-secondary" style={{ textDecoration: 'none' }}>
+          <Link to="/reports/lalamove" className="btn btn-secondary" style={{ textDecoration: 'none' }}>
             <FileBarChart size={18} /> Laporan
           </Link>
           {canWrite && (
@@ -181,6 +215,19 @@ const CourierOrders = () => {
           )}
         </div>
       </div>
+
+      {pendingTotal > 0 && (
+        <div className="courier-approval-banner" role="status">
+          <span>
+            Ada <strong>{pendingTotal}</strong> order Lalamove & Deliveree yang belum disetujui finance.
+          </span>
+          {!showingAllPending && (
+            <button type="button" className="btn btn-secondary" onClick={showPendingOrders}>
+              Lihat yang menunggu
+            </button>
+          )}
+        </div>
+      )}
 
       {error && (
         <div style={{ marginBottom: '1rem', padding: '0.75rem 1rem', borderRadius: '8px', background: '#fef2f2', color: '#991b1b', border: '1px solid #fecaca' }}>

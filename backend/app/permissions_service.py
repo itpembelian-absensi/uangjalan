@@ -58,7 +58,9 @@ DEFAULT_MENUS: list[MenuDef] = [
         "courier_orders:read",
         "courier_orders:write",
     ),
-    MenuDef("reports", "Laporan", "/reports", "Analitik", "BarChart3", 30, "reports:read", "reports:write"),
+    MenuDef("laporan", "Laporan", "/reports", "Analitik", "BarChart3", 29, "reports:read", "reports:write"),
+    MenuDef("reports", "Lap Uang Jalan", "/reports", "Analitik", "Minus", 30, "reports:read", "reports:write"),
+    MenuDef("courier_lalamove_report", "Lap Lalamove/Deliveree", "/reports/lalamove", "Analitik", "Minus", 31, "courier_orders:read"),
     MenuDef("customers", "Customers", "/customers", "Master Data", "Users", 31, "customers:read", "customers:write"),
     MenuDef(
         "customer_finance_lock",
@@ -141,7 +143,19 @@ def _default_access_level(menu: MenuDef, role: Role) -> str:
         "sales": {Role.ADMIN: "full", Role.FINANCE: "full", Role.MARKETING: "none", Role.GUDANG: "full"},
         "courier_orders": {Role.ADMIN: "full", Role.FINANCE: "full", Role.MARKETING: "full", Role.GUDANG: "read"},
         # Finance = Admin untuk halaman Laporan (lihat + export)
+        "laporan": {
+            Role.ADMIN: "full",
+            Role.FINANCE: "full",
+            Role.MARKETING: "read",
+            Role.GUDANG: "read",
+        },
         "reports": {
+            Role.ADMIN: "full",
+            Role.FINANCE: "full",
+            Role.MARKETING: "read",
+            Role.GUDANG: "read",
+        },
+        "courier_lalamove_report": {
             Role.ADMIN: "full",
             Role.FINANCE: "full",
             Role.MARKETING: "read",
@@ -302,7 +316,9 @@ def ensure_finance_reports_like_admin(db: Session) -> None:
     """Pastikan Finance punya akses Laporan (dan Laporan Rute) setara Admin."""
     changed = False
     for menu_id, level in (
+        ("laporan", "full"),
         ("reports", "full"),
+        ("courier_lalamove_report", "full"),
         ("delivery_routes_report", "full"),
     ):
         if not db.get(AppMenu, menu_id):
